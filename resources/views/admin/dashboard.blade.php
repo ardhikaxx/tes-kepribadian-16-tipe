@@ -1,0 +1,189 @@
+@extends('layouts.admin')
+
+@section('title', 'Dashboard Admin')
+@section('breadcrumb', 'Admin / Ringkasan')
+@section('page_title', 'Dashboard Analitik & Statistik')
+
+@section('content')
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="paper-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small text-secondary">Total Pengguna</span>
+                    <i data-lucide="users" style="width:18px;height:18px;color:var(--forest);"></i>
+                </div>
+                <div class="h2 font-editorial mb-0">{{ number_format($stats['total_users']) }}</div>
+                <div class="small text-muted mt-1">Akun peserta terdaftar</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="paper-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small text-secondary">Total Sesi Tes</span>
+                    <i data-lucide="clipboard-list" style="width:18px;height:18px;color:var(--family-penjaga);"></i>
+                </div>
+                <div class="h2 font-editorial mb-0">{{ number_format($stats['total_sessions']) }}</div>
+                <div class="small text-muted mt-1">{{ $stats['in_progress_sessions'] }} sedang berlangsung</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="paper-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small text-secondary">Tes Selesai</span>
+                    <i data-lucide="check-circle-2" style="width:18px;height:18px;color:var(--forest);"></i>
+                </div>
+                <div class="h2 font-editorial mb-0">{{ number_format($stats['completed_sessions']) }}</div>
+                <div class="small text-muted mt-1">{{ $stats['active_questions'] }} soal aktif</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="paper-card p-3 p-md-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="small text-secondary">Artikel &amp; Pesan</span>
+                    <i data-lucide="mail" style="width:18px;height:18px;color:var(--family-penjelajah);"></i>
+                </div>
+                <div class="h2 font-editorial mb-0">{{ number_format($stats['published_articles']) }}</div>
+                <div class="small text-muted mt-1">{{ $stats['unread_messages'] }} pesan belum dibaca</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="paper-card p-4 h-100">
+                <h2 class="h5 mb-3">Distribusi 16 Tipe Kepribadian</h2>
+                <div style="height: 280px;">
+                    <canvas id="typeDistributionChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="paper-card p-4 h-100">
+                <h2 class="h5 mb-3">Aktivitas Tes 7 Hari Terakhir</h2>
+                <div style="height: 280px;">
+                    <canvas id="activityTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Results Table -->
+    <div class="paper-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Hasil Tes Terbaru</h2>
+            <a href="{{ route('admin.test-sessions.index') }}" class="btn btn-outline-forest btn-sm">Semua Sesi Tes</a>
+        </div>
+
+        @if($latestResults->isEmpty())
+            <p class="text-secondary small mb-0">Belum ada hasil tes yang diselesaikan.</p>
+        @else
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="small text-secondary">
+                        <tr>
+                            <th>Peserta</th>
+                            <th>Hasil Tipe</th>
+                            <th>Selesai</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($latestResults as $res)
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">{{ $res->user?->name ?? '-' }}</div>
+                                    <div class="small text-secondary">{{ $res->user?->email ?? '' }}</div>
+                                </td>
+                                <td>
+                                    <span class="badge-editorial">{{ $res->result_type_code }} · {{ $res->personalityType?->nickname }}</span>
+                                </td>
+                                <td class="small text-secondary">{{ ($res->testSession?->completed_at ?? $res->created_at)?->translatedFormat('d M Y, H:i') }}</td>
+                                <td class="text-end">
+                                    @if($res->testSession)
+                                        <a href="{{ route('admin.test-sessions.show', $res->testSession) }}" class="btn btn-outline-forest btn-sm">Detail</a>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </div>
+@endsection
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!window.Chart) return;
+
+            const distLabels = @json($typeDistribution->keys()->values());
+            const distValues = @json($typeDistribution->values()->values());
+
+            const distCtx = document.getElementById('typeDistributionChart');
+            if (distCtx) {
+                new Chart(distCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: distLabels,
+                        datasets: [{
+                            label: 'Jumlah Hasil',
+                            data: distValues,
+                            backgroundColor: '#285B45',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { precision: 0 } }
+                        }
+                    }
+                });
+            }
+
+            const actLabels = @json($activityLabels);
+            const actStarted = @json($activityStarted);
+            const actCompleted = @json($activityCompleted);
+
+            const actCtx = document.getElementById('activityTrendChart');
+            if (actCtx) {
+                new Chart(actCtx, {
+                    type: 'line',
+                    data: {
+                        labels: actLabels,
+                        datasets: [
+                            {
+                                label: 'Dimulai',
+                                data: actStarted,
+                                borderColor: '#6F9878',
+                                backgroundColor: 'rgba(111,152,120,0.12)',
+                                tension: 0.35,
+                                fill: true
+                            },
+                            {
+                                label: 'Selesai',
+                                data: actCompleted,
+                                borderColor: '#285B45',
+                                backgroundColor: 'rgba(40,91,69,0.18)',
+                                tension: 0.35,
+                                fill: true
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, ticks: { precision: 0 } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+@endpush
