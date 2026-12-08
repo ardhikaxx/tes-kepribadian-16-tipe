@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\TestSession;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class TestSessionManagementController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $status = (string) $request->query('status', '');
+        $type = strtoupper(trim((string) $request->query('type', '')));
+        $search = trim((string) $request->query('q', ''));
+
+        $query = TestSession::query()
+            ->with(['user:id,name,email,phone', 'result:id,test_session_id,result_type_code'])
+            ->withCount('answers');
+
+        if (in_array($status, [TestSession::STATUS_IN_PROGRESS, TestSession::STATUS_COMPLETED], true)) {
+            $query->where('status', $status);
+        }
+
+        if ($type !== '') {
+            $query->whereHas('result', fn ($q) => $q->where('result_type_code', $type));
+        }
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search): void {
+                $q->where('session_uuid', 'like', "%{$search}%")
+                    ->orWhere('preferred_name', 'like', "%{$search}%")
+                    ->orWhereHas('user', function ($uq) use ($search): void {
+                        $uq->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('phone', 'like', "%{$search}%");
+                    });
+            });
+        }
+
+        $sessions = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(15)->withQueryString();
+
+        return view('admin.test-sessions.index', [
+            'sessions' => $sessions,
+            'status' => $status,
+            'type' => $type,
+            'search' => $search,
+        ]);
+    }
+
+    public function show(TestSession $testSession): View
+    {
+        $testSession->load([
+            'user',
+            'result.personalityType',
+            'answers.question',
+        ]);
+
+        $answers = $testSession->answers->sortBy(fn ($a) => $a->question?->sort_order ?? 999);
+        $totalTimeMs = $answers->sum('time_spent_ms');
+
+        return view('admin.test-sessions.show', [
+            'session' => $testSession,
+            'answers' => $answers,
+            'totalTimeMs' => $totalTimeMs,
+        ]);
+    }
+}
