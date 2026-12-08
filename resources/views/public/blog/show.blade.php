@@ -1,0 +1,66 @@
+@extends('layouts.app')
+
+@section('title', $article->title . ' — Jurnal ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('meta_description', $article->excerpt)
+
+@section('content')
+    <section class="section-spacing">
+        <div class="focused-container">
+            <x-breadcrumb :items="[
+                ['label' => 'Beranda', 'url' => route('home')],
+                ['label' => 'Jurnal', 'url' => route('blog.index')],
+                ['label' => $article->category],
+            ]" />
+
+            <article class="paper-card p-4 p-md-5 mb-5">
+                <span class="badge-editorial mb-3">{{ $article->category }}</span>
+                <h1 class="h1 mb-3">{{ $article->title }}</h1>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 small text-secondary pb-4 mb-4 border-bottom" style="border-color: var(--border-subtle) !important;">
+                    <span>Ditulis oleh <strong class="text-dark">{{ $article->author?->name ?? 'Redaksi PetaDiri' }}</strong></span>
+                    <span>&middot;</span>
+                    <span>{{ $article->published_at?->translatedFormat('d F Y') }}</span>
+                    <span>&middot;</span>
+                    <span>{{ $article->reading_time_minutes }} menit baca</span>
+                </div>
+
+                @if($article->cover_url)
+                    <div class="text-center mb-4">
+                        <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" class="img-fluid rounded-4" style="max-height: 280px;">
+                    </div>
+                @endif
+
+                <p class="lead text-secondary mb-4">{{ $article->excerpt }}</p>
+
+                <div class="editorial-prose">
+                    {!! $article->content !!}
+                </div>
+
+                <div class="soft-surface p-4 mt-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <div class="fw-bold mb-1">Ingin tahu tipe kepribadianmu?</div>
+                        <div class="small text-secondary">Ikuti tes 48 pernyataan dan unduh laporan 22 bagian gratis.</div>
+                    </div>
+                    <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm flex-shrink-0">Mulai Tes Gratis</a>
+                </div>
+            </article>
+
+            @if($relatedArticles->isNotEmpty())
+                <div>
+                    <h2 class="h4 mb-3">Artikel Terkait</h2>
+                    <div class="row g-3">
+                        @foreach($relatedArticles as $rel)
+                            <div class="col-md-4">
+                                <a href="{{ route('blog.show', $rel->slug) }}" class="paper-card paper-card-hover p-3 d-flex flex-column h-100 text-decoration-none">
+                                    <span class="small fw-semibold mb-1" style="color: var(--forest);">{{ $rel->category }}</span>
+                                    <h3 class="h6 mb-2">{{ $rel->title }}</h3>
+                                    <span class="small text-muted mt-auto">{{ $rel->reading_time_minutes }} menit baca</span>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+    </section>
+@endsection
