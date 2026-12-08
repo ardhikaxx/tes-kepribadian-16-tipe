@@ -2,23 +2,46 @@
 
 namespace App\Providers;
 
+use App\Models\SiteSetting;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        Paginator::useBootstrapFive();
+
+        RateLimiter::for('login', function (Request $request): Limit {
+            $identifier = Str::lower(trim((string) $request->input('identifier', '')));
+
+            return Limit::perMinute(10)->by($identifier.'|'.$request->ip());
+        });
+
+        RateLimiter::for('register', function (Request $request): Limit {
+            return Limit::perMinute(6)->by($request->ip());
+        });
+
+        RateLimiter::for('quiz-answer', function (Request $request): Limit {
+            return Limit::perMinute(120)->by(($request->user()?->id ?? 'guest').'|'.$request->ip());
+        });
+
+        RateLimiter::for('contact', function (Request $request): Limit {
+            return Limit::perMinute(5)->by($request->ip());
+        });
+
+        View::composer(['layouts.app', 'layouts.admin', 'public.*', 'auth.*'], function ($view): void {
+            $view->with('siteSettings', SiteSetting::allCached());
+        });
     }
 }
