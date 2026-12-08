@@ -1,0 +1,141 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ContactMessageRequest;
+use App\Models\Article;
+use App\Models\ContactMessage;
+use App\Models\PageContent;
+use App\Models\PersonalityType;
+use App\Models\QuizQuestion;
+use App\Models\ReportSectionTemplate;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+
+class PublicPageController extends Controller
+{
+    public function home(): View
+    {
+        $types = PersonalityType::query()
+            ->orderBy('id')
+            ->get();
+
+        $sampleType = $types->firstWhere('type_code', 'ENFP') ?? $types->first();
+
+        $families = $types->groupBy('family_name');
+
+        $reportSections = ReportSectionTemplate::query()
+            ->where('personality_type_code', 'ALL')
+            ->orderBy('section_number')
+            ->get(['section_number', 'section_title', 'content_body']);
+
+        $latestArticles = Article::query()
+            ->published()
+            ->with('author:id,name')
+            ->orderByDesc('published_at')
+            ->limit(3)
+            ->get();
+
+        return view('public.home', [
+            'sampleType' => $sampleType,
+            'families' => $families,
+            'reportSections' => $reportSections,
+            'latestArticles' => $latestArticles,
+        ]);
+    }
+
+    public function atlas(): View
+    {
+        $familyOrder = ['Analis' => 1, 'Diplomat' => 2, 'Penjaga' => 3, 'Penjelajah' => 4];
+        $groupedFamilies = PersonalityType::query()
+            ->orderBy('family_order')
+            ->get()
+            ->sortBy(fn (PersonalityType $t): int => ($familyOrder[$t->family_name] ?? 99) * 10 + $t->family_order)
+            ->groupBy('family_name');
+
+        $firstQuestion = QuizQuestion::query()
+            ->active()
+            ->ordered()
+            ->first();
+
+        return view('public.atlas', [
+            'groupedFamilies' => $groupedFamilies,
+            'firstQuestion' => $firstQuestion,
+            'selectedPreviewAnswer' => session('first_question_preview.answer_value'),
+        ]);
+    }
+
+    public function saveFirstQuestionPreview(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'question_id' => ['required', 'integer', 'exists:quiz_questions,id'],
+            'answer_value' => ['required', 'integer', 'between:1,5'],
+        ]);
+
+        $request->session()->put('first_question_preview', [
+            'question_id' => (int) $validated['question_id'],
+            'answer_value' => (int) $validated['answer_value'],
+            'saved_at' => now()->toIso8601String(),
+        ]);
+
+        if (Auth::check()) {
+            return redirect()->route('tes.start')
+                ->with('swal_success', 'Jawaban pertamamu tersimpan. Mari lanjutkan tes!');
+        }
+
+        return redirect()->route('register')
+            ->with('swal_info', 'Jawaban pertamamu telah kami simpan! Daftar akun gratis dalam 30 detik untuk melanjutkan ke pertanyaan berikutnya.');
+    }
+
+    public function typeDetail(string $code): View
+    {
+        $type = PersonalityType::query()
+            ->where('type_code', strtoupper($code))
+            ->firstOrFail();
+
+        $allTypes = PersonalityType::query()
+            ->orderBy('id')
+            ->get();
+
+        $relatedTypes = $allTypes
+            ->where('family_name', $type->family_name)
+            ->where('type_code', '!=', $type->type_code)
+            ->values();
+
+        return view('public.type-detail', [
+            'type' => $type,
+            'relatedTypes' => $relatedTypes,
+            'allTypes' => $allTypes,
+        ]);
+    }
+
+    public function page(string $key): View
+    {
+        $page = PageContent::query()
+            ->where('page_key', $key)
+            ->firstOrFail();
+
+        return view('public.page', [
+            'page' => $page,
+            'isHelpPage' => $key === 'bantuan',
+        ]);
+    }
+
+    public function storeContact(ContactMessageRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
+
+        ContactMessage::query()->create([
+            'user_id' => Auth::id(),
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'subject' => $validated['subject'],
+            'message' => $validated['message'],
+            'status' => ContactMessage::STATUS_UNREAD,
+        ]);
+
+        return back()->with('swal_success', 'Terima kasih! Pesan Anda telah kami terima dan akan ditindaklanjuti oleh tim PetaDiri.');
+    }
+}
