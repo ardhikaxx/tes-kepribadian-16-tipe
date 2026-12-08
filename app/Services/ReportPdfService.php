@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\SiteSetting;
+use App\Models\TestResult;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
+
+class ReportPdfService
+{
+    public function download(TestResult $result): Response
+    {
+        $result->loadMissing(['personalityType', 'testSession', 'user']);
+
+        $snapshot = $result->generated_report_snapshot_json;
+        $type = $result->personalityType;
+        $typeCode = $result->result_type_code;
+        $preferredName = (string) ($snapshot['preferred_name'] ?? $result->testSession?->preferred_name ?? $result->user?->name ?? 'Pengguna');
+
+        $illustrationDataUri = $this->resolveIllustrationDataUri($type?->illustration_path, $typeCode);
+
+        $settings = SiteSetting::allCached();
+
+        $pdf = Pdf::loadView('pdf.report', [
+            'result' => $result,
+            'session' => $result->testSession,
+            'type' => $type,
+            'snapshot' => $snapshot,
+            'axes' => $result->axis_percentages_json ?? [],
+            'flexibleAxes' => $result->flexible_axes_json ?? [],
+            'illustrationDataUri' => $illustrationDataUri,
+            'siteName' => $settings['site_name'] ?? 'PetaDiri',
+            'disclaimer' => $settings['disclaimer_text'] ?? 'Asesmen reflektif non-klinis.',
+        ])->setPaper('a4', 'portrait');
+
+        $slugName = Str::slug($preferredName) ?: 'pengguna';
+        $filename = "laporan-kepribadian-{$typeCode}-{$slugName}.pdf";
+
+        return $pdf->download($filename);
+    }
+
+    private function resolveIllustrationDataUri(?string $path, string $typeCode): ?string
+    {
+        $candidates = [];
+
+        if (! empty($path)) {
+            $candidates[] = public_path(ltrim($path, '/'));
+            $candidates[] = storage_path('app/public/'.ltrim($path, '/'));
+        }
+
+        $candidates[] = public_path('images/types/'.strtolower($typeCode).'.svg');
+
+        foreach ($candidates as $filePath) {
+            if (is_file($filePath) && is_readable($filePath)) {
+                $mime = match (strtolower(pathinfo($filePath, PATHINFO_EXTENSION))) {
+                    'svg' => 'image/svg+xml',
+                    'png' => 'image/png',
+                    'jpg', 'jpeg' => 'image/jpeg',
+                    'webp' => 'image/webp',
+                    default => null,
+                };
+
+                if ($mime !== null) {
+                    $raw = file_get_contents($filePath);
+                    if ($raw !== false) {
+                        return 'data:'.$mime.';base64,'.base64_encode($raw);
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+}
