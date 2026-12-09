@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Atlas 16 Tipe Kepribadian — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Atlas 16 Tipe Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing pb-3">
@@ -16,7 +16,7 @@
 
                 @if($firstQuestion)
                     <div class="col-lg-5">
-                        <div class="paper-card p-4" style="border-color: rgba(40,91,69,0.25);">
+                        <div class="paper-card p-4" style="border-color: rgba(108,76,241,0.25);">
                             <div class="d-flex align-items-center justify-content-between mb-2">
                                 <span class="badge-editorial">Coba Pertanyaan Pertama</span>
                                 <span class="small text-secondary">1 / 48</span>
