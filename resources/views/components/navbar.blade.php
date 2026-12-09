@@ -1,5 +1,5 @@
 @php
-    $siteName = $siteSettings['site_name'] ?? 'PetaDiri';
+    $siteName = $siteSettings['site_name'] ?? 'TipeKamu';
 @endphp
 <header class="site-navbar">
     <nav class="editorial-container py-2 py-md-3 d-flex align-items-center justify-content-between gap-3">
