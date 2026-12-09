@@ -456,6 +456,50 @@ a:hover {
     background-color: #FFFFFF;
 }
 
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper .password-input-field {
+    padding-right: 2.9rem;
+}
+
+.password-input-wrapper .password-input-field.is-invalid {
+    padding-right: 4.5rem;
+    background-position: right 2.75rem center;
+}
+
+.password-input-wrapper .password-input-field::-ms-reveal,
+.password-input-wrapper .password-input-field::-ms-clear {
+    display: none;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: var(--transition-soft);
+}
+
+.password-toggle-btn:hover,
+.password-toggle-btn:focus-visible {
+    color: var(--forest);
+    background-color: var(--forest-soft);
+    outline: none;
+}
+
 /* Report 22 Sections Navigation */
 .report-sidebar {
     position: sticky;
