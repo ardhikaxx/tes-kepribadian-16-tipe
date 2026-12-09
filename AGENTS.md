@@ -146,3 +146,21 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+## Project Brand Identity
+
+- **Website Name:** `TipeKamu`
+- **Tagline:** `Kenali dirimu dengan 16 tipe kepribadian`
+- Always use `TipeKamu` as the website name and `Kenali dirimu dengan 16 tipe kepribadian` as the tagline in views, copy, seeders, PDF reports, emails, and metadata.
+
+### Brand Color Palette (60 · 30 · 10)
+
+- **Netral (60%):** Krem hangat `#FFF8EE` (latar utama), Putih `#FFFFFF` (kartu/input), Ink `#1F1B3A` (teks utama), Ink lembut `#4A4566` (teks pendukung).
+- **Violet — Penasaran (30%):** Muda `#EDE8FE`, Utama `#6C4CF1` (logo, judul, link, tombol kedua), Tua `#3B2A8C`.
+- **Aksen (10%):**
+  - Coral (Semangat): Muda `#FFE6DE`, Utama `#FF7A59` (tombol ajakan utama), Tua `#8C2E14`.
+  - Sunshine (Ceria): Muda `#FFF1CC`, Utama `#FFC93C` (badge, ilustrasi, konfeti), Tua `#7A5600`.
+  - Mint (Segar): Muda `#D9F5F2`, Utama `#2EC4B6` (progress bar, ikon), Tua `#0B5A53`.
+  - Bubblegum (Akrab): Muda `#FFE2EF`, Utama `#FF6FAE` (sorotan, ilustrasi), Tua `#8A1F52`.
+- **Contrast Rule:** Text on Coral, Sunshine, Mint, and Bubblegum MUST use Ink `#1F1B3A` (never white). White text is only used on Violet, Dark (`Tua`) shades, and Ink. Never use red/warning colors for any personality type.
+- **Typography:** `Plus Jakarta Sans` (headings) and `Inter` (body).
