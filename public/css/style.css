@@ -2090,6 +2090,123 @@ html.tk-is-entering .tk-curtain-crest {
     background-color: transparent;
 }
 
+/* ==========================================================================
+   Hero Floating 16-Type Character Cards (Organic Periphery Scatter)
+   ========================================================================== */
+.tk-hero-periphery {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.tk-hero-char-card {
+    position: absolute;
+    display: block;
+    width: 210px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 14px 30px rgba(31, 27, 58, 0.14);
+    z-index: 4;
+    pointer-events: auto;
+    will-change: transform, opacity;
+}
+
+.tk-hero-char-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 17px;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.tk-hero-char-card:hover {
+    z-index: 12;
+    box-shadow: 0 20px 42px rgba(108, 76, 241, 0.24);
+}
+
+/* Left Wing — 6 organically scattered positions framing Hero (balanced, not hugging screen edge) */
+.tk-char-l1 { top: 108px;   left: 5.5%;  width: 210px; transform: rotate(-9deg); }
+.tk-char-l2 { top: 236px;   left: 15.5%; width: 174px; transform: rotate(7deg); }
+.tk-char-l3 { top: 356px;   left: 4.5%;  width: 202px; transform: rotate(-6deg); }
+.tk-char-l4 { top: 486px;   left: 16.5%; width: 176px; transform: rotate(9deg); }
+.tk-char-l5 { bottom: 138px; left: 5.5%; width: 196px; transform: rotate(-8deg); }
+.tk-char-l6 { bottom: 28px;  left: 17.5%; width: 186px; transform: rotate(5deg); }
+
+/* Right Wing — 6 organically scattered positions framing Hero (balanced, not hugging screen edge) */
+.tk-char-r1 { top: 104px;   right: 5.5%;  width: 210px; transform: rotate(8deg); }
+.tk-char-r2 { top: 232px;   right: 15.5%; width: 174px; transform: rotate(-8deg); }
+.tk-char-r3 { top: 360px;   right: 4.5%;  width: 202px; transform: rotate(6deg); }
+.tk-char-r4 { top: 484px;   right: 16.5%; width: 176px; transform: rotate(-9deg); }
+.tk-char-r5 { bottom: 138px; right: 5.5%; width: 196px; transform: rotate(7deg); }
+.tk-char-r6 { bottom: 28px;  right: 17.5%; width: 186px; transform: rotate(-6deg); }
+
+/* Subtle Flat Solid Confetti Dots in Outer Periphery */
+.tk-hero-dot {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.tk-dot-1 { width: 16px; height: 16px; background-color: var(--sunshine);  top: 205px; left: 9%; }
+.tk-dot-2 { width: 12px; height: 12px; background-color: var(--coral);     top: 315px; right: 9.5%; }
+.tk-dot-3 { width: 14px; height: 14px; background-color: var(--mint);      bottom: 245px; left: 11.5%; }
+.tk-dot-4 { width: 15px; height: 15px; background-color: var(--bubblegum); bottom: 255px; right: 11.5%; }
+
+@media (max-width: 1399.98px) {
+    .tk-char-l1 { width: 190px; left: 3.5%; }
+    .tk-char-r1 { width: 190px; right: 3.5%; }
+    .tk-char-l2 { width: 158px; left: 11%; }
+    .tk-char-r2 { width: 158px; right: 11%; }
+    .tk-char-l3 { width: 184px; left: 3%; }
+    .tk-char-r3 { width: 184px; right: 3%; }
+    .tk-char-l4 { width: 160px; left: 12%; }
+    .tk-char-r4 { width: 160px; right: 12%; }
+    .tk-char-l5 { width: 180px; left: 3.5%; }
+    .tk-char-r5 { width: 180px; right: 3.5%; }
+    .tk-char-l6 { width: 172px; left: 12.5%; }
+    .tk-char-r6 { width: 172px; right: 12.5%; }
+}
+
+@media (max-width: 991.98px) {
+    .tk-hero-char-card {
+        width: 154px;
+        border-radius: 16px;
+        border-width: 2.5px;
+    }
+
+    .tk-hero-char-card img {
+        border-radius: 13px;
+    }
+
+    .tk-mchar-l1 { top: -2%;   left: 1%;   transform: rotate(-8deg); }
+    .tk-mchar-l2 { bottom: 14%; left: 0%;  transform: rotate(6deg); }
+
+    .tk-mchar-r1 { top: -2%;   right: 1%;  transform: rotate(8deg); }
+    .tk-mchar-r2 { bottom: 14%; right: 0%; transform: rotate(-6deg); }
+}
+
+@media (max-width: 575.98px) {
+    .tk-hero-char-card {
+        width: 126px;
+        border-radius: 14px;
+        border-width: 2px;
+        box-shadow: 0 10px 22px rgba(31, 27, 58, 0.14);
+    }
+
+    .tk-hero-char-card img {
+        border-radius: 12px;
+    }
+
+    .tk-mchar-l1 { top: -4%;   left: -2px;  transform: rotate(-7deg); }
+    .tk-mchar-l2 { bottom: 14%; left: -2px; transform: rotate(5deg); }
+
+    .tk-mchar-r1 { top: -4%;   right: -2px; transform: rotate(7deg); }
+    .tk-mchar-r2 { bottom: 14%; right: -2px; transform: rotate(-5deg); }
+}
+
 @media (max-width: 991.98px) {
     .tk-subhero {
         margin-top: -82px;
