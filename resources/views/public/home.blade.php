@@ -58,11 +58,54 @@
             <span class="tk-hero-dot tk-dot-4" aria-hidden="true"></span>
         </div>
 
+        <!-- Mobile & Tablet Full-Hero Periphery Character Cards (10 organically scattered cards framing entire Hero) -->
+        <div class="tk-hero-mobile-periphery d-lg-none" aria-label="Karakter 16 Tipe Kepribadian">
+            <!-- Left Wing (5 staggered cards top-to-bottom) -->
+            <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-mchar-l1" aria-label="INTJ — The Architect">
+                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-mchar-l2" aria-label="INFJ — The Advocate">
+                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-mchar-l3" aria-label="ISFJ — The Defender">
+                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-mchar-l4" aria-label="INTP — The Logician">
+                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-mchar-l5" aria-label="ESTP — The Entrepreneur">
+                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" loading="eager">
+            </a>
+
+            <!-- Right Wing (5 staggered cards top-to-bottom) -->
+            <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-mchar-r1" aria-label="ENTP — The Debater">
+                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-mchar-r2" aria-label="ENFJ — The Protagonist">
+                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-mchar-r3" aria-label="ENFP — The Campaigner">
+                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-mchar-r4" aria-label="ESTJ — The Executive">
+                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-mchar-r5" aria-label="ESFP — The Entertainer">
+                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" loading="eager">
+            </a>
+
+            <!-- Mobile Flat Solid Confetti Accents -->
+            <span class="tk-hero-dot tk-mdot-1" aria-hidden="true"></span>
+            <span class="tk-hero-dot tk-mdot-2" aria-hidden="true"></span>
+            <span class="tk-hero-dot tk-mdot-3" aria-hidden="true"></span>
+            <span class="tk-hero-dot tk-mdot-4" aria-hidden="true"></span>
+        </div>
+
         <div class="editorial-container position-relative" style="z-index: 2;">
             <div class="tk-hero-header text-center position-relative">
                 <p class="tk-hero-eyebrow mb-3">SAATNYA KENALI DIRIMU</p>
                 <h1 class="tk-hero-title mb-3">
-                    <span class="tk-hero-highlight">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
+                    <span class="tk-hero-highlight tk-brand-font">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
                     <span>16 Tipe</span><br>
                     <span>Kepribadian</span>
                 </h1>
@@ -95,16 +138,8 @@
                 </div>
             </div>
 
-            <!-- Centerpiece Stage: Giant Sunset-Horizon Logo (+ 4 Mobile Character Cards) -->
+            <!-- Centerpiece Stage: Giant Sunset-Horizon Logo -->
             <div class="tk-hero-stage position-relative">
-                <!-- Mobile/Tablet Flanking Character Cards -->
-                <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-mchar-l1 d-lg-none" aria-label="INTJ — The Architect">
-                    <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" loading="eager">
-                </a>
-                <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-mchar-l2 d-lg-none" aria-label="ISFJ — The Defender">
-                    <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" loading="eager">
-                </a>
-
                 <!-- Giant Sunset-Horizon Logo -->
                 <div class="tk-hero-logo-center">
                     <img
@@ -115,13 +150,6 @@
                         height="580"
                     >
                 </div>
-
-                <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-mchar-r1 d-lg-none" aria-label="ENFP — The Campaigner">
-                    <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" loading="eager">
-                </a>
-                <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-mchar-r2 d-lg-none" aria-label="ESFP — The Entertainer">
-                    <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" loading="eager">
-                </a>
             </div>
         </div>
 
@@ -132,7 +160,7 @@
     <!-- Lusion-Style Scrubbed Manifesto Text Illumination -->
     <section class="tk-manifesto-section">
         <div class="editorial-container text-center">
-            <span class="badge-editorial mb-4">Filosofi TipeKamu</span>
+            <span class="badge-editorial mb-4">Filosofi <span class="tk-brand-font" style="font-size: 1.15em;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span></span>
             <p class="tk-manifesto-text mx-auto mb-0" data-scrub-manifesto>
                 Setiap orang punya cara unik mengisi energi, memproses dunia, mengambil keputusan, dan menata hidup. Pahami polamu secara jernih — 100% gratis selamanya.
             </p>
