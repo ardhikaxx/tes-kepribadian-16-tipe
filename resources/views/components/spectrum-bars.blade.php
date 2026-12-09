@@ -20,7 +20,7 @@
                 </span>
                 <span class="d-flex align-items-center gap-1">
                     @if($isFlexible)
-                        <span class="badge rounded-pill" style="background-color: var(--peach-soft); color: #8A4A28; border: 1px solid #EBC2AB; font-size: 0.72rem;">
+                        <span class="badge rounded-pill" style="background-color: var(--sunshine-soft); color: var(--sunshine-dark); border: 1px solid rgba(255, 201, 60, 0.5); font-size: 0.72rem;">
                             Zona Fleksibel
                         </span>
                     @endif
