@@ -14,7 +14,7 @@
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label small fw-semibold">Nama Situs</label>
-                    <input type="text" name="site_name" value="{{ old('site_name', $settings['site_name'] ?? 'PetaDiri') }}" class="form-control form-control-editorial" required>
+                    <input type="text" name="site_name" value="{{ old('site_name', $settings['site_name'] ?? 'TipeKamu') }}" class="form-control form-control-editorial" required>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label small fw-semibold">Tagline</label>
