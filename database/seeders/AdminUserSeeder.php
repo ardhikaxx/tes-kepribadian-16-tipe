@@ -25,7 +25,7 @@ class AdminUserSeeder extends Seeder
         User::query()->updateOrCreate(
             ['email' => strtolower(trim((string) $email))],
             [
-                'name' => trim((string) ($config['name'] ?? 'Administrator PetaDiri')),
+                'name' => trim((string) ($config['name'] ?? 'Administrator TipeKamu')),
                 'phone' => $phone,
                 'password' => Hash::make((string) $password),
                 'role' => User::ROLE_ADMIN,
