@@ -16,8 +16,8 @@
 
 <div class="d-flex flex-column w-100 h-100">
     <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none text-white mb-4 px-2">
-        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-white text-dark" style="width:32px;height:32px;">
-            <i data-lucide="compass" style="width:18px;height:18px;color:#6C4CF1;"></i>
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-white p-1" style="width:36px;height:36px;">
+            <img src="{{ asset('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="28" height="28" style="display:block;">
         </span>
         <div>
             <div class="fw-bold font-editorial" style="line-height:1.1;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</div>
