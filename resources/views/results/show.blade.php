@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Hasil Tes: ' . $result->result_type_code . ' (' . $type->nickname . ') — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Hasil Tes: ' . $result->result_type_code . ' (' . $type->nickname . ') — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
@@ -41,7 +41,7 @@
                     <x-spectrum-bars :axes="$axes" />
 
                     @if(count($flexibleAxes) > 0)
-                        <div class="soft-surface p-3 mt-3 small" style="background-color: var(--peach-soft); border-color: #EBC2AB;">
+                        <div class="soft-surface p-3 mt-3 small" style="background-color: var(--sunshine-soft); border-color: rgba(255, 201, 60, 0.5); color: var(--sunshine-dark);">
                             <strong>Catatan Zona Fleksibel ({{ implode(', ', $flexibleAxes) }}):</strong>
                             Dimensi ini berada dekat titik tengah (selisih di bawah atau sama dengan ambang fleksibel), sehingga kecenderungannya dapat berubah menyesuaikan konteks pekerjaan, keluarga, atau energi harianmu.
                         </div>
