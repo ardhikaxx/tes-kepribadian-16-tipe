@@ -461,20 +461,21 @@
                 .fromTo('.tk-hero-metrics', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, clearProps: 'transform,opacity' }, 0.44)
                 .fromTo('.tk-hero-logo-img', { y: 115, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.05, ease: 'power4.out', clearProps: 'opacity,scale' }, 0.26);
 
-            const floatPills = heroSection.querySelectorAll('.tk-float-pill');
-            if (floatPills.length > 0) {
+            const charCards = heroSection.querySelectorAll('.tk-hero-char-card');
+            if (charCards.length > 0) {
                 heroTl.fromTo(
-                    floatPills,
-                    { scale: 0.48, opacity: 0 },
+                    charCards,
+                    { scale: 0.62, y: 34, opacity: 0 },
                     {
                         scale: 1,
+                        y: 0,
                         opacity: 1,
-                        duration: 0.68,
-                        stagger: { amount: 0.55, from: 'random' },
-                        ease: 'back.out(1.7)',
-                        clearProps: 'opacity'
+                        duration: 0.72,
+                        stagger: { amount: 0.52, from: 'random' },
+                        ease: 'back.out(1.6)',
+                        clearProps: 'opacity,y'
                     },
-                    0.42
+                    0.38
                 );
             }
 
@@ -490,21 +491,21 @@
                     scrollTrigger: { trigger: heroSection, start: 'top top', end: 'bottom top', scrub: 0.7 }
                 });
 
-                const leftPills = heroSection.querySelectorAll('.tk-pos-l1, .tk-pos-l2, .tk-pos-l3, .tk-pos-l4, .tk-pos-l5, .tk-pos-l6');
-                const rightPills = heroSection.querySelectorAll('.tk-pos-r1, .tk-pos-r2, .tk-pos-r3, .tk-pos-r4, .tk-pos-r5, .tk-pos-r6');
+                const leftChars = heroSection.querySelectorAll('.tk-char-l1, .tk-char-l2, .tk-char-l3, .tk-char-l4, .tk-char-l5, .tk-char-l6, .tk-mchar-l1, .tk-mchar-l2');
+                const rightChars = heroSection.querySelectorAll('.tk-char-r1, .tk-char-r2, .tk-char-r3, .tk-char-r4, .tk-char-r5, .tk-char-r6, .tk-mchar-r1, .tk-mchar-r2');
 
-                if (leftPills.length > 0) {
-                    gsap.to(leftPills, {
-                        x: -85,
-                        y: -30,
+                if (leftChars.length > 0) {
+                    gsap.to(leftChars, {
+                        x: -75,
+                        y: -26,
                         ease: 'none',
                         scrollTrigger: { trigger: heroSection, start: 'top top', end: 'bottom top', scrub: 0.8 }
                     });
                 }
-                if (rightPills.length > 0) {
-                    gsap.to(rightPills, {
-                        x: 85,
-                        y: -30,
+                if (rightChars.length > 0) {
+                    gsap.to(rightChars, {
+                        x: 75,
+                        y: -26,
                         ease: 'none',
                         scrollTrigger: { trigger: heroSection, start: 'top top', end: 'bottom top', scrub: 0.8 }
                     });
@@ -894,9 +895,9 @@
             btn.addEventListener('pointerleave', function () { gsap.to(btn, { y: 0, scale: 1, duration: 0.22, ease: 'power2.out', overwrite: 'auto' }); });
         });
 
-        document.querySelectorAll('.tk-float-pill').forEach(function (pill) {
-            pill.addEventListener('pointerenter', function () { gsap.to(pill, { scale: 1.1, duration: 0.24, ease: 'back.out(2)', overwrite: 'auto' }); });
-            pill.addEventListener('pointerleave', function () { gsap.to(pill, { scale: 1, duration: 0.26, ease: 'power2.out', overwrite: 'auto' }); });
+        document.querySelectorAll('.tk-float-pill, .tk-hero-char-card').forEach(function (card) {
+            card.addEventListener('pointerenter', function () { gsap.to(card, { scale: 1.08, y: -5, duration: 0.26, ease: 'back.out(1.9)', overwrite: 'auto' }); });
+            card.addEventListener('pointerleave', function () { gsap.to(card, { scale: 1, y: 0, duration: 0.28, ease: 'power2.out', overwrite: 'auto' }); });
         });
 
         document.querySelectorAll('.tk-hpanel-type-card').forEach(function (card) {
