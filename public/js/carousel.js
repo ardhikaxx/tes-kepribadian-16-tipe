@@ -10,7 +10,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const prevBtn = root.querySelector('[data-carousel-prev]');
     const nextBtn = root.querySelector('[data-carousel-next]');
     const counterEl = root.querySelector('[data-carousel-counter]');
-    const tocButtons = document.querySelectorAll('[data-carousel-jump]');
+    const progressEl = root.querySelector('[data-carousel-progress]');
+    const tocButtons = root.querySelectorAll('[data-carousel-jump]');
 
     if (!track || slides.length === 0) {
         return;
@@ -18,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let currentIndex = 0;
 
-    function updateSlide(index) {
+    function updateSlide(index, shouldScrollToc) {
         currentIndex = (index + slides.length) % slides.length;
         track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
 
@@ -26,21 +27,32 @@ document.addEventListener('DOMContentLoaded', function () {
             counterEl.textContent = (currentIndex + 1) + ' / ' + slides.length;
         }
 
+        if (progressEl) {
+            const pct = Math.round(((currentIndex + 1) / slides.length) * 1000) / 10;
+            progressEl.style.width = pct + '%';
+        }
+
         tocButtons.forEach(function (btn) {
             const idx = parseInt(btn.getAttribute('data-carousel-jump'), 10);
-            btn.classList.toggle('active', idx === currentIndex);
+            const isActive = idx === currentIndex;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+
+            if (isActive && shouldScrollToc) {
+                btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
         });
     }
 
     if (prevBtn) {
         prevBtn.addEventListener('click', function () {
-            updateSlide(currentIndex - 1);
+            updateSlide(currentIndex - 1, true);
         });
     }
 
     if (nextBtn) {
         nextBtn.addEventListener('click', function () {
-            updateSlide(currentIndex + 1);
+            updateSlide(currentIndex + 1, true);
         });
     }
 
@@ -48,10 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', function () {
             const idx = parseInt(btn.getAttribute('data-carousel-jump'), 10);
             if (!isNaN(idx)) {
-                updateSlide(idx);
+                updateSlide(idx, false);
             }
         });
     });
 
-    updateSlide(0);
+    updateSlide(0, false);
 });
