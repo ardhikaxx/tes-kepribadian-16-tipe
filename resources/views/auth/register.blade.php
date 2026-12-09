@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Daftar Akun Gratis — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Daftar Akun Gratis — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
@@ -8,12 +8,12 @@
             <div class="paper-card p-4 p-md-5">
                 <div class="text-center mb-4">
                     <span class="badge-editorial mb-2">100% Gratis Selamanya</span>
-                    <h1 class="h2 mb-1">Buat Akun PetaDiri</h1>
+                    <h1 class="h2 mb-1">Buat Akun {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</h1>
                     <p class="small text-secondary mb-0">Simpan progres tes, buka laporan lengkap 22 bagian, dan unduh PDF gratis kapan saja.</p>
                 </div>
 
                 @if(session('first_question_preview'))
-                    <div class="soft-surface p-3 mb-3 small d-flex align-items-center gap-2" style="background-color: var(--forest-soft); border-color: rgba(40,91,69,0.2);">
+                    <div class="soft-surface p-3 mb-3 small d-flex align-items-center gap-2" style="background-color: var(--violet-soft); border-color: rgba(108,76,241,0.22); color: var(--violet-dark);">
                         <i data-lucide="check-circle" style="width:18px;height:18px;color:var(--forest);flex-shrink:0;"></i>
                         <span>Jawaban pertanyaan pertamamu sudah kami simpan dan otomatis terbawa setelah daftar.</span>
                     </div>
