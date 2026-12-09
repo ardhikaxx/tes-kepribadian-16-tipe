@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))</title>
     <meta name="description" content="@yield('meta_description', $siteSettings['hero_subtitle'] ?? 'Platform asesmen kepribadian 16 tipe dengan laporan lengkap 22 bagian gratis.')">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
+    <link rel="shortcut icon" type="image/svg+xml" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
