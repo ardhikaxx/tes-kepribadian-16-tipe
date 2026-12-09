@@ -8,9 +8,7 @@
         <div class="editorial-container position-relative" style="z-index: 2;">
             <div class="row align-items-center g-3">
                 <div class="col-lg-8 d-flex align-items-center gap-3">
-                    <div class="paper-card p-2 flex-shrink-0">
-                        <img src="{{ $type->illustration_url }}" alt="{{ $type->type_code }}" style="width:68px;height:68px;">
-                    </div>
+                    <img src="{{ $type->illustration_url }}" alt="{{ $type->type_code }}" class="rounded-3 shadow-sm flex-shrink-0" style="width: 130px; height: auto;">
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                             <span class="badge-editorial bg-white border-0">{{ $type->family_name }}</span>
