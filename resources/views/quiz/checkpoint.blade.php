@@ -3,8 +3,8 @@
 @section('title', 'Checkpoint Refleksi — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
-    <section class="section-spacing">
-        <div class="focused-container">
+    <section class="tk-subhero tk-subhero-analis pb-5">
+        <div class="focused-container position-relative" style="z-index: 2;">
             <div class="paper-card p-4 p-md-5">
                 @php
                     $checkpointNumber = match($step) { 12 => 1, 24 => 2, default => 3 };
