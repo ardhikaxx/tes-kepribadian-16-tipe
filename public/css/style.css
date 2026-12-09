@@ -240,6 +240,30 @@ a:hover {
     justify-content: center;
 }
 
+.brand-logo-img {
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-mark:hover .brand-logo-img {
+    transform: scale(1.06) rotate(-2deg);
+}
+
+.hero-brand-emblem {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-subtle);
+    box-shadow: 0 10px 26px rgba(108, 76, 241, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
 .nav-link-editorial {
     color: var(--text-secondary);
     font-weight: 500;
