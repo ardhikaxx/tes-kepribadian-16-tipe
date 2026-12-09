@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard Saya — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Dashboard Saya — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
@@ -22,7 +22,7 @@
                     $answered = $activeSession->answers_count ?? 0;
                     $pct = $totalQuestions > 0 ? round(($answered / $totalQuestions) * 100) : 0;
                 @endphp
-                <div class="paper-card p-4 mb-4" style="border-color: rgba(40,91,69,0.3); background-color: #F4F9F5;">
+                <div class="paper-card p-4 mb-4" style="border-color: rgba(108,76,241,0.28); background-color: var(--violet-soft);">
                     <div class="row align-items-center g-3">
                         <div class="col-lg-8">
                             <span class="badge-editorial mb-2">Tes Sedang Berlangsung</span>
