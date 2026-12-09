@@ -64,14 +64,14 @@
                             <td class="small">{{ $q->statement_text }}</td>
                             <td class="small">
                                 @if($q->is_reversed)
-                                    <span class="badge rounded-pill" style="background-color:var(--peach-soft);color:#8A4A28;">Reversed</span>
+                                    <span class="badge rounded-pill" style="background-color:var(--sunshine-soft);color:var(--sunshine-dark);">Reversed</span>
                                 @else
                                     <span class="badge rounded-pill bg-light text-dark border">Normal</span>
                                 @endif
                             </td>
                             <td>
                                 @if($q->is_active)
-                                    <span class="badge rounded-pill" style="background-color:#E4EFE7;color:#1E4635;">Aktif</span>
+                                    <span class="badge rounded-pill" style="background-color:#D9F5F2;color:#0B5A53;">Aktif</span>
                                 @else
                                     <span class="badge rounded-pill bg-secondary-subtle text-secondary">Nonaktif</span>
                                 @endif
