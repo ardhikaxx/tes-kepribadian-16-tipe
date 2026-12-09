@@ -10,7 +10,7 @@
                     <div class="paper-card p-4 p-md-5 h-100 d-flex flex-column justify-content-center">
                         <div class="mb-4">
                             <span class="badge-editorial mb-2">Selamat Datang Kembali</span>
-                            <h1 class="h2 mb-1">Masuk ke {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</h1>
+                            <h1 class="h2 mb-1">Masuk ke <span class="tk-brand-font">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span></h1>
                             <p class="small text-secondary mb-0">Gunakan email atau nomor telepon aktif yang telah Anda daftarkan.</p>
                         </div>
 
@@ -52,7 +52,7 @@
                         <div>
                             <div class="d-inline-flex align-items-center gap-2 bg-white rounded-pill px-3 py-2 mb-4">
                                 <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="26" height="26" style="display:block;">
-                                <span class="fw-bold small" style="color: var(--ink);">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
+                                <span class="tk-brand-font" style="color: var(--ink); font-size: 1.15rem; line-height: 1;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
                             </div>
                             <h2 class="h1 text-white mb-3">{{ $siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian' }}</h2>
                             <p class="mb-4" style="color: #EDE8FE;">
