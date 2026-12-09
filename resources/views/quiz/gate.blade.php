@@ -3,8 +3,8 @@
 @section('title', 'Gerbang Tes Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
-    <section class="section-spacing">
-        <div class="focused-container">
+    <section class="tk-subhero tk-subhero-analis pb-5">
+        <div class="focused-container position-relative" style="z-index: 2;">
             <div class="paper-card p-4 p-md-5 text-center">
                 @php
                     $answered = $activeSession->answers_count ?? 0;
@@ -12,7 +12,9 @@
                 @endphp
 
                 <span class="badge-editorial mb-3">Sesi Tes Aktif Ditemukan</span>
-                <h1 class="h2 mb-2">Lanjutkan Perjalanan Tesmu?</h1>
+                <h1 class="tk-subhero-title mb-2" style="font-size: clamp(1.7rem, 3.2vw, 2.35rem);">
+                    Lanjutkan <span class="tk-highlight-inline">Perjalanan</span> Tesmu?
+                </h1>
                 <p class="text-secondary mb-4">
                     Anda memiliki sesi tes yang sudah terisi <strong>{{ $answered }} dari {{ $totalQuestions }} pernyataan</strong> ({{ $pct }}%). Pilih untuk melanjutkan dari titik terakhir atau memulai sesi baru dari awal.
                 </p>
@@ -37,5 +39,6 @@
                 </div>
             </div>
         </div>
+        <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
     </section>
 @endsection
