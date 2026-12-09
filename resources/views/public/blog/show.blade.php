@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $article->title . ' — Jurnal ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', $article->title . ' — Jurnal ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', $article->excerpt)
 
 @section('content')
@@ -17,7 +17,7 @@
                 <h1 class="h1 mb-3">{{ $article->title }}</h1>
 
                 <div class="d-flex flex-wrap align-items-center gap-3 small text-secondary pb-4 mb-4 border-bottom" style="border-color: var(--border-subtle) !important;">
-                    <span>Ditulis oleh <strong class="text-dark">{{ $article->author?->name ?? 'Redaksi PetaDiri' }}</strong></span>
+                    <span>Ditulis oleh <strong class="text-dark">{{ $article->author?->name ?? 'Redaksi ' . ($siteSettings['site_name'] ?? 'TipeKamu') }}</strong></span>
                     <span>&middot;</span>
                     <span>{{ $article->published_at?->translatedFormat('d F Y') }}</span>
                     <span>&middot;</span>
