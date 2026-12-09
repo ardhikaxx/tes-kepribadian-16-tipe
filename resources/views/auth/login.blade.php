@@ -22,8 +22,8 @@
 
                     <div>
                         <label for="password" class="form-label small fw-semibold">Kata Sandi</label>
-                        <input id="password" type="password" name="password" class="form-control form-control-editorial @error('password') is-invalid @enderror" placeholder="Masukkan kata sandi" required>
-                        @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <x-password-input id="password" name="password" placeholder="Masukkan kata sandi" :invalid="$errors->has('password')" required />
+                        @error('password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                     </div>
 
                     <div class="form-check">
