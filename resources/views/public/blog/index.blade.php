@@ -3,12 +3,15 @@
 @section('title', 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
-    <section class="section-spacing">
-        <div class="editorial-container">
-            <div class="row align-items-end g-3 mb-4">
+    <!-- Full-Bleed TipeKamu Subhero -->
+    <section class="tk-subhero tk-subhero-bubblegum">
+        <div class="editorial-container position-relative" style="z-index: 2;">
+            <div class="row align-items-end g-4">
                 <div class="col-lg-7">
-                    <span class="badge-editorial mb-2">Jurnal {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
-                    <h1 class="hero-title mb-2">Esai &amp; Panduan Mengenal Diri</h1>
+                    <span class="badge-editorial bg-white mb-3">Jurnal {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
+                    <h1 class="tk-subhero-title mb-2">
+                        Esai &amp; Panduan <span class="tk-highlight-inline">Mengenal Diri</span>
+                    </h1>
                     <p class="text-secondary mb-0">Tulisan mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.</p>
                 </div>
                 <div class="col-lg-5">
@@ -16,8 +19,8 @@
                         @if($activeCategory)
                             <input type="hidden" name="category" value="{{ $activeCategory }}">
                         @endif
-                        <input type="search" name="q" value="{{ $search }}" class="form-control form-control-editorial" placeholder="Cari topik atau kata kunci...">
-                        <button type="submit" class="btn btn-forest px-3">
+                        <input type="search" name="q" value="{{ $search }}" class="form-control form-control-editorial rounded-pill px-4" placeholder="Cari topik atau kata kunci...">
+                        <button type="submit" class="btn btn-hero-white px-3">
                             <i data-lucide="search" style="width:17px;height:17px;"></i>
                         </button>
                     </form>
@@ -25,24 +28,29 @@
             </div>
 
             <!-- Categories -->
-            <div class="d-flex flex-wrap gap-2 mb-4">
-                <a href="{{ route('blog.index', array_filter(['q' => $search])) }}" class="btn btn-sm {{ $activeCategory === '' ? 'btn-forest' : 'btn-outline-forest' }}">
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <a href="{{ route('blog.index', array_filter(['q' => $search])) }}" class="tk-filter-pill text-decoration-none {{ $activeCategory === '' ? 'active' : '' }}">
                     Semua Topik
                 </a>
                 @foreach($categories as $cat)
-                    <a href="{{ route('blog.index', array_filter(['category' => $cat, 'q' => $search])) }}" class="btn btn-sm {{ $activeCategory === $cat ? 'btn-forest' : 'btn-outline-forest' }}">
+                    <a href="{{ route('blog.index', array_filter(['category' => $cat, 'q' => $search])) }}" class="tk-filter-pill text-decoration-none {{ $activeCategory === $cat ? 'active' : '' }}">
                         {{ $cat }}
                     </a>
                 @endforeach
             </div>
+        </div>
+        <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
+    </section>
 
+    <section class="section-spacing pt-4">
+        <div class="editorial-container">
             <!-- Featured Article -->
             @if($featuredArticle)
                 <a href="{{ route('blog.show', $featuredArticle->slug) }}" class="paper-card paper-card-hover p-4 p-md-5 d-block mb-4 text-decoration-none">
                     <div class="row align-items-center g-4">
                         <div class="col-lg-8">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="badge-editorial">Artikel Unggulan</span>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="badge-editorial" style="background-color: var(--violet); color: #FFFFFF; border-color: var(--violet);">Artikel Unggulan</span>
                                 <span class="badge-editorial" style="background-color: var(--bubblegum-soft); color: var(--bubblegum-dark); border-color: rgba(255, 111, 174, 0.35);">{{ $featuredArticle->category }}</span>
                             </div>
                             <h2 class="h2 mb-2">{{ $featuredArticle->title }}</h2>
