@@ -14,10 +14,10 @@
                 @php
                     $level = $row['compatibility_level'] ?? '';
                     $badgeStyle = match ($level) {
-                        'Sangat Selaras' => 'background-color: #E4EFE7; color: #1E4635;',
-                        'Saling Melengkapi' => 'background-color: #E2EEF0; color: #24505C;',
-                        'Dinamis & Bertumbuh' => 'background-color: #FDF1EA; color: #995430;',
-                        default => 'background-color: #ECE8F5; color: #4E4570;',
+                        'Sangat Selaras' => 'background-color: #D9F5F2; color: #0B5A53;',
+                        'Saling Melengkapi' => 'background-color: #EDE8FE; color: #3B2A8C;',
+                        'Dinamis & Bertumbuh' => 'background-color: #FFF1CC; color: #7A5600;',
+                        default => 'background-color: #FFE2EF; color: #8A1F52;',
                     };
                 @endphp
                 <tr>
