@@ -60,9 +60,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-    @if(request()->routeIs('home'))
-        <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-    @endif
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('js/gsap-animations.js') }}?v={{ filemtime(public_path('js/gsap-animations.js')) }}"></script>
     @stack('scripts')
