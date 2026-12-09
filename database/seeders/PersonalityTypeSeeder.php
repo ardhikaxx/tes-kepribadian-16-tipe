@@ -560,7 +560,7 @@ HTML,
             PersonalityType::query()->updateOrCreate(
                 ['type_code' => $type['type_code']],
                 array_merge($type, [
-                    'illustration_path' => 'images/types/'.strtolower($type['type_code']).'.svg',
+                    'illustration_path' => 'images/types/'.strtolower($type['type_code']).'.webp',
                 ])
             );
         }
