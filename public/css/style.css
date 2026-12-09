@@ -1,43 +1,71 @@
 /* ==========================================================================
-   PetaDiri Editorial Personality Assessment Stylesheet
+   TipeKamu Editorial Personality Assessment Stylesheet
    ========================================================================== */
 
 :root {
-    --bg-cream: #F6F3EB;
-    --surface-paper: #FFFDF8;
-    --surface-soft: #FAF7F0;
-    --forest: #285B45;
-    --forest-dark: #1E4635;
-    --forest-soft: #E4EFE7;
-    --sage: #6F9878;
-    --text-primary: #252C27;
-    --text-secondary: #686A63;
-    --text-muted: #85877F;
-    --peach: #F6D6C4;
-    --peach-soft: #FDF1EA;
-    --border-subtle: #E9E5DC;
-    --border-strong: #D7D1C5;
+    /* TipeKamu Brand Core Palette */
+    --violet-soft: #EDE8FE;
+    --violet: #6C4CF1;
+    --violet-dark: #3B2A8C;
 
-    --family-analis: #4E4570;
-    --family-analis-bg: #ECE8F5;
-    --family-diplomat: #285B45;
-    --family-diplomat-bg: #E4EFE7;
-    --family-penjaga: #2F6270;
-    --family-penjaga-bg: #E2EEF0;
-    --family-penjelajah: #B56A43;
-    --family-penjelajah-bg: #F6E5DA;
+    --coral-soft: #FFE6DE;
+    --coral: #FF7A59;
+    --coral-dark: #8C2E14;
 
-    --likert-1: #C86B6B;
-    --likert-2: #D99289;
-    --likert-3: #9D9E95;
-    --likert-4: #6F9878;
-    --likert-5: #285B45;
+    --sunshine-soft: #FFF1CC;
+    --sunshine: #FFC93C;
+    --sunshine-dark: #7A5600;
+
+    --mint-soft: #D9F5F2;
+    --mint: #2EC4B6;
+    --mint-dark: #0B5A53;
+
+    --bubblegum-soft: #FFE2EF;
+    --bubblegum: #FF6FAE;
+    --bubblegum-dark: #8A1F52;
+
+    /* Neutral Palette (60%) */
+    --bg-cream: #FFF8EE;
+    --surface-paper: #FFFFFF;
+    --surface-soft: #FFFDF8;
+    --ink: #1F1B3A;
+    --ink-soft: #4A4566;
+    --text-primary: #1F1B3A;
+    --text-secondary: #4A4566;
+    --text-muted: #6E688A;
+    --border-subtle: #EAE4F5;
+    --border-strong: #D5CCE8;
+
+    /* Semantic Aliases */
+    --forest: var(--violet);
+    --forest-dark: var(--violet-dark);
+    --forest-soft: var(--violet-soft);
+    --sage: var(--mint);
+    --peach: var(--coral);
+    --peach-soft: var(--sunshine-soft);
+
+    /* 4 Personality Families (no red/warning tones) */
+    --family-analis: var(--violet-dark);
+    --family-analis-bg: var(--violet-soft);
+    --family-diplomat: var(--mint-dark);
+    --family-diplomat-bg: var(--mint-soft);
+    --family-penjaga: var(--sunshine-dark);
+    --family-penjaga-bg: var(--sunshine-soft);
+    --family-penjelajah: var(--coral-dark);
+    --family-penjelajah-bg: var(--coral-soft);
+
+    /* Likert 5-Circle Scale (playful, non-warning) */
+    --likert-1: var(--bubblegum);
+    --likert-2: var(--coral);
+    --likert-3: #8E88A8;
+    --likert-4: var(--mint);
+    --likert-5: var(--violet);
 
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 22px;
-    --shadow-paper: 0 8px 28px rgba(37, 44, 39, 0.045);
-    --shadow-hover: 0 14px 34px rgba(37, 44, 39, 0.08);
+    --shadow-paper: 0 8px 28px rgba(31, 27, 58, 0.05);
+    --shadow-hover: 0 14px 34px rgba(108, 76, 241, 0.12);
     --transition-soft: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -45,7 +73,7 @@ html,
 body {
     background-color: var(--bg-cream);
     color: var(--text-primary);
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 16px;
     line-height: 1.65;
     overflow-x: hidden;
@@ -53,9 +81,9 @@ body {
 }
 
 h1, h2, h3, h4, .font-editorial {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     color: var(--text-primary);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
 }
 
 a {
@@ -107,13 +135,14 @@ a:hover {
 }
 
 /* Buttons */
+/* Primary CTA: Coral with Ink text (per TipeKamu brand contrast rules) */
 .btn-forest {
-    background-color: var(--forest);
-    border: 1px solid var(--forest);
-    color: #FFFDF8;
+    background-color: var(--coral);
+    border: 1px solid var(--coral);
+    color: var(--ink);
     border-radius: 999px;
     padding: 0.72rem 1.55rem;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.95rem;
     display: inline-flex;
     align-items: center;
@@ -125,16 +154,18 @@ a:hover {
 
 .btn-forest:hover,
 .btn-forest:focus {
-    background-color: var(--forest-dark);
-    border-color: var(--forest-dark);
-    color: #FFFDF8;
+    background-color: #F26846;
+    border-color: #F26846;
+    color: var(--ink);
     transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(255, 122, 89, 0.28);
 }
 
+/* Secondary Button: Violet outline / soft tint */
 .btn-outline-forest {
-    background-color: transparent;
-    border: 1px solid var(--border-strong);
-    color: var(--text-primary);
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--violet);
+    color: var(--violet-dark);
     border-radius: 999px;
     padding: 0.7rem 1.45rem;
     font-weight: 600;
@@ -149,33 +180,38 @@ a:hover {
 
 .btn-outline-forest:hover,
 .btn-outline-forest:focus {
-    border-color: var(--forest);
-    background-color: var(--forest-soft);
-    color: var(--forest-dark);
+    border-color: var(--violet);
+    background-color: var(--violet);
+    color: #FFFFFF;
 }
 
+/* Highlight CTA on Violet/Dark surfaces: Sunshine with Ink text */
 .btn-peach {
-    background-color: var(--peach);
-    border: 1px solid #EBC2AB;
-    color: var(--text-primary);
+    background-color: var(--sunshine);
+    border: 1px solid var(--sunshine);
+    color: var(--ink);
     border-radius: 999px;
     padding: 0.65rem 1.35rem;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     min-height: 44px;
+    transition: var(--transition-soft);
 }
 
-.btn-peach:hover {
-    background-color: #F0C6AE;
-    color: var(--text-primary);
+.btn-peach:hover,
+.btn-peach:focus {
+    background-color: #F2BC2C;
+    border-color: #F2BC2C;
+    color: var(--ink);
+    transform: translateY(-1px);
 }
 
 /* Navbar */
 .site-navbar {
-    background-color: rgba(246, 243, 235, 0.94);
+    background-color: rgba(255, 248, 238, 0.94);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border-subtle);
     position: sticky;
@@ -187,18 +223,18 @@ a:hover {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 800;
     font-size: 1.35rem;
-    color: var(--text-primary);
+    color: var(--violet);
 }
 
 .brand-dot {
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background-color: var(--forest);
-    color: #FFFDF8;
+    background-color: var(--violet);
+    color: #FFFFFF;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -214,8 +250,8 @@ a:hover {
 
 .nav-link-editorial:hover,
 .nav-link-editorial.active {
-    color: var(--forest);
-    background-color: rgba(40, 91, 69, 0.08);
+    color: var(--violet-dark);
+    background-color: var(--violet-soft);
 }
 
 .mobile-drawer {
@@ -233,9 +269,9 @@ a:hover {
     border-radius: 999px;
     font-size: 0.8rem;
     font-weight: 600;
-    background-color: var(--forest-soft);
-    color: var(--forest);
-    border: 1px solid rgba(40, 91, 69, 0.14);
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    border: 1px solid rgba(108, 76, 241, 0.18);
 }
 
 .family-badge-analis {
@@ -345,14 +381,14 @@ a:hover {
 /* Quiz Likert 5-Circle Controls */
 .quiz-progress-track {
     height: 8px;
-    background-color: #EAE5DA;
+    background-color: var(--mint-soft);
     border-radius: 999px;
     overflow: hidden;
 }
 
 .quiz-progress-fill {
     height: 100%;
-    background-color: var(--forest);
+    background-color: var(--mint);
     border-radius: 999px;
     transition: width 0.28s ease;
 }
@@ -414,15 +450,15 @@ a:hover {
 .likert-option-btn[data-value="5"] .likert-circle { width: 52px; height: 52px; color: var(--likert-5); }
 
 .likert-option-btn[data-value="1"]:hover:not(:disabled) .likert-circle,
-.likert-option-btn[data-value="1"].is-selected .likert-circle { background-color: var(--likert-1); color: #FFFDF8; }
+.likert-option-btn[data-value="1"].is-selected .likert-circle { background-color: var(--likert-1); color: var(--ink); }
 .likert-option-btn[data-value="2"]:hover:not(:disabled) .likert-circle,
-.likert-option-btn[data-value="2"].is-selected .likert-circle { background-color: var(--likert-2); color: #FFFDF8; }
+.likert-option-btn[data-value="2"].is-selected .likert-circle { background-color: var(--likert-2); color: var(--ink); }
 .likert-option-btn[data-value="3"]:hover:not(:disabled) .likert-circle,
-.likert-option-btn[data-value="3"].is-selected .likert-circle { background-color: var(--likert-3); color: #FFFDF8; }
+.likert-option-btn[data-value="3"].is-selected .likert-circle { background-color: var(--likert-3); color: #FFFFFF; }
 .likert-option-btn[data-value="4"]:hover:not(:disabled) .likert-circle,
-.likert-option-btn[data-value="4"].is-selected .likert-circle { background-color: var(--likert-4); color: #FFFDF8; }
+.likert-option-btn[data-value="4"].is-selected .likert-circle { background-color: var(--likert-4); color: var(--ink); }
 .likert-option-btn[data-value="5"]:hover:not(:disabled) .likert-circle,
-.likert-option-btn[data-value="5"].is-selected .likert-circle { background-color: var(--likert-5); color: #FFFDF8; }
+.likert-option-btn[data-value="5"].is-selected .likert-circle { background-color: var(--likert-5); color: #FFFFFF; }
 
 .likert-option-btn.is-selected {
     background-color: var(--surface-soft);
@@ -451,8 +487,8 @@ a:hover {
 
 .form-control-editorial:focus,
 .form-select-editorial:focus {
-    border-color: var(--forest);
-    box-shadow: 0 0 0 3px rgba(40, 91, 69, 0.14);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(108, 76, 241, 0.16);
     background-color: #FFFFFF;
 }
 
@@ -530,10 +566,10 @@ a:hover {
 }
 
 .report-nav-item.active {
-    background-color: var(--forest-soft);
-    color: var(--forest-dark);
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
     font-weight: 600;
-    border-color: rgba(40, 91, 69, 0.2);
+    border-color: rgba(108, 76, 241, 0.24);
 }
 
 .report-mobile-pills {
@@ -615,8 +651,8 @@ a:hover {
 .admin-sidebar {
     width: 268px;
     flex-shrink: 0;
-    background-color: #1D3A2D;
-    color: #E7EFEA;
+    background-color: var(--ink);
+    color: #EDE8FE;
     display: flex;
     flex-direction: column;
     border-right: 1px solid rgba(255, 255, 255, 0.08);
@@ -628,20 +664,20 @@ a:hover {
     gap: 0.7rem;
     padding: 0.65rem 0.95rem;
     border-radius: 10px;
-    color: rgba(255, 253, 248, 0.78);
+    color: rgba(255, 255, 255, 0.8);
     font-size: 0.9rem;
     font-weight: 500;
     margin-bottom: 0.2rem;
 }
 
 .admin-sidebar .admin-nav-link:hover {
-    background-color: rgba(255, 253, 248, 0.08);
-    color: #FFFDF8;
+    background-color: rgba(108, 76, 241, 0.25);
+    color: #FFFFFF;
 }
 
 .admin-sidebar .admin-nav-link.active {
-    background-color: #FFFDF8;
-    color: var(--forest-dark);
+    background-color: var(--violet);
+    color: #FFFFFF;
     font-weight: 600;
 }
 
