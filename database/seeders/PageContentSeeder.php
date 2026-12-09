@@ -13,10 +13,10 @@ class PageContentSeeder extends Seeder
             [
                 'page_key' => 'redaksi',
                 'title' => 'Standar Redaksi & Metodologi',
-                'meta_description' => 'Bagaimana PetaDiri menyusun 48 pernyataan, menghitung spektrum empat dimensi, dan menjaga independensi akses gratis 100%.',
+                'meta_description' => 'Bagaimana TipeKamu menyusun 48 pernyataan, menghitung spektrum empat dimensi, dan menjaga independensi akses gratis 100%.',
                 'content' => <<<'HTML'
-<h2>Komitmen Editorial PetaDiri</h2>
-<p>PetaDiri dibangun di atas keyakinan sederhana: refleksi diri yang jernih dan mendalam tidak seharusnya terkunci di balik paywall atau taktik pemasaran yang memanipulasi kecemasan pengguna. Seluruh 48 pernyataan asesmen, laporan lengkap 22 bagian, Compatibility Matrix 16 tipe, serta file PDF dapat diakses dan diunduh 100% gratis oleh siapa pun.</p>
+<h2>Komitmen Editorial TipeKamu</h2>
+<p>TipeKamu dibangun di atas keyakinan sederhana: refleksi diri yang jernih dan mendalam tidak seharusnya terkunci di balik paywall atau taktik pemasaran yang memanipulasi kecemasan pengguna. Seluruh 48 pernyataan asesmen, laporan lengkap 22 bagian, Compatibility Matrix 16 tipe, serta file PDF dapat diakses dan diunduh 100% gratis oleh siapa pun.</p>
 
 <h2>Metodologi Empat Dimensi</h2>
 <p>Asesmen ini mengukur empat spektrum preferensi psikologis yang populer dalam kerangka 16 tipe kepribadian:</p>
@@ -28,19 +28,19 @@ class PageContentSeeder extends Seeder
 </ul>
 
 <h2>Prinsip Penulisan Tanpa Label Kaku</h2>
-<p>Setiap tipe memiliki kekuatan sekaligus titik buta yang manusiawi. Redaksi PetaDiri menolak membagi tipe menjadi "lebih unggul" atau "lebih lemah". Kami juga menyertakan indikator zona fleksibel apabila skor seseorang berada dekat titik tengah, sehingga pengguna memahami bahwa konteks pekerjaan dan keluarga dapat memengaruhi perilaku nyata.</p>
+<p>Setiap tipe memiliki kekuatan sekaligus titik buta yang manusiawi. Redaksi TipeKamu menolak membagi tipe menjadi "lebih unggul" atau "lebih lemah". Kami juga menyertakan indikator zona fleksibel apabila skor seseorang berada dekat titik tengah, sehingga pengguna memahami bahwa konteks pekerjaan dan keluarga dapat memengaruhi perilaku nyata.</p>
 
 <h2>Batasan Non-Klinis</h2>
-<p>Hasil PetaDiri bukan merupakan evaluasi psikiatris maupun diagnosis kesehatan mental. Apabila Anda membutuhkan pendampingan psikologis klinis, silakan berkonsultasi dengan psikolog berlisensi atau tenaga profesional kesehatan mental.</p>
+<p>Hasil TipeKamu bukan merupakan evaluasi psikiatris maupun diagnosis kesehatan mental. Apabila Anda membutuhkan pendampingan psikologis klinis, silakan berkonsultasi dengan psikolog berlisensi atau tenaga profesional kesehatan mental.</p>
 HTML,
             ],
             [
                 'page_key' => 'privasi',
                 'title' => 'Kebijakan Privasi',
-                'meta_description' => 'Penjelasan transparan tentang bagaimana PetaDiri menyimpan data akun, jawaban tes, dan laporan kepribadian Anda.',
+                'meta_description' => 'Penjelasan transparan tentang bagaimana TipeKamu menyimpan data akun, jawaban tes, dan laporan kepribadian Anda.',
                 'content' => <<<'HTML'
 <h2>Data yang Kami Kumpulkan</h2>
-<p>Untuk menyimpan riwayat tes, melanjutkan sesi kuis yang tertunda, dan menyiapkan laporan PDF personal Anda, PetaDiri mengumpulkan data berikut:</p>
+<p>Untuk menyimpan riwayat tes, melanjutkan sesi kuis yang tertunda, dan menyiapkan laporan PDF personal Anda, TipeKamu mengumpulkan data berikut:</p>
 <ul>
 <li>Identitas akun: nama lengkap/panggilan, alamat email, dan nomor telepon aktif yang Anda daftarkan.</li>
 <li>Data asesmen: jawaban 48 pernyataan Likert, durasi pengerjaan per item, serta konteks opsional (gender untuk penyesuaian visual laporan, situasi kerja/studi, dan konteks keluarga).</li>
@@ -59,13 +59,13 @@ HTML,
             [
                 'page_key' => 'ketentuan',
                 'title' => 'Ketentuan Penggunaan',
-                'meta_description' => 'Ketentuan layanan penggunaan platform tes kepribadian gratis PetaDiri.',
+                'meta_description' => 'Ketentuan layanan penggunaan platform tes kepribadian gratis TipeKamu.',
                 'content' => <<<'HTML'
 <h2>Layanan Gratis &amp; Akses Terbuka</h2>
-<p>Platform PetaDiri disediakan secara gratis untuk penggunaan pribadi, pendidikan, dan refleksi pengembangan diri. Tidak ada biaya tersembunyi, langganan berbayar, maupun pembatasan bab laporan.</p>
+<p>Platform TipeKamu disediakan secara gratis untuk penggunaan pribadi, pendidikan, dan refleksi pengembangan diri. Tidak ada biaya tersembunyi, langganan berbayar, maupun pembatasan bab laporan.</p>
 
 <h2>Penggunaan yang Wajar</h2>
-<p>Dengan mendaftar dan menggunakan PetaDiri, Anda setuju untuk:</p>
+<p>Dengan mendaftar dan menggunakan TipeKamu, Anda setuju untuk:</p>
 <ul>
 <li>Menggunakan informasi akun yang sah dan menjaga kerahasiaan kata sandi Anda sendiri.</li>
 <li>Tidak mencoba mengakses sesi tes, hasil, atau laporan milik pengguna lain.</li>
@@ -79,10 +79,10 @@ HTML,
             [
                 'page_key' => 'bantuan',
                 'title' => 'Pusat Bantuan & Kontak',
-                'meta_description' => 'Jawaban atas pertanyaan umum seputar tes kepribadian PetaDiri serta formulir pesan langsung ke tim kami.',
+                'meta_description' => 'Jawaban atas pertanyaan umum seputar tes kepribadian TipeKamu serta formulir pesan langsung ke tim kami.',
                 'content' => <<<'HTML'
 <h2>Pertanyaan yang Sering Diajukan</h2>
-<p><strong>Apakah tes dan laporan PDF di PetaDiri benar-benar gratis?</strong><br>Ya, 100% gratis. Mulai dari pendaftaran, pengerjaan 48 pernyataan, pembacaan laporan lengkap 22 bagian, hingga pengunduhan PDF tidak dikenakan biaya sama sekali.</p>
+<p><strong>Apakah tes dan laporan PDF di TipeKamu benar-benar gratis?</strong><br>Ya, 100% gratis. Mulai dari pendaftaran, pengerjaan 48 pernyataan, pembacaan laporan lengkap 22 bagian, hingga pengunduhan PDF tidak dikenakan biaya sama sekali.</p>
 <p><strong>Bagaimana jika koneksi terputus saat mengerjakan kuis?</strong><br>Setiap jawaban yang Anda pilih langsung tersimpan aman ke database kami sekaligus dicadangkan sementara di peramban Anda. Saat login kembali, Anda dapat melanjutkan dari pertanyaan terakhir tanpa mengulang dari awal.</p>
 <p><strong>Apakah hasil tipe bisa berubah jika saya mengulang tes?</strong><br>Bisa saja, terutama jika ada dimensi yang berada di zona fleksibel (dekat titik tengah) atau ketika Anda menjawab pada fase kehidupan yang sangat berbeda. Riwayat tes lama Anda tetap tersimpan rapi di dashboard.</p>
 <p><strong>Apakah saya bisa login dengan nomor telepon?</strong><br>Bisa. Pada halaman Masuk, cukup masukkan email atau nomor telepon yang terdaftar beserta kata sandi Anda.</p>
@@ -90,12 +90,12 @@ HTML,
             ],
             [
                 'page_key' => 'tentang',
-                'title' => 'Tentang PetaDiri',
-                'meta_description' => 'Mengenal visi PetaDiri sebagai platform asesmen kepribadian editorial berbahasa Indonesia yang gratis dan mendalam.',
+                'title' => 'Tentang TipeKamu',
+                'meta_description' => 'Mengenal visi TipeKamu sebagai platform asesmen kepribadian editorial berbahasa Indonesia yang gratis dan mendalam.',
                 'content' => <<<'HTML'
-<h2>Mengapa PetaDiri Hadir</h2>
+<h2>Mengapa TipeKamu Hadir</h2>
 <p>Banyak orang ingin memahami pola pikir, gaya komunikasi, dan lingkungan kerja yang paling cocok untuk dirinya, tetapi sering terbentur oleh tes singkat yang dangkal atau laporan penuh istilah teknis yang kaku—dan baru terbuka setelah membayar.</p>
-<p>PetaDiri hadir untuk menjembatani kedalaman refleksi psikologis dengan pengalaman membaca editorial yang hangat, jernih, berbahasa Indonesia alami, dan sepenuhnya gratis untuk semua kalangan.</p>
+<p>TipeKamu hadir untuk menjembatani kedalaman refleksi psikologis dengan pengalaman membaca editorial yang hangat, jernih, berbahasa Indonesia alami, dan sepenuhnya gratis untuk semua kalangan.</p>
 
 <h2>Empat Pilar Pengalaman Kami</h2>
 <ul>
