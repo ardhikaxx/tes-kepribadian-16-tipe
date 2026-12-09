@@ -17,10 +17,10 @@
 <div class="d-flex flex-column w-100 h-100">
     <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none text-white mb-4 px-2">
         <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-white text-dark" style="width:32px;height:32px;">
-            <i data-lucide="compass" style="width:18px;height:18px;color:#285B45;"></i>
+            <i data-lucide="compass" style="width:18px;height:18px;color:#6C4CF1;"></i>
         </span>
         <div>
-            <div class="fw-bold font-editorial" style="line-height:1.1;">{{ $siteSettings['site_name'] ?? 'PetaDiri' }}</div>
+            <div class="fw-bold font-editorial" style="line-height:1.1;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</div>
             <div style="font-size:0.72rem;opacity:0.75;">Admin Panel</div>
         </div>
     </a>
@@ -34,7 +34,7 @@
         @endforeach
     </nav>
 
-    <div class="pt-3 mt-3 border-top border-white border-opacity-10 px-2 small" style="color: rgba(255,253,248,0.68);">
+    <div class="pt-3 mt-3 border-top border-white border-opacity-10 px-2 small" style="color: rgba(237,232,254,0.72);">
         <div>Login sebagai:</div>
         <div class="fw-semibold text-white text-truncate">{{ auth()->user()->email }}</div>
     </div>
