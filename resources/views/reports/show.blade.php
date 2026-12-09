@@ -3,30 +3,36 @@
 @section('title', 'Laporan 22 Bagian: ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
-    <section class="section-spacing pt-4">
-        <div class="editorial-container">
-            <!-- Header Banner -->
-            <div class="paper-card p-4 mb-4">
-                <div class="row align-items-center g-3">
-                    <div class="col-lg-8 d-flex align-items-center gap-3">
-                        <img src="{{ $type->illustration_url }}" alt="{{ $type->type_code }}" style="width:74px;height:74px;" class="flex-shrink-0">
-                        <div>
-                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                <span class="badge-editorial family-badge-{{ $type->family_slug }} border-0">{{ $type->family_name }}</span>
-                                <span class="small text-secondary">Arsip Laporan Lengkap 22 Bagian · 100% Gratis</span>
-                            </div>
-                            <h1 class="h3 mb-0">{{ $preferredName }} — {{ $result->result_type_code }} ({{ $type->nickname }})</h1>
-                        </div>
+    <!-- Family-Colored Full-Bleed Report Header -->
+    <section class="tk-subhero tk-subhero-{{ $type->family_slug }}">
+        <div class="editorial-container position-relative" style="z-index: 2;">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8 d-flex align-items-center gap-3">
+                    <div class="paper-card p-2 flex-shrink-0">
+                        <img src="{{ $type->illustration_url }}" alt="{{ $type->type_code }}" style="width:68px;height:68px;">
                     </div>
-                    <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
-                        <a href="{{ route('hasil.show', $session) }}" class="btn btn-outline-forest btn-sm">Ringkasan Hasil</a>
-                        <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-forest btn-sm">
-                            <i data-lucide="download" style="width:16px;height:16px;"></i>
-                            <span>Unduh PDF Gratis</span>
-                        </a>
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="badge-editorial bg-white border-0">{{ $type->family_name }}</span>
+                            <span class="small text-secondary">Arsip Laporan Lengkap 22 Bagian · 100% Gratis</span>
+                        </div>
+                        <h1 class="h2 mb-0">{{ $preferredName }} — <span class="tk-highlight-inline" style="font-size: 0.9em;">{{ $result->result_type_code }}</span> ({{ $type->nickname }})</h1>
                     </div>
                 </div>
+                <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <a href="{{ route('hasil.show', $session) }}" class="btn btn-outline-forest btn-sm">Ringkasan Hasil</a>
+                    <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-hero-white btn-sm">
+                        <i data-lucide="download" style="width:16px;height:16px;"></i>
+                        <span>Unduh PDF Gratis</span>
+                    </a>
+                </div>
             </div>
+        </div>
+        <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
+    </section>
+
+    <section class="section-spacing pt-4">
+        <div class="editorial-container">
 
             <!-- Mobile Dropdown / Scrollable Pills -->
             <div class="d-lg-none mb-3">
