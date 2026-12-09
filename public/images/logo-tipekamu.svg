@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Logo TipeKamu">
+  <defs>
+    <!-- Base TipeKamu Brand Gradient -->
+    <linearGradient id="tk-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6FAE"/>
+      <stop offset="48%" stop-color="#6C4CF1"/>
+      <stop offset="100%" stop-color="#FF7A59"/>
+    </linearGradient>
+
+    <!-- Soft Mesh Radial Glows (TipeKamu 5 Core Colors) -->
+    <radialGradient id="tk-bubblegum" cx="24%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#FF6FAE" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#FF6FAE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF6FAE" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="tk-violet" cx="72%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#6C4CF1" stop-opacity="1"/>
+      <stop offset="58%" stop-color="#6C4CF1" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#6C4CF1" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="tk-mint" cx="20%" cy="76%" r="48%">
+      <stop offset="0%" stop-color="#2EC4B6" stop-opacity="1"/>
+      <stop offset="62%" stop-color="#2EC4B6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#2EC4B6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="tk-sunshine" cx="56%" cy="86%" r="44%">
+      <stop offset="0%" stop-color="#FFC93C" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#FFC93C" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#FFC93C" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="tk-coral" cx="80%" cy="66%" r="46%">
+      <stop offset="0%" stop-color="#FF7A59" stop-opacity="1"/>
+      <stop offset="58%" stop-color="#FF7A59" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FF7A59" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Symmetrical Cloud-Brain Silhouette ClipPath -->
+    <clipPath id="tk-brain-clip">
+      <!-- Left Hemisphere -->
+      <path d="M122 48
+               C122 30 98 20 82 32
+               C76 37 72 44 70 50
+               C52 46 36 60 39 78
+               C40 84 43 89 46 93
+               C26 98 18 122 30 140
+               C34 146 39 150 44 152
+               C32 166 38 192 58 198
+               C64 200 70 200 75 199
+               C78 216 98 226 114 216
+               C119 213 122 207 122 200
+               Z"/>
+      <!-- Right Hemisphere (exact horizontal mirror across x=128) -->
+      <path d="M134 48
+               C134 30 158 20 174 32
+               C180 37 184 44 186 50
+               C204 46 220 60 217 78
+               C216 84 213 89 210 93
+               C230 98 238 122 226 140
+               C222 146 217 150 212 152
+               C224 166 218 192 198 198
+               C192 200 186 200 181 199
+               C178 216 158 226 142 216
+               C137 213 134 207 134 200
+               Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Brand Color Mesh Clipped to Brain Silhouette -->
+  <g clip-path="url(#tk-brain-clip)">
+    <rect x="0" y="0" width="256" height="256" fill="url(#tk-base)"/>
+    <rect x="0" y="0" width="256" height="256" fill="url(#tk-bubblegum)"/>
+    <rect x="0" y="0" width="256" height="256" fill="url(#tk-violet)"/>
+    <rect x="0" y="0" width="256" height="256" fill="url(#tk-mint)"/>
+    <rect x="0" y="0" width="256" height="256" fill="url(#tk-coral)"/>
+    <rect x="0" y="0" width="256" height="256" fill="url(#tk-sunshine)"/>
+
+    <!-- Flowing White Negative-Space Neural Ribbon Loops (inspired by reference) -->
+    <g fill="none" stroke="#FFFFFF" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left flowing loop connecting upper-left edge to center spine -->
+      <path d="M34 86
+               C48 112 72 126 94 122
+               C110 119 116 105 110 93
+               C103 80 84 78 73 91
+               C61 105 63 134 78 148
+               C93 162 114 156 125 138"/>
+
+      <!-- Right counter-flowing loop connecting center spine to lower-right edge -->
+      <path d="M131 118
+               C142 96 164 84 182 94
+               C198 103 200 128 188 144
+               C177 159 156 162 146 150
+               C137 139 144 123 160 121
+               C181 118 205 134 222 162"/>
+    </g>
+  </g>
+</svg>
