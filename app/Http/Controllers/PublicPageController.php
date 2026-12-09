@@ -136,6 +136,6 @@ class PublicPageController extends Controller
             'status' => ContactMessage::STATUS_UNREAD,
         ]);
 
-        return back()->with('swal_success', 'Terima kasih! Pesan Anda telah kami terima dan akan ditindaklanjuti oleh tim PetaDiri.');
+        return back()->with('swal_success', 'Terima kasih! Pesan Anda telah kami terima dan akan ditindaklanjuti oleh tim TipeKamu.');
     }
 }
