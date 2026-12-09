@@ -10,7 +10,7 @@
                 <div class="col-lg-6">
                     <div class="d-flex align-items-center gap-3 mb-3">
                         <span class="hero-brand-emblem">
-                            <img src="{{ asset('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="46" height="46" style="display:block;">
+                            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="46" height="46" style="display:block;">
                         </span>
                         <div>
                             <div class="fw-bold font-editorial fs-5" style="color: var(--violet); line-height: 1.15;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</div>
@@ -64,7 +64,7 @@
                 <div class="col-lg-6">
                     <div class="paper-card p-3 p-md-4 text-center position-relative">
                         <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: var(--violet-soft); color: var(--violet-dark); font-size: 0.82rem; font-weight: 600;">
-                            <img src="{{ asset('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="22" height="22" style="display:block;">
+                            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="22" height="22" style="display:block;">
                             <span>{{ $siteSettings['site_name'] ?? 'TipeKamu' }} · 16 Tipe Kepribadian</span>
                         </div>
                         <img src="{{ asset('images/hero-editorial.svg') }}" alt="Ilustrasi Laporan Kepribadian TipeKamu" class="img-fluid rounded-4">
