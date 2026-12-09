@@ -3,144 +3,194 @@
 @section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
 
 @section('content')
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="editorial-container">
-            <div class="row align-items-center g-4 g-lg-5">
-                <div class="col-lg-6">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <span class="hero-brand-emblem">
-                            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="46" height="46" style="display:block;">
-                        </span>
-                        <div>
-                            <div class="fw-bold font-editorial fs-5" style="color: var(--violet); line-height: 1.15;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</div>
-                            <div class="small text-secondary">{{ $siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian' }}</div>
-                        </div>
-                    </div>
+    <!-- Hero Section (Full-bleed, no card, flat solid colors + interactive physics canvas) -->
+    <section class="tk-hero-section">
+        <canvas id="tkHeroPhysicsCanvas" class="tk-hero-physics-canvas" aria-hidden="true"></canvas>
+        <div class="editorial-container position-relative" style="z-index: 2;">
+            <div class="tk-hero-header text-center position-relative">
+                <p class="tk-hero-eyebrow mb-3">SAATNYA KENALI DIRIMU</p>
+                <h1 class="tk-hero-title mb-3">
+                    <span class="tk-hero-highlight">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
+                    <span>16 Tipe</span><br>
+                    <span>Kepribadian</span>
+                </h1>
+                <p class="tk-hero-subtitle mx-auto mb-4">
+                    {{ $siteSettings['hero_headline'] ?? 'Kenali Pola Dirimu, Pahami Cara Kamu Menjalani Dunia.' }}
+                </p>
 
-                    <div class="d-inline-flex flex-wrap align-items-center gap-2 mb-3">
-                        <span class="badge-editorial">
-                            <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
-                            <span>100% Gratis Selamanya</span>
-                        </span>
-                        <span class="badge-editorial" style="background-color: var(--sunshine-soft); color: var(--sunshine-dark); border-color: rgba(255, 201, 60, 0.45);">
-                            <i data-lucide="clock" style="width:14px;height:14px;"></i>
-                            <span>{{ $siteSettings['estimated_duration'] ?? '8–10 menit' }} · 48 Pernyataan</span>
-                        </span>
-                    </div>
-
-                    <h1 class="hero-title mb-3">{{ $siteSettings['hero_headline'] ?? 'Kenali Pola Dirimu, Pahami Cara Kamu Menjalani Dunia.' }}</h1>
-                    <p class="lead text-secondary mb-4" style="font-size: 1.08rem;">
-                        {{ $siteSettings['hero_subtitle'] ?? 'Tes kepribadian 16 tipe berbasis empat dimensi psikologi preferensi dengan laporan lengkap 22 bagian dan PDF gratis.' }}
-                    </p>
-
-                    <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-                        <a href="{{ route('tes.start') }}" class="btn btn-forest btn-lg">
-                            <span>Mulai Tes Gratis</span>
-                            <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
-                        </a>
-                        <a href="{{ route('atlas') }}" class="btn btn-outline-forest">
-                            <i data-lucide="grid" style="width:17px;height:17px;"></i>
-                            <span>Lihat 16 Tipe</span>
-                        </a>
-                    </div>
-
-                    <div class="d-flex flex-wrap gap-4 pt-2 small text-secondary">
-                        <div>
-                            <div class="fw-bold fs-5 text-dark font-editorial">{{ $siteSettings['participant_count'] ?? '48.200+' }}</div>
-                            <div>Peserta Reflektif</div>
-                        </div>
-                        <div class="border-start ps-4" style="border-color: var(--border-strong) !important;">
-                            <div class="fw-bold fs-5 text-dark font-editorial">{{ $siteSettings['reports_downloaded'] ?? '31.500+' }}</div>
-                            <div>Laporan PDF Diunduh</div>
-                        </div>
-                        <div class="border-start ps-4" style="border-color: var(--border-strong) !important;">
-                            <div class="fw-bold fs-5 text-dark font-editorial">22 Bab</div>
-                            <div>Tanpa Paywall</div>
-                        </div>
-                    </div>
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 mb-3">
+                    <a href="{{ route('tes.start') }}" class="btn btn-hero-white btn-lg">
+                        <span>Mulai Tes Gratis</span>
+                        <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                    </a>
+                    <a href="{{ route('atlas') }}" class="btn btn-outline-forest">
+                        <i data-lucide="grid" style="width:17px;height:17px;"></i>
+                        <span>Lihat 16 Tipe</span>
+                    </a>
                 </div>
 
-                <div class="col-lg-6">
-                    <div class="paper-card p-3 p-md-4 text-center position-relative">
-                        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background-color: var(--violet-soft); color: var(--violet-dark); font-size: 0.82rem; font-weight: 600;">
-                            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="22" height="22" style="display:block;">
-                            <span>{{ $siteSettings['site_name'] ?? 'TipeKamu' }} · 16 Tipe Kepribadian</span>
-                        </div>
-                        <img src="{{ asset('images/hero-editorial.svg') }}" alt="Ilustrasi Laporan Kepribadian TipeKamu" class="img-fluid rounded-4">
+                <!-- Subtle Trust Metrics Bar -->
+                <div class="tk-hero-metrics">
+                    <div class="tk-hero-metric-item">
+                        <span class="tk-hero-metric-val">{{ $siteSettings['participant_count'] ?? '48.200+' }}</span>
+                        <span class="tk-hero-metric-lbl">Peserta Reflektif</span>
+                    </div>
+                    <span class="tk-hero-metric-sep" aria-hidden="true"></span>
+                    <div class="tk-hero-metric-item">
+                        <span class="tk-hero-metric-val">{{ $siteSettings['reports_downloaded'] ?? '31.500+' }}</span>
+                        <span class="tk-hero-metric-lbl">PDF Diunduh</span>
                     </div>
                 </div>
             </div>
+
+            <!-- Centerpiece Stage: Floating Violet Capsule Pills + Giant Sunset-Horizon Logo (Desktop + Mobile!) -->
+            <div class="tk-hero-stage position-relative">
+                <div class="tk-float-pill tk-pill-violet tk-pos-l1">ENFP · Ceria</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-l2 d-none d-md-inline-flex">INFJ · Peka</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-l3">( ^‿^ )</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-l4">100% Gratis!</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-l5 d-none d-lg-inline-flex">INTJ · Visioner</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-l6 d-none d-md-inline-flex">22 Bab Lengkap</div>
+
+                <div class="tk-hero-logo-center">
+                    <img
+                        src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}"
+                        alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}"
+                        class="tk-hero-logo-img"
+                        width="580"
+                        height="580"
+                    >
+                </div>
+
+                <div class="tk-float-pill tk-pill-violet tk-pos-r1">ENTP · Penasaran</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-r2">( •̀ ᴗ •́ )</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-r3 d-none d-md-inline-flex">ISFP · Hangat</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-r4">PDF Gratis</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-r5 d-none d-lg-inline-flex">{{ $siteSettings['estimated_duration'] ?? '8–10 menit' }}</div>
+                <div class="tk-float-pill tk-pill-violet tk-pos-r6 d-none d-md-inline-flex">48 Pernyataan</div>
+            </div>
+        </div>
+
+        <!-- Subtle Bottom Fade Overlay into Next Section -->
+        <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
+    </section>
+
+    <!-- Lusion-Style Scrubbed Manifesto Text Illumination -->
+    <section class="tk-manifesto-section">
+        <div class="editorial-container text-center">
+            <span class="badge-editorial mb-4">Filosofi TipeKamu</span>
+            <p class="tk-manifesto-text mx-auto mb-0" data-scrub-manifesto>
+                Setiap orang punya cara unik mengisi energi, memproses dunia, mengambil keputusan, dan menata hidup. Pahami polamu secara jernih — 100% gratis selamanya.
+            </p>
         </div>
     </section>
 
-    <!-- 22-Section Report Preview Carousel -->
-    <section class="section-spacing section-divider">
+    <!-- 22-Section Report Preview (Compact Interactive Split-Panel) -->
+    <section class="section-spacing">
         <div class="editorial-container">
             <div class="row align-items-end mb-4 g-3">
                 <div class="col-lg-8">
                     <span class="badge-editorial mb-2">Isi Laporan Lengkap</span>
                     <h2 class="h1 mb-2">Gambaran 22 Bagian Laporan Pribadimu</h2>
-                    <p class="text-secondary mb-0">Tidak ada halaman yang dikunci. Setelah menyelesaikan tes, seluruh 22 bab dan file PDF terbuka penuh secara gratis.</p>
+                    <p class="text-secondary mb-0">Tidak ada halaman yang dikunci. Seluruh 22 bab dan file PDF terbuka penuh secara gratis setelah tes selesai.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="{{ route('tes.start') }}" class="btn btn-outline-forest btn-sm">Coba &amp; Dapatkan Milikmu</a>
+                    <a href="{{ route('tes.start') }}" class="btn btn-outline-forest btn-sm">
+                        <span>Coba &amp; Dapatkan Milikmu</span>
+                        <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+                    </a>
                 </div>
             </div>
 
-            <div id="reportPreviewCarousel" class="paper-card p-3 p-md-4 mb-4">
-                <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
-                    <span class="small fw-semibold text-secondary">Pratinjau Bab Laporan</span>
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="small fw-semibold text-dark me-2" data-carousel-counter>1 / {{ $reportSections->count() }}</span>
-                        <button type="button" class="carousel-control-btn" data-carousel-prev aria-label="Bab sebelumnya">
-                            <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
-                        </button>
-                        <button type="button" class="carousel-control-btn" data-carousel-next aria-label="Bab berikutnya">
-                            <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
-                        </button>
-                    </div>
-                </div>
+            <div id="reportPreviewCarousel" class="tk-report-shell">
+                <div class="row g-0">
+                    <div class="col-lg-5 tk-report-toc-pane">
+                        <div class="tk-report-toc-header">
+                            <span class="fw-bold small text-uppercase" style="letter-spacing: 0.06em; color: var(--ink);">Daftar 22 Bab</span>
+                            <span class="tk-report-free-tag">Gratis + PDF</span>
+                        </div>
 
-                <div class="report-carousel-viewport">
-                    <div class="report-carousel-track">
-                        @foreach($reportSections as $sec)
-                            @php
-                                $previewBody = preg_replace(
-                                    ['/\{\{preferred_name\}\}/', '/\{\{type_code\}\}/', '/\{\{nickname\}\}/', '/\{\{family_name\}\}/', '/\{\{work_situation\}\}/', '/\{\{family_context\}\}/', '/\{\{[A-Za-z0-9_]+\}\}/'],
-                                    ['Kamu', 'ENFP', 'Pemantik Inspirasi', 'Diplomat', 'Pekerjaan/Studi', 'Keluarga', '...'],
-                                    $sec->content_body
-                                );
-                            @endphp
-                            <div class="report-carousel-slide px-1">
-                                <div class="soft-surface p-4">
-                                    <div class="small fw-bold mb-1" style="color: var(--forest);">BAGIAN {{ $sec->section_number }} DARI 22</div>
-                                    <h3 class="h4 mb-2">{{ $sec->section_title }}</h3>
-                                    <p class="text-secondary mb-0">
-                                        {{ \Illuminate\Support\Str::limit(strip_tags($previewBody), 260) }}
-                                    </p>
+                        <div class="tk-report-toc-list" role="tablist" aria-label="Daftar 22 Bagian Laporan">
+                            @foreach($reportSections as $idx => $sec)
+                                <button type="button" class="tk-toc-btn" data-carousel-jump="{{ $idx }}">
+                                    <span class="tk-toc-num">{{ str_pad((string)$sec->section_number, 2, '0', STR_PAD_LEFT) }}</span>
+                                    <span class="tk-toc-title">{{ $sec->section_title }}</span>
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 tk-report-preview-pane d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="tk-report-counter-pill" data-carousel-counter>1 / {{ $reportSections->count() }}</span>
+                                    <span class="small text-secondary d-none d-sm-inline">Pratinjau Bab</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button type="button" class="carousel-control-btn tk-ctrl-sm" data-carousel-prev aria-label="Bab sebelumnya">
+                                        <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
+                                    </button>
+                                    <button type="button" class="carousel-control-btn tk-ctrl-sm" data-carousel-next aria-label="Bab berikutnya">
+                                        <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+                                    </button>
                                 </div>
                             </div>
-                        @endforeach
+
+                            <div class="tk-report-progress-track mb-4">
+                                <div class="tk-report-progress-fill" data-carousel-progress style="width: {{ $reportSections->count() > 0 ? round(100 / $reportSections->count(), 1) : 100 }}%;"></div>
+                            </div>
+
+                            <div class="report-carousel-viewport">
+                                <div class="report-carousel-track">
+                                    @php
+                                        $accentStyles = [
+                                            ['bg' => '#EDE8FE', 'color' => '#3B2A8C'],
+                                            ['bg' => '#D9F5F2', 'color' => '#0B5A53'],
+                                            ['bg' => '#FFF1CC', 'color' => '#7A5600'],
+                                            ['bg' => '#FFE6DE', 'color' => '#8C2E14'],
+                                            ['bg' => '#FFE2EF', 'color' => '#8A1F52'],
+                                        ];
+                                    @endphp
+                                    @foreach($reportSections as $idx => $sec)
+                                        @php
+                                            $accent = $accentStyles[$idx % count($accentStyles)];
+                                            $previewBody = preg_replace(
+                                                ['/\{\{preferred_name\}\}/', '/\{\{type_code\}\}/', '/\{\{nickname\}\}/', '/\{\{family_name\}\}/', '/\{\{work_situation\}\}/', '/\{\{family_context\}\}/', '/\{\{[A-Za-z0-9_]+\}\}/'],
+                                                ['Kamu', 'ENFP', 'Pemantik Inspirasi', 'Diplomat', 'Pekerjaan/Studi', 'Keluarga', '...'],
+                                                $sec->content_body
+                                            );
+                                        @endphp
+                                        <div class="report-carousel-slide">
+                                            <span class="tk-chapter-chip mb-3" style="background-color: {{ $accent['bg'] }}; color: {{ $accent['color'] }};">
+                                                BAB {{ str_pad((string)$sec->section_number, 2, '0', STR_PAD_LEFT) }} DARI 22
+                                            </span>
+                                            <h3 class="h3 mb-3">{{ $sec->section_title }}</h3>
+                                            <p class="text-secondary mb-0" style="line-height: 1.72;">
+                                                {{ \Illuminate\Support\Str::limit(strip_tags($previewBody), 280) }}
+                                            </p>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tk-report-preview-footer mt-4 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-color: var(--border-subtle) !important;">
+                            <div class="d-flex align-items-center gap-2 small text-secondary">
+                                <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--mint-dark);"></i>
+                                <span>Otomatis dipersonalisasi sesuai hasil tesmu &amp; siap unduh PDF</span>
+                            </div>
+                            <a href="{{ route('tes.start') }}" class="small fw-bold" style="color: var(--violet);">
+                                Mulai Tes &rarr;
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- 22 Section Titles Grid -->
-            <div class="row g-2">
-                @foreach($reportSections as $idx => $sec)
-                    <div class="col-md-6 col-lg-4">
-                        <button type="button" class="report-nav-item border bg-white bg-opacity-75" data-carousel-jump="{{ $idx }}">
-                            <span class="fw-bold" style="color: var(--forest); min-width: 24px;">{{ str_pad((string)$sec->section_number, 2, '0', STR_PAD_LEFT) }}</span>
-                            <span>{{ $sec->section_title }}</span>
-                        </button>
-                    </div>
-                @endforeach
             </div>
         </div>
     </section>
 
-    <!-- How It Works -->
+    <!-- How It Works — Lusion Sticky 3D Card-Stacking Deck -->
     <section class="section-spacing section-divider">
         <div class="editorial-container">
             <div class="text-center mb-5">
@@ -149,35 +199,58 @@
                 <p class="text-secondary mb-0">Dirancang agar tenang, fokus, dan langsung memberi manfaat nyata.</p>
             </div>
 
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="paper-card p-4 h-100">
-                        <div class="brand-dot mb-3">
-                            <i data-lucide="user-plus" style="width:18px;height:18px;"></i>
+            <div class="tk-stack-deck" data-stack-deck>
+                <div class="tk-stack-card" style="background-color: var(--violet-soft); border-color: rgba(108,76,241,0.22);">
+                    <div class="row align-items-center g-4">
+                        <div class="col-md-2 text-md-center">
+                            <div class="tk-stack-num" style="color: var(--violet);">01</div>
                         </div>
-                        <div class="small fw-bold text-secondary mb-1">LANGKAH 01</div>
-                        <h3 class="h5 mb-2">Daftar Akun Gratis</h3>
-                        <p class="text-secondary small mb-0">Buat akun dengan email dan nomor telepon aktif dalam 30 detik agar progres dan arsip laporanmu tersimpan aman.</p>
+                        <div class="col-md-7">
+                            <span class="badge-editorial bg-white mb-2">LANGKAH 01 · 30 DETIK</span>
+                            <h3 class="h2 mb-2">Daftar Akun Gratis</h3>
+                            <p class="text-secondary mb-0">Buat akun dengan email dan nomor telepon aktif dalam 30 detik agar progres dan arsip laporanmu tersimpan aman kapan saja.</p>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <div class="tk-stack-icon-box" style="background-color: var(--violet); color: #FFFFFF;">
+                                <i data-lucide="user-plus" style="width:28px;height:28px;"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="paper-card p-4 h-100">
-                        <div class="brand-dot mb-3" style="background-color: var(--sage);">
-                            <i data-lucide="check-circle" style="width:18px;height:18px;"></i>
+
+                <div class="tk-stack-card" style="background-color: var(--mint-soft); border-color: rgba(46,196,182,0.28);">
+                    <div class="row align-items-center g-4">
+                        <div class="col-md-2 text-md-center">
+                            <div class="tk-stack-num" style="color: var(--mint-dark);">02</div>
                         </div>
-                        <div class="small fw-bold text-secondary mb-1">LANGKAH 02</div>
-                        <h3 class="h5 mb-2">Jawab 48 Pernyataan</h3>
-                        <p class="text-secondary small mb-0">Satu pernyataan per layar dengan skala 5 titik dan tiga checkpoint reflektif setiap 12 pertanyaan.</p>
+                        <div class="col-md-7">
+                            <span class="badge-editorial bg-white mb-2" style="color: var(--mint-dark);">LANGKAH 02 · 8–10 MENIT</span>
+                            <h3 class="h2 mb-2">Jawab 48 Pernyataan</h3>
+                            <p class="text-secondary mb-0">Satu pernyataan per layar dengan skala 5 titik dan tiga checkpoint reflektif setiap 12 pertanyaan agar tetap fokus tanpa kelelahan.</p>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <div class="tk-stack-icon-box" style="background-color: var(--mint); color: var(--ink);">
+                                <i data-lucide="check-circle" style="width:28px;height:28px;"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="paper-card p-4 h-100">
-                        <div class="brand-dot mb-3" style="background-color: var(--family-penjelajah);">
-                            <i data-lucide="file-down" style="width:18px;height:18px;"></i>
+
+                <div class="tk-stack-card" style="background-color: var(--sunshine-soft); border-color: rgba(255,201,60,0.4);">
+                    <div class="row align-items-center g-4">
+                        <div class="col-md-2 text-md-center">
+                            <div class="tk-stack-num" style="color: var(--sunshine-dark);">03</div>
                         </div>
-                        <div class="small fw-bold text-secondary mb-1">LANGKAH 03</div>
-                        <h3 class="h5 mb-2">Baca &amp; Unduh 22 Bagian</h3>
-                        <p class="text-secondary small mb-0">Pahami spektrum empat dimensimu, Compatibility Matrix 16 tipe, dan unduh PDF lengkap 22 halaman gratis.</p>
+                        <div class="col-md-7">
+                            <span class="badge-editorial bg-white mb-2" style="color: var(--sunshine-dark);">LANGKAH 03 · 100% GRATIS</span>
+                            <h3 class="h2 mb-2">Baca &amp; Unduh 22 Bagian</h3>
+                            <p class="text-secondary mb-0">Pahami spektrum empat dimensimu, Compatibility Matrix 16 tipe, dan unduh PDF lengkap 22 halaman gratis tanpa paywall.</p>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <div class="tk-stack-icon-box" style="background-color: var(--sunshine); color: var(--ink);">
+                                <i data-lucide="file-down" style="width:28px;height:28px;"></i>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -207,7 +280,7 @@
                     </div>
 
                     <div class="paper-card p-4" style="border-color: rgba(108,76,241,0.28); background-color: var(--violet-soft);">
-                        <div class="d-flex align-items-center gap-2 mb-2 fw-semibold small" style="color: var(--forest);">
+                        <div class="d-flex align-items-center gap-2 mb-2 fw-semibold small" style="color: var(--violet-dark);">
                             <i data-lucide="sun" style="width:16px;height:16px;"></i>
                             <span>SESUDAH MEMAHAMI POLA DIRI</span>
                         </div>
@@ -219,14 +292,13 @@
                     </div>
                 </div>
 
-                <!-- Sample ENFP Card -->
                 @if($sampleType)
                     <div class="col-lg-6">
                         <div class="paper-card p-4 h-100 d-flex flex-column justify-content-between">
                             <div>
                                 <div class="d-flex align-items-center justify-content-between mb-3">
                                     <span class="badge-editorial family-badge-diplomat border-0">Contoh Kartu Hasil</span>
-                                    <span class="fw-bold font-editorial fs-4" style="color: var(--forest);">{{ $sampleType->type_code }}</span>
+                                    <span class="fw-bold font-editorial fs-4" style="color: var(--violet);">{{ $sampleType->type_code }}</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-3 mb-3">
                                     <img src="{{ $sampleType->illustration_url }}" alt="{{ $sampleType->type_code }}" style="width: 92px; height: 92px;" class="flex-shrink-0">
@@ -256,47 +328,135 @@
         </div>
     </section>
 
-    <!-- 4 Personality Families -->
-    <section class="section-spacing section-divider">
-        <div class="editorial-container">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
-                <div>
-                    <span class="badge-editorial mb-2">Empat Keluarga Besar</span>
-                    <h2 class="h1 mb-1">Mengenal 16 Tipe Kepribadian</h2>
-                    <p class="text-secondary mb-0">Dikelompokkan berdasarkan cara utama memahami dunia dan menimbang keputusan.</p>
+    <!-- GSAP Pinned Horizontal Scroll Showcase: 4 Personality Families -->
+    <section id="tkHorizontalShowcase" class="tk-hscroll-section section-divider">
+        <div class="tk-hscroll-pin">
+            <div class="editorial-container tk-hscroll-header">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+                    <div>
+                        <span class="badge-editorial mb-2">Empat Keluarga Besar · Scroll Interaktif</span>
+                        <h2 class="h1 mb-1">Mengenal 16 Tipe Kepribadian</h2>
+                        <p class="text-secondary mb-0">Scroll ke bawah untuk menggeser galeri 4 keluarga besar secara horizontal.</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="tk-hscroll-hint d-none d-lg-inline-flex align-items-center gap-2 small fw-semibold">
+                            <span>Geser otomatis saat scroll</span>
+                            <i data-lucide="move-right" style="width:16px;height:16px;"></i>
+                        </span>
+                        <a href="{{ route('atlas') }}" class="btn btn-outline-forest btn-sm">Buka Atlas Lengkap</a>
+                    </div>
                 </div>
-                <a href="{{ route('atlas') }}" class="btn btn-outline-forest btn-sm">Buka Atlas Lengkap</a>
             </div>
 
             @php
                 $familyMeta = [
-                    'Analis' => ['desc' => 'Pemikir strategis, pencipta sistem, dan penjelajah konsep logis.', 'badge' => 'family-badge-analis'],
-                    'Diplomat' => ['desc' => 'Penggerak nilai kemanusiaan, empati mendalam, dan pencari makna.', 'badge' => 'family-badge-diplomat'],
-                    'Penjaga' => ['desc' => 'Pilar keandalan, keteraturan praktis, dan penjaga komitmen bersama.', 'badge' => 'family-badge-penjaga'],
-                    'Penjelajah' => ['desc' => 'Eksekutor tangkas, seniman momen kini, dan pemecah masalah nyata.', 'badge' => 'family-badge-penjelajah'],
+                    'Analis' => [
+                        'num' => '01',
+                        'desc' => 'Pemikir strategis, pencipta sistem, dan penjelajah konsep logis yang tajam melihat pola jangka panjang.',
+                        'bg' => '#EDE8FE',
+                        'text' => '#3B2A8C',
+                        'pill_bg' => '#6C4CF1',
+                        'pill_text' => '#FFFFFF',
+                    ],
+                    'Diplomat' => [
+                        'num' => '02',
+                        'desc' => 'Penggerak nilai kemanusiaan, empati mendalam, dan pencari makna yang menginspirasi orang di sekitarnya.',
+                        'bg' => '#D9F5F2',
+                        'text' => '#0B5A53',
+                        'pill_bg' => '#2EC4B6',
+                        'pill_text' => '#1F1B3A',
+                    ],
+                    'Penjaga' => [
+                        'num' => '03',
+                        'desc' => 'Pilar keandalan, keteraturan praktis, dan penjaga komitmen bersama yang hangat dan terstruktur.',
+                        'bg' => '#FFF1CC',
+                        'text' => '#7A5600',
+                        'pill_bg' => '#FFC93C',
+                        'pill_text' => '#1F1B3A',
+                    ],
+                    'Penjelajah' => [
+                        'num' => '04',
+                        'desc' => 'Eksekutor tangkas, seniman momen kini, dan pemecah masalah nyata yang adaptif di segala situasi.',
+                        'bg' => '#FFE6DE',
+                        'text' => '#8C2E14',
+                        'pill_bg' => '#FF7A59',
+                        'pill_text' => '#1F1B3A',
+                    ],
                 ];
             @endphp
 
-            <div class="row g-3">
-                @foreach($familyMeta as $famName => $meta)
-                    @php $famTypes = $families->get($famName, collect()); @endphp
-                    <div class="col-md-6 col-lg-3">
-                        <div class="paper-card p-4 h-100 d-flex flex-column">
-                            <span class="badge-editorial {{ $meta['badge'] }} border-0 align-self-start mb-2">{{ $famName }}</span>
-                            <p class="small text-secondary mb-3">{{ $meta['desc'] }}</p>
-                            <div class="d-flex flex-wrap gap-2 mt-auto">
-                                @foreach($famTypes as $t)
-                                    <a href="{{ route('type.show', $t->type_code) }}" class="btn btn-sm btn-outline-forest px-3 py-1" style="font-size:0.82rem;">
-                                        {{ $t->type_code }}
-                                    </a>
-                                @endforeach
+            <div class="tk-hscroll-viewport">
+                <div class="tk-hscroll-track">
+                    <div class="tk-hscroll-panel tk-hscroll-panel-intro">
+                        <div class="tk-hpanel-inner tk-hpanel-violet d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <span class="tk-hpanel-tag-light mb-3">4 KELUARGA · 16 TIPE</span>
+                                <h3 class="display-6 fw-bold text-white mb-3" style="line-height: 1.15;">Setiap Tipe Punya Kekuatan Unik.</h3>
+                                <p class="mb-0" style="color: #EDE8FE; max-width: 340px;">
+                                    Tidak ada tipe yang lebih unggul atau lebih lemah. Jelajahi keempat keluarga besar untuk melihat bagaimana tiap pola berpikir bekerja.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-4 mt-4 border-top" style="border-color: rgba(255,255,255,0.22) !important;">
+                                <span class="small fw-semibold text-white">Scroll untuk lanjut ke kanan</span>
+                                <span class="tk-hpanel-arrow-circle">
+                                    <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                                </span>
                             </div>
                         </div>
                     </div>
-                @endforeach
+
+                    @foreach($familyMeta as $famName => $meta)
+                        @php $famTypes = $families->get($famName, collect()); @endphp
+                        <div class="tk-hscroll-panel">
+                            <div class="tk-hpanel-inner d-flex flex-column justify-content-between h-100" style="background-color: {{ $meta['bg'] }};">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="tk-hpanel-pill" style="background-color: {{ $meta['pill_bg'] }}; color: {{ $meta['pill_text'] }};">
+                                            KELUARGA {{ strtoupper($famName) }}
+                                        </span>
+                                        <span class="tk-hpanel-num" style="color: {{ $meta['text'] }};">{{ $meta['num'] }}</span>
+                                    </div>
+                                    <h3 class="h2 fw-bold mb-2" style="color: var(--ink);">{{ $famName }}</h3>
+                                    <p class="small mb-4" style="color: var(--ink-soft);">{{ $meta['desc'] }}</p>
+                                </div>
+
+                                <div class="row g-2">
+                                    @foreach($famTypes as $t)
+                                        <div class="col-6">
+                                            <a href="{{ route('type.show', $t->type_code) }}" class="tk-hpanel-type-card text-decoration-none">
+                                                <div class="fw-bold font-editorial fs-5" style="color: {{ $meta['text'] }};">{{ $t->type_code }}</div>
+                                                <div class="small text-secondary text-truncate">{{ $t->nickname }}</div>
+                                            </a>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="editorial-container mt-3">
+                <div class="tk-hscroll-progress-wrap">
+                    <div class="tk-hscroll-progress-bar" data-hscroll-progress></div>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Infinite GSAP Marquee Ticker Strip -->
+    <div class="tk-marquee-strip" aria-hidden="true">
+        <div class="tk-marquee-track" data-gsap-marquee>
+            @for($loopCopy = 0; $loopCopy < 2; $loopCopy++)
+                <div class="tk-marquee-group">
+                    @foreach(['INTJ · Arsitek', 'INTP · Pemikir', 'ENTJ · Komandan', 'ENTP · Inovator', 'INFJ · Advokat', 'INFP · Mediator', 'ENFJ · Protagonis', 'ENFP · Pemantik', 'ISTJ · Logistik', 'ISFJ · Pelindung', 'ESTJ · Eksekutif', 'ESFJ · Konsul', 'ISTP · Virtuoso', 'ISFP · Petualang', 'ESTP · Pengusaha', 'ESFP · Penghibur'] as $label)
+                        <span class="tk-marquee-item">{{ $label }}</span>
+                        <span class="tk-marquee-dot">&bull;</span>
+                    @endforeach
+                </div>
+            @endfor
+        </div>
+    </div>
 
     <!-- Latest Journal Articles -->
     @if($latestArticles->isNotEmpty())
@@ -366,7 +526,7 @@
                 <div class="col-lg-5">
                     <div class="paper-card p-4 p-md-5 text-center" style="background-color: var(--violet); color: #FFFFFF;">
                         <h3 class="h2 text-white mb-3">Siap Mengenal Dirimu Lebih Jernih?</h3>
-                        <p class="mb-4" style="color: rgba(255,255,255,0.88);">
+                        <p class="mb-4" style="color: #EDE8FE;">
                             Luangkan 8–10 menit untuk menjawab 48 pernyataan dan bawa pulang laporan lengkap 22 bagian serta PDF pribadi secara gratis.
                         </p>
                         <a href="{{ route('tes.start') }}" class="btn btn-peach rounded-pill px-4 py-2 fw-bold">
