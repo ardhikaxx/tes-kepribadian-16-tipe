@@ -27,7 +27,7 @@ class ArticleSeeder extends Seeder
                 'cover_image_path' => 'images/types/enfp.svg',
                 'content' => <<<'HTML'
 <p>Banyak peserta tes kepribadian merasa bingung ketika melihat hasil mereka menunjukkan persentase 54% Ekstrovert dan 46% Introvert. Pertanyaan yang paling sering muncul adalah: "Jadi saya sebenarnya yang mana? Mengapa hasilnya tidak tegas?"</p>
-<p>Dalam pengukuran psikologis berbasis spektrum, skor yang berada di dekat titik tengah justru sangat wajar dan sering dijumpai. Pada sistem PetaDiri, ketika nilai sumbu berada dalam rentang -15 hingga +15, dimensi tersebut ditandai sebagai <strong>Zona Fleksibel</strong>.</p>
+<p>Dalam pengukuran psikologis berbasis spektrum, skor yang berada di dekat titik tengah justru sangat wajar dan sering dijumpai. Pada sistem TipeKamu, ketika nilai sumbu berada dalam rentang -15 hingga +15, dimensi tersebut ditandai sebagai <strong>Zona Fleksibel</strong>.</p>
 <h3>Apa Artinya Berada di Zona Fleksibel?</h3>
 <p>Artinya, kecenderunganmu di dimensi itu bersifat kontekstual. Kamu dapat mengakses energi sosial dengan cukup nyaman ketika situasi membutuhkan kolaborasi, tetapi juga menikmati ruang hening tanpa merasa tersiksa. Alih-alih menjadi tanda kebingungan, fleksibilitas ini sering memudahkan seseorang menjembatani dua tipe rekan kerja yang bertolak belakang.</p>
 <h3>Cara Menyikapi Hasil Mendekati Titik Tengah</h3>
