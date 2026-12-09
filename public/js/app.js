@@ -4,6 +4,66 @@ document.addEventListener('DOMContentLoaded', function () {
         window.lucide.createIcons();
     }
 
+    // Password visibility toggle (eye / eye-off)
+    document.addEventListener('click', function (event) {
+        const toggleBtn = event.target.closest('[data-password-toggle]');
+        if (!toggleBtn) {
+            return;
+        }
+
+        const wrapper = toggleBtn.closest('.password-input-wrapper');
+        if (!wrapper) {
+            return;
+        }
+
+        const input = wrapper.querySelector('input');
+        if (!input) {
+            return;
+        }
+
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+
+        const showIcon = toggleBtn.querySelector('.password-icon-show');
+        const hideIcon = toggleBtn.querySelector('.password-icon-hide');
+        if (showIcon && hideIcon) {
+            showIcon.classList.toggle('d-none', isHidden);
+            hideIcon.classList.toggle('d-none', !isHidden);
+        }
+
+        const label = isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi';
+        toggleBtn.setAttribute('aria-label', label);
+        toggleBtn.setAttribute('title', label);
+        toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+    });
+
+    // Reset visible password fields when a Bootstrap modal is closed
+    document.addEventListener('hidden.bs.modal', function (event) {
+        const modal = event.target;
+        if (!(modal instanceof HTMLElement)) {
+            return;
+        }
+
+        modal.querySelectorAll('.password-input-wrapper').forEach(function (wrapper) {
+            const input = wrapper.querySelector('input');
+            const toggleBtn = wrapper.querySelector('[data-password-toggle]');
+            if (!input || !toggleBtn || input.type === 'password') {
+                return;
+            }
+
+            input.type = 'password';
+            const showIcon = toggleBtn.querySelector('.password-icon-show');
+            const hideIcon = toggleBtn.querySelector('.password-icon-hide');
+            if (showIcon && hideIcon) {
+                showIcon.classList.remove('d-none');
+                hideIcon.classList.add('d-none');
+            }
+            toggleBtn.setAttribute('aria-label', 'Tampilkan kata sandi');
+            toggleBtn.setAttribute('title', 'Tampilkan kata sandi');
+            toggleBtn.setAttribute('aria-pressed', 'false');
+        });
+    });
+
     // Read Laravel Flash & Validation Payload
     const flashEl = document.getElementById('petadiri-flash-data');
     if (flashEl && window.Swal) {
