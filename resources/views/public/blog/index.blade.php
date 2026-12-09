@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
         <div class="editorial-container">
             <div class="row align-items-end g-3 mb-4">
                 <div class="col-lg-7">
-                    <span class="badge-editorial mb-2">Jurnal PetaDiri</span>
+                    <span class="badge-editorial mb-2">Jurnal {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
                     <h1 class="hero-title mb-2">Esai &amp; Panduan Mengenal Diri</h1>
                     <p class="text-secondary mb-0">Tulisan mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.</p>
                 </div>
@@ -43,7 +43,7 @@
                         <div class="col-lg-8">
                             <div class="d-flex align-items-center gap-2 mb-2">
                                 <span class="badge-editorial">Artikel Unggulan</span>
-                                <span class="badge-editorial" style="background-color: var(--peach-soft); color: #8A4A28; border-color: #EBC2AB;">{{ $featuredArticle->category }}</span>
+                                <span class="badge-editorial" style="background-color: var(--bubblegum-soft); color: var(--bubblegum-dark); border-color: rgba(255, 111, 174, 0.35);">{{ $featuredArticle->category }}</span>
                             </div>
                             <h2 class="h2 mb-2">{{ $featuredArticle->title }}</h2>
                             <p class="text-secondary mb-3">{{ $featuredArticle->excerpt }}</p>
