@@ -8,9 +8,7 @@
         <div class="row g-4 pb-4 border-bottom" style="border-color: var(--border-subtle) !important;">
             <div class="col-lg-5">
                 <a href="{{ route('home') }}" class="brand-mark text-decoration-none mb-2">
-                    <span class="brand-dot">
-                        <i data-lucide="compass" style="width:18px;height:18px;"></i>
-                    </span>
+                    <img src="{{ asset('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="36" height="36">
                     <span>{{ $siteName }}</span>
                 </a>
                 <p class="text-secondary small mt-2 mb-3" style="max-width: 380px;">{{ $tagline }}</p>
