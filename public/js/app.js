@@ -1,4 +1,4 @@
-/* Global PetaDiri UI & SweetAlert2 Integration */
+/* Global TipeKamu UI & SweetAlert2 Integration */
 document.addEventListener('DOMContentLoaded', function () {
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
@@ -65,14 +65,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Read Laravel Flash & Validation Payload
-    const flashEl = document.getElementById('petadiri-flash-data');
+    const flashEl = document.getElementById('tipekamu-flash-data');
     if (flashEl && window.Swal) {
         try {
             const payload = JSON.parse(flashEl.textContent || '{}');
             const toastOptions = {
-                confirmButtonColor: '#285B45',
-                background: '#FFFDF8',
-                color: '#252C27',
+                confirmButtonColor: '#6C4CF1',
+                background: '#FFFFFF',
+                color: '#1F1B3A',
                 customClass: {
                     popup: 'rounded-4 border'
                 }
@@ -132,10 +132,10 @@ document.addEventListener('DOMContentLoaded', function () {
             showCancelButton: true,
             confirmButtonText: confirmBtn,
             cancelButtonText: 'Batal',
-            confirmButtonColor: '#285B45',
-            cancelButtonColor: '#85877F',
-            background: '#FFFDF8',
-            color: '#252C27',
+            confirmButtonColor: '#6C4CF1',
+            cancelButtonColor: '#4A4566',
+            background: '#FFFFFF',
+            color: '#1F1B3A',
             reverseButtons: true
         }).then(function (result) {
             if (result.isConfirmed) {
