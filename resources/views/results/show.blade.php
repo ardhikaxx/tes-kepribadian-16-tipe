@@ -12,9 +12,7 @@
             <div class="small text-secondary mb-3">Hasil Asesmen Pribadi untuk <strong>{{ $preferredName }}</strong></div>
 
             <div class="my-3">
-                <div class="paper-card p-3 d-inline-block">
-                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid" style="max-width: 185px;">
-                </div>
+                <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid rounded-4 shadow" style="max-width: 330px; width: 100%; height: auto;">
             </div>
 
             <h1 class="tk-subhero-title mt-3 mb-2">
