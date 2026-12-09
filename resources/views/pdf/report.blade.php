@@ -156,8 +156,8 @@
         <div class="brand-tag">{{ $siteName }} · Laporan Kepribadian Lengkap 22 Bagian (Gratis)</div>
 
         @if($illustrationDataUri)
-            <div style="margin: 8px 0;">
-                <img src="{{ $illustrationDataUri }}" alt="{{ $type->type_code }}" style="width: 145px; height: 145px;">
+            <div style="margin: 10px 0;">
+                <img src="{{ $illustrationDataUri }}" alt="{{ $type->type_code }}" style="width: 230px; height: auto;">
             </div>
         @endif
 
