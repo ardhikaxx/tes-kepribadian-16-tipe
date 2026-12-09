@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kuis 48 Pernyataan — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Kuis 48 Pernyataan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
