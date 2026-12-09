@@ -113,7 +113,7 @@
                                 <div class="row align-items-center g-3">
                                     <div class="col-md-6 d-flex align-items-center gap-3">
                                         @if($type)
-                                            <img src="{{ $type->illustration_url }}" alt="{{ $res->result_type_code }}" style="width:64px;height:64px;" class="flex-shrink-0">
+                                            <img src="{{ $type->illustration_url }}" alt="{{ $res->result_type_code }}" style="width: 112px; height: auto;" class="rounded-3 shadow-sm flex-shrink-0">
                                         @endif
                                         <div>
                                             <div class="d-flex align-items-center gap-2 mb-1">
