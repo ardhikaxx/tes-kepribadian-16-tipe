@@ -131,7 +131,7 @@
                         datasets: [{
                             label: 'Jumlah Hasil',
                             data: distValues,
-                            backgroundColor: '#285B45',
+                            backgroundColor: '#6C4CF1',
                             borderRadius: 6
                         }]
                     },
@@ -160,16 +160,16 @@
                             {
                                 label: 'Dimulai',
                                 data: actStarted,
-                                borderColor: '#6F9878',
-                                backgroundColor: 'rgba(111,152,120,0.12)',
+                                borderColor: '#2EC4B6',
+                                backgroundColor: 'rgba(46,196,182,0.16)',
                                 tension: 0.35,
                                 fill: true
                             },
                             {
                                 label: 'Selesai',
                                 data: actCompleted,
-                                borderColor: '#285B45',
-                                backgroundColor: 'rgba(40,91,69,0.18)',
+                                borderColor: '#6C4CF1',
+                                backgroundColor: 'rgba(108,76,241,0.18)',
                                 tension: 0.35,
                                 fill: true
                             }
