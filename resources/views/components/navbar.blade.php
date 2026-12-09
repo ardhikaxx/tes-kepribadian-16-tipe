@@ -65,7 +65,7 @@
     <div class="offcanvas-header border-bottom">
         <span class="brand-mark fs-5">
             <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="30" height="30">
-            <span>{{ $siteName }}</span>
+            <span class="tk-brand-font" style="font-size: 1.45rem;">{{ $siteName }}</span>
         </span>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
     </div>
