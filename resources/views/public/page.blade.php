@@ -13,7 +13,7 @@
                     ['label' => $page->title],
                 ]" />
             @endif
-            <span class="badge-editorial bg-white mb-2">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
+            <span class="badge-editorial bg-white mb-2 tk-brand-font" style="font-size: 1.05rem;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
             <h1 class="tk-subhero-title mb-2">{{ $page->title }}</h1>
             @if(!empty($page->meta_description))
                 <p class="text-secondary mb-0">{{ $page->meta_description }}</p>
