@@ -163,4 +163,5 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
   - Mint (Segar): Muda `#D9F5F2`, Utama `#2EC4B6` (progress bar, ikon), Tua `#0B5A53`.
   - Bubblegum (Akrab): Muda `#FFE2EF`, Utama `#FF6FAE` (sorotan, ilustrasi), Tua `#8A1F52`.
 - **Contrast Rule:** Text on Coral, Sunshine, Mint, and Bubblegum MUST use Ink `#1F1B3A` (never white). White text is only used on Violet, Dark (`Tua`) shades, and Ink. Never use red/warning colors for any personality type.
+- **No-Gradient Rule:** Do NOT use CSS/SVG gradients anywhere on the website (solid flat colors only), EXCEPT for the brand logo (`public/images/logo-tipekamu.svg`).
 - **Typography:** `Plus Jakarta Sans` (headings) and `Inter` (body).
