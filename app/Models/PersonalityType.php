@@ -45,18 +45,30 @@ class PersonalityType extends Model
     public function getIllustrationUrlAttribute(): string
     {
         if (! empty($this->illustration_path)) {
-            if (str_starts_with($this->illustration_path, 'http') || str_starts_with($this->illustration_path, '/')) {
-                return asset(ltrim($this->illustration_path, '/'));
+            if (str_starts_with($this->illustration_path, 'http')) {
+                return $this->illustration_path;
             }
 
-            if (file_exists(public_path($this->illustration_path))) {
-                return asset($this->illustration_path);
+            $relative = ltrim($this->illustration_path, '/');
+            $fullPath = public_path($relative);
+
+            if (file_exists($fullPath)) {
+                return asset($relative).'?v='.filemtime($fullPath);
             }
 
-            return asset('storage/'.$this->illustration_path);
+            if (str_starts_with($this->illustration_path, '/')) {
+                return asset($relative);
+            }
+
+            return asset('storage/'.$relative);
         }
 
-        return asset('images/types/'.strtolower($this->type_code).'.svg');
+        $fallback = 'images/types/'.strtolower($this->type_code).'.webp';
+        $fallbackFull = public_path($fallback);
+
+        return file_exists($fallbackFull)
+            ? asset($fallback).'?v='.filemtime($fallbackFull)
+            : asset($fallback);
     }
 
     public function getFamilySlugAttribute(): string
