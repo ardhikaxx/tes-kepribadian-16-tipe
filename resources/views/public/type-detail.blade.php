@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $type->type_code . ' (' . $type->nickname . ') — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', $type->type_code . ' (' . $type->nickname . ') — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
@@ -102,7 +102,7 @@
 
             <!-- Weekly Experiment & Editorial Content -->
             <div class="paper-card p-4 p-md-5 mb-4">
-                <div class="soft-surface p-4 mb-4" style="background-color: var(--forest-soft); border-color: rgba(40,91,69,0.2);">
+                <div class="soft-surface p-4 mb-4" style="background-color: var(--violet-soft); border-color: rgba(108,76,241,0.22);">
                     <div class="d-flex align-items-center gap-2 fw-bold mb-2" style="color: var(--forest);">
                         <i data-lucide="flask-conical" style="width:18px;height:18px;"></i>
                         <span>Eksperimen Mingguan {{ $type->type_code }}</span>
