@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Masuk Akun — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Masuk Akun — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
@@ -8,7 +8,7 @@
             <div class="paper-card p-4 p-md-5">
                 <div class="text-center mb-4">
                     <span class="badge-editorial mb-2">Selamat Datang Kembali</span>
-                    <h1 class="h2 mb-1">Masuk ke {{ $siteSettings['site_name'] ?? 'PetaDiri' }}</h1>
+                    <h1 class="h2 mb-1">Masuk ke {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</h1>
                     <p class="small text-secondary mb-0">Gunakan email atau nomor telepon aktif yang telah Anda daftarkan.</p>
                 </div>
 
