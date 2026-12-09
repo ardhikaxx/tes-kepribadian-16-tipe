@@ -20,7 +20,7 @@
             <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="28" height="28" style="display:block;">
         </span>
         <div>
-            <div class="fw-bold font-editorial" style="line-height:1.1;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</div>
+            <div class="tk-brand-font" style="line-height:1.1; font-size: 1.35rem;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</div>
             <div style="font-size:0.72rem;opacity:0.75;">Admin Panel</div>
         </div>
     </a>
