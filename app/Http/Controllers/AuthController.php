@@ -110,7 +110,7 @@ class AuthController extends Controller
         AuditLog::record('auth.register', 'User', (string) $user->id, 'Pendaftaran akun pengguna baru.', $user->id);
 
         return redirect()->route('tes.start')
-            ->with('swal_success', "Akun berhasil dibuat! Selamat datang di PetaDiri, {$user->name}.");
+            ->with('swal_success', "Akun berhasil dibuat! Selamat datang di TipeKamu, {$user->name}.");
     }
 
     public function logout(Request $request): RedirectResponse
