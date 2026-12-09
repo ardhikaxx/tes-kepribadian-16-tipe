@@ -40,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->ip());
         });
 
-        View::composer(['layouts.app', 'layouts.admin', 'public.*', 'auth.*'], function ($view): void {
+        View::composer('*', function ($view): void {
             $view->with('siteSettings', SiteSetting::allCached());
         });
     }
