@@ -3,8 +3,8 @@
 @section('title', 'Kuis 48 Pernyataan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
-    <section class="section-spacing">
-        <div class="focused-container">
+    <section class="tk-subhero tk-subhero-analis pb-5">
+        <div class="focused-container position-relative" style="z-index: 2;">
             <div id="quizApp"
                  class="paper-card p-4 p-md-5"
                  data-questions='@json($questions)'
