@@ -3,25 +3,37 @@
 @section('title', 'Atlas 16 Tipe Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
-    <section class="section-spacing pb-3">
-        <div class="editorial-container">
-            <div class="row align-items-center g-4 mb-4">
+    <!-- Full-Bleed TipeKamu Subhero -->
+    <section class="tk-subhero tk-subhero-analis">
+        <div class="editorial-container position-relative" style="z-index: 2;">
+            <div class="row align-items-center g-4">
                 <div class="col-lg-7">
-                    <span class="badge-editorial mb-2">Atlas Kepribadian</span>
-                    <h1 class="hero-title mb-3">16 Tipe Kepribadian dalam Empat Keluarga Besar</h1>
-                    <p class="text-secondary mb-0" style="max-width: 620px;">
-                        Setiap tipe menggambarkan kombinasi unik dari sumber energi (E/I), cara menangkap informasi (S/N), dasar keputusan (T/F), dan pola mengatur kehidupan (J/P). Jelajahi profil lengkap setiap tipe secara gratis.
+                    <span class="badge-editorial bg-white mb-3">Atlas 16 Tipe Kepribadian</span>
+                    <h1 class="tk-subhero-title mb-3">
+                        Jelajahi <span class="tk-highlight-inline">16 Tipe</span> dalam Empat Keluarga Besar
+                    </h1>
+                    <p class="lead text-secondary mb-4" style="max-width: 600px; font-size: 1.04rem;">
+                        Setiap tipe menggambarkan kombinasi unik dari sumber energi (E/I), cara menangkap informasi (S/N), dasar keputusan (T/F), dan pola mengatur kehidupan (J/P).
                     </p>
+
+                    <!-- Interactive GSAP Family Filter Pills -->
+                    <div class="d-flex flex-wrap gap-2" data-atlas-filters>
+                        <button type="button" class="tk-filter-pill active" data-family-filter="all">Semua (16)</button>
+                        <button type="button" class="tk-filter-pill" data-family-filter="analis">Analis</button>
+                        <button type="button" class="tk-filter-pill" data-family-filter="diplomat">Diplomat</button>
+                        <button type="button" class="tk-filter-pill" data-family-filter="penjaga">Penjaga</button>
+                        <button type="button" class="tk-filter-pill" data-family-filter="penjelajah">Penjelajah</button>
+                    </div>
                 </div>
 
                 @if($firstQuestion)
                     <div class="col-lg-5">
-                        <div class="paper-card p-4" style="border-color: rgba(108,76,241,0.25);">
+                        <div class="paper-card p-4">
                             <div class="d-flex align-items-center justify-content-between mb-2">
                                 <span class="badge-editorial">Coba Pertanyaan Pertama</span>
-                                <span class="small text-secondary">1 / 48</span>
+                                <span class="small fw-bold" style="color: var(--violet);">1 / 48</span>
                             </div>
-                            <p class="fw-medium mb-3">{{ $firstQuestion->statement_text }}</p>
+                            <p class="fw-semibold mb-3" style="color: var(--ink);">{{ $firstQuestion->statement_text }}</p>
 
                             <form method="POST" action="{{ route('atlas.preview') }}" id="atlasFirstQuestionForm">
                                 @csrf
@@ -37,25 +49,33 @@
                 @endif
             </div>
         </div>
+        <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
     </section>
 
-    <section class="pb-5">
+    <section class="section-spacing pt-4">
         <div class="editorial-container">
             @php
                 $familyIntros = [
-                    'Analis' => 'Mengutamakan ketajaman logika, pemahaman sistemik, dan kemandirian intelektual dalam merancang visi maupun gagasan.',
-                    'Diplomat' => 'Digerakkan oleh empati mendalam, nilai kemanusiaan, keaslian diri, serta pencarian makna dalam relasi dan karya.',
-                    'Penjaga' => 'Menghargai keandalan nyata, pengalaman teruji, ketertiban kerja, dan tanggung jawab terhadap komunitas maupun keluarga.',
-                    'Penjelajah' => 'Tangkas membaca realitas saat ini, menghargai kebebasan aksi, dan lihai beradaptasi secara praktis di lapangan.',
+                    'Analis' => ['desc' => 'Mengutamakan ketajaman logika, pemahaman sistemik, dan kemandirian intelektual dalam merancang visi maupun gagasan.', 'num' => '01'],
+                    'Diplomat' => ['desc' => 'Digerakkan oleh empati mendalam, nilai kemanusiaan, keaslian diri, serta pencarian makna dalam relasi dan karya.', 'num' => '02'],
+                    'Penjaga' => ['desc' => 'Menghargai keandalan nyata, pengalaman teruji, ketertiban kerja, dan tanggung jawab terhadap komunitas maupun keluarga.', 'num' => '03'],
+                    'Penjelajah' => ['desc' => 'Tangkas membaca realitas saat ini, menghargai kebebasan aksi, dan lihai beradaptasi secara praktis di lapangan.', 'num' => '04'],
                 ];
             @endphp
 
             @foreach($groupedFamilies as $familyName => $types)
-                <div class="mb-5 pt-4 section-divider">
-                    <div class="mb-4">
-                        <span class="badge-editorial family-badge-{{ strtolower($familyName) }} border-0 mb-2">Keluarga {{ $familyName }}</span>
-                        <h2 class="h2 mb-1">{{ $familyName }}</h2>
-                        <p class="text-secondary mb-0">{{ $familyIntros[$familyName] ?? '' }}</p>
+                @php
+                    $famSlug = strtolower($familyName);
+                    $famInfo = $familyIntros[$familyName] ?? ['desc' => '', 'num' => ''];
+                @endphp
+                <div class="mb-5 pt-3 tk-atlas-family-group" data-family-group="{{ $famSlug }}">
+                    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4 pb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
+                        <div>
+                            <span class="badge-editorial family-badge-{{ $famSlug }} border-0 mb-2">Keluarga {{ $familyName }} · {{ $famInfo['num'] }}</span>
+                            <h2 class="h2 mb-1">{{ $familyName }}</h2>
+                            <p class="text-secondary mb-0" style="max-width: 680px;">{{ $famInfo['desc'] }}</p>
+                        </div>
+                        <span class="small fw-semibold text-secondary">4 Tipe Kepribadian</span>
                     </div>
 
                     <div class="row g-4">
@@ -75,20 +95,47 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const form = document.getElementById('atlasFirstQuestionForm');
-            if (!form) return;
-            const labels = form.querySelectorAll('.likert-option-btn');
-            labels.forEach(function (lbl) {
-                lbl.addEventListener('click', function () {
-                    labels.forEach(l => {
-                        l.classList.remove('is-selected');
-                        const ic = l.querySelector('[data-lucide="check"]');
-                        if (ic) ic.classList.add('d-none');
+            if (form) {
+                const labels = form.querySelectorAll('.likert-option-btn');
+                labels.forEach(function (lbl) {
+                    lbl.addEventListener('click', function () {
+                        labels.forEach(l => {
+                            l.classList.remove('is-selected');
+                            const ic = l.querySelector('[data-lucide="check"]');
+                            if (ic) ic.classList.add('d-none');
+                        });
+                        lbl.classList.add('is-selected');
+                        const input = lbl.querySelector('input[type="radio"]');
+                        if (input) input.checked = true;
+                        const ic = lbl.querySelector('[data-lucide="check"]');
+                        if (ic) ic.classList.remove('d-none');
                     });
-                    lbl.classList.add('is-selected');
-                    const input = lbl.querySelector('input[type="radio"]');
-                    if (input) input.checked = true;
-                    const ic = lbl.querySelector('[data-lucide="check"]');
-                    if (ic) ic.classList.remove('d-none');
+                });
+            }
+
+            // Interactive GSAP Family Filter
+            const filterBtns = document.querySelectorAll('[data-family-filter]');
+            const groups = document.querySelectorAll('[data-family-group]');
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const target = btn.getAttribute('data-family-filter');
+                    filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+
+                    groups.forEach(function (grp) {
+                        const match = target === 'all' || grp.getAttribute('data-family-group') === target;
+                        grp.classList.toggle('d-none', !match);
+                        if (match && window.gsap) {
+                            window.gsap.fromTo(
+                                grp.querySelectorAll('.paper-card'),
+                                { y: 24, scale: 0.95, opacity: 0 },
+                                { y: 0, scale: 1, opacity: 1, duration: 0.48, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+                            );
+                        }
+                    });
+
+                    if (window.ScrollTrigger) {
+                        window.ScrollTrigger.refresh();
+                    }
                 });
             });
         });
