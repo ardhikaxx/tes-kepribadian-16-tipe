@@ -1,6 +1,6 @@
 @php
-    $siteName = $siteSettings['site_name'] ?? 'PetaDiri';
-    $tagline = $siteSettings['site_tagline'] ?? 'Asesmen Kepribadian 16 Tipe Editorial — 100% Gratis Selamanya';
+    $siteName = $siteSettings['site_name'] ?? 'TipeKamu';
+    $tagline = $siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian';
     $disclaimer = $siteSettings['disclaimer_text'] ?? 'Asesmen bersifat reflektif untuk pengembangan diri, bukan diagnosis medis atau klinis.';
 @endphp
 <footer class="site-footer">
