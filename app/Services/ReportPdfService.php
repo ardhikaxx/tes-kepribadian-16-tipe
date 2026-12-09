@@ -21,6 +21,11 @@ class ReportPdfService
 
         $illustrationDataUri = $this->resolveIllustrationDataUri($type?->illustration_path, $typeCode);
 
+        $fontCacheDir = storage_path('fonts');
+        if (! is_dir($fontCacheDir)) {
+            mkdir($fontCacheDir, 0755, true);
+        }
+
         $settings = SiteSetting::allCached();
 
         $pdf = Pdf::loadView('pdf.report', [
