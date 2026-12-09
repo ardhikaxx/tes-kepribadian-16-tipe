@@ -9,23 +9,23 @@
         }
         body {
             font-family: DejaVu Sans, sans-serif;
-            color: #252C27;
+            color: #1F1B3A;
             font-size: 10.5pt;
             line-height: 1.55;
             margin: 0;
             padding: 0;
         }
         .cover-page {
-            background-color: #F6F3EB;
-            border: 1px solid #E9E5DC;
+            background-color: #FFF8EE;
+            border: 1px solid #EAE4F5;
             border-radius: 12px;
             padding: 36px 32px;
             text-align: center;
         }
         .brand-tag {
             display: inline-block;
-            background-color: #E4EFE7;
-            color: #285B45;
+            background-color: #EDE8FE;
+            color: #3B2A8C;
             padding: 5px 14px;
             border-radius: 999px;
             font-size: 9pt;
@@ -35,7 +35,7 @@
         .type-code {
             font-size: 38pt;
             font-weight: bold;
-            color: #285B45;
+            color: #6C4CF1;
             letter-spacing: 3px;
             margin: 10px 0 4px 0;
         }
@@ -46,13 +46,13 @@
         }
         .subtitle {
             font-size: 10.5pt;
-            color: #686A63;
+            color: #4A4566;
             margin: 0 auto 18px auto;
             width: 88%;
         }
         .meta-box {
-            background-color: #FFFDF8;
-            border: 1px solid #E9E5DC;
+            background-color: #FFFFFF;
+            border: 1px solid #EAE4F5;
             border-radius: 10px;
             padding: 14px 18px;
             margin-top: 20px;
@@ -63,7 +63,7 @@
             page-break-before: always;
         }
         .chapter-num {
-            color: #285B45;
+            color: #6C4CF1;
             font-size: 9pt;
             font-weight: bold;
             letter-spacing: 1px;
@@ -71,8 +71,8 @@
         }
         h2.chapter-title {
             font-size: 16pt;
-            color: #252C27;
-            border-bottom: 1px solid #E9E5DC;
+            color: #1F1B3A;
+            border-bottom: 1px solid #EAE4F5;
             padding-bottom: 8px;
             margin: 0 0 14px 0;
         }
@@ -87,14 +87,14 @@
             margin-bottom: 5px;
         }
         .prose blockquote {
-            background-color: #E4EFE7;
-            border-left: 3px solid #285B45;
+            background-color: #EDE8FE;
+            border-left: 3px solid #6C4CF1;
             padding: 10px 14px;
             margin: 12px 0;
         }
         .context-box {
-            background-color: #FAF7F0;
-            border: 1px solid #E9E5DC;
+            background-color: #FFF8EE;
+            border: 1px solid #EAE4F5;
             border-radius: 8px;
             padding: 10px 14px;
             margin-top: 12px;
@@ -110,12 +110,12 @@
         .bar-track {
             width: 100%;
             height: 9px;
-            background-color: #E9E5DC;
+            background-color: #D9F5F2;
             border-radius: 6px;
         }
         .bar-fill {
             height: 9px;
-            background-color: #285B45;
+            background-color: #2EC4B6;
             border-radius: 6px;
         }
         table.matrix {
@@ -125,20 +125,21 @@
             font-size: 8.5pt;
         }
         table.matrix th, table.matrix td {
-            border: 1px solid #E9E5DC;
+            border: 1px solid #EAE4F5;
             padding: 6px 8px;
             text-align: left;
             vertical-align: top;
         }
         table.matrix th {
-            background-color: #F6F3EB;
+            background-color: #EDE8FE;
+            color: #3B2A8C;
             font-weight: bold;
         }
         .footer-note {
             margin-top: 18px;
             font-size: 8.5pt;
-            color: #85877F;
-            border-top: 1px solid #E9E5DC;
+            color: #4A4566;
+            border-top: 1px solid #EAE4F5;
             padding-top: 8px;
         }
     </style>
@@ -162,7 +163,7 @@
 
         <div class="type-code">{{ $result->result_type_code }}</div>
         <div class="nickname">{{ $type->nickname }}</div>
-        <div style="font-size: 10pt; color: #285B45; font-weight: bold; margin-bottom: 10px;">Keluarga {{ $type->family_name }}</div>
+        <div style="font-size: 10pt; color: #3B2A8C; font-weight: bold; margin-bottom: 10px;">Keluarga {{ $type->family_name }}</div>
         <p class="subtitle">{{ $type->short_summary }}</p>
 
         <div class="meta-box">
@@ -173,7 +174,7 @@
         </div>
 
         <div style="margin-top: 20px; text-align: left;">
-            <div style="font-weight: bold; font-size: 10pt; margin-bottom: 8px; color: #285B45;">Ringkasan Empat Dimensi</div>
+            <div style="font-weight: bold; font-size: 10pt; margin-bottom: 8px; color: #3B2A8C;">Ringkasan Empat Dimensi</div>
             @foreach($axes as $axis)
                 <div class="bar-row">
                     <div class="bar-labels">
