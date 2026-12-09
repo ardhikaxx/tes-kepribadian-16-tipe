@@ -10,7 +10,7 @@
                     <div class="paper-card p-4 p-md-5 h-100">
                         <div class="mb-4">
                             <span class="badge-editorial mb-2">100% Gratis Selamanya</span>
-                            <h1 class="h2 mb-1">Buat Akun {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</h1>
+                            <h1 class="h2 mb-1">Buat Akun <span class="tk-brand-font">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span></h1>
                             <p class="small text-secondary mb-0">Simpan progres tes, buka laporan lengkap 22 bagian, dan unduh PDF gratis kapan saja.</p>
                         </div>
 
@@ -71,7 +71,7 @@
                         <div>
                             <div class="d-inline-flex align-items-center gap-2 bg-white rounded-pill px-3 py-2 mb-4">
                                 <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="26" height="26" style="display:block;">
-                                <span class="fw-bold small" style="color: var(--ink);">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
+                                <span class="tk-brand-font" style="color: var(--ink); font-size: 1.15rem; line-height: 1;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
                             </div>
                             <h2 class="h2 text-white mb-3">Mulai Perjalanan Mengenal Dirimu.</h2>
                             <p class="small mb-4" style="color: #EDE8FE;">
