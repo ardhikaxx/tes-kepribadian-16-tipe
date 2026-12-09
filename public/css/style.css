@@ -209,23 +209,80 @@ a:hover {
     transform: translateY(-1px);
 }
 
-/* Navbar */
+/* Crisp White Primary Hero CTA */
+.btn-hero-white {
+    background-color: #FFFFFF;
+    border: 1.5px solid rgba(234, 228, 245, 0.95);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.72rem 1.65rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    box-shadow: 0 10px 24px rgba(31, 27, 58, 0.08);
+    transition: var(--transition-soft);
+}
+
+.btn-hero-white:hover,
+.btn-hero-white:focus {
+    background-color: var(--violet);
+    border-color: var(--violet);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(108, 76, 241, 0.28);
+}
+
+/* Navbar (Floating Capsule — flat solid white surface) */
 .site-navbar {
-    background-color: rgba(255, 248, 238, 0.94);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border-subtle);
     position: sticky;
-    top: 0;
+    top: 14px;
     z-index: 1030;
+    padding: 0.75rem 0 0.5rem;
+    background-color: transparent;
+    pointer-events: none;
+}
+
+.tk-navbar-capsule {
+    pointer-events: auto;
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0.52rem 0.65rem 0.52rem 1.15rem;
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(31, 27, 58, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
 .brand-mark {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.55rem;
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-weight: 800;
-    font-size: 1.35rem;
+    font-size: 1.32rem;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+}
+
+.tk-brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    line-height: 1;
+}
+
+.tk-word-dark {
+    color: var(--ink);
+}
+
+.tk-word-violet {
     color: var(--violet);
 }
 
@@ -244,31 +301,13 @@ a:hover {
     display: block;
     object-fit: contain;
     flex-shrink: 0;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.brand-mark:hover .brand-logo-img {
-    transform: scale(1.06) rotate(-2deg);
-}
-
-.hero-brand-emblem {
-    width: 64px;
-    height: 64px;
-    border-radius: 18px;
-    background-color: var(--surface-paper);
-    border: 1.5px solid var(--border-subtle);
-    box-shadow: 0 10px 26px rgba(108, 76, 241, 0.14);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
 }
 
 .nav-link-editorial {
-    color: var(--text-secondary);
+    color: var(--ink);
     font-weight: 500;
     font-size: 0.94rem;
-    padding: 0.45rem 0.85rem;
+    padding: 0.45rem 0.95rem;
     border-radius: 999px;
 }
 
@@ -276,12 +315,377 @@ a:hover {
 .nav-link-editorial.active {
     color: var(--violet-dark);
     background-color: var(--violet-soft);
+    font-weight: 600;
+}
+
+/* Right dark Ink pill CTA + circular icon button (mirrors reference top-right) */
+.tk-nav-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--ink);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    min-height: 40px;
+    transition: var(--transition-soft);
+    box-shadow: 0 6px 16px rgba(31, 27, 58, 0.14);
+}
+
+.tk-nav-pill-cta:hover,
+.tk-nav-pill-cta:focus {
+    background-color: var(--violet);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(108, 76, 241, 0.28);
+}
+
+.tk-nav-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    background-color: var(--surface-paper);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-soft);
+}
+
+.tk-nav-icon-btn:hover,
+.tk-nav-icon-btn:focus {
+    border-color: var(--violet);
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    transform: translateY(-1px);
+}
+
+.tk-nav-icon-muted {
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Hero Section (Full-bleed, flat solid colors only)
+   ========================================================================== */
+.tk-hero-section {
+    position: relative;
+    overflow: hidden;
+    margin-top: -84px;
+    padding: 7.5rem 0 0;
+    background-color: var(--violet-soft);
+}
+
+.tk-hero-bottom-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 110px;
+    background: linear-gradient(180deg, rgba(255, 248, 238, 0) 0%, rgba(255, 248, 238, 0.65) 55%, var(--bg-cream) 100%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.tk-hero-header {
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.tk-hero-eyebrow {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.tk-hero-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.tk-hero-highlight {
+    display: inline-block;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    padding: 0.06em 0.34em 0.12em;
+    border-radius: 16px;
+    margin-right: 0.1em;
+    box-shadow: 0 10px 24px rgba(108, 76, 241, 0.25);
+}
+
+.tk-hero-subtitle {
+    max-width: 560px;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    text-wrap: balance;
+}
+
+/* Centerpiece Stage — Sunset Horizon Logo */
+.tk-hero-stage {
+    z-index: 2;
+    min-height: 410px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-top: 1.5rem;
+    padding-bottom: 0;
+}
+
+.tk-hero-logo-center {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 600px;
+    height: 410px;
+}
+
+.tk-hero-logo-img {
+    position: relative;
+    z-index: 2;
+    width: 570px;
+    height: 570px;
+    margin-bottom: -185px;
+    object-fit: contain;
+    animation: tkHeroFloat 5.2s ease-in-out infinite;
+}
+
+@keyframes tkHeroFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-9px); }
+}
+
+/* Floating Playful Pills (Visible on Desktop & Mobile!) */
+.tk-float-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.62rem 1.35rem;
+    border-radius: 999px;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 10px 24px rgba(31, 27, 58, 0.08);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.tk-float-pill:hover {
+    box-shadow: 0 14px 30px rgba(31, 27, 58, 0.14);
+    z-index: 5;
+}
+
+.tk-mobile-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(31, 27, 58, 0.06);
+}
+
+.tk-pill-white,
+.tk-pill-bubblegum,
+.tk-pill-sunshine,
+.tk-pill-coral,
+.tk-pill-mint,
+.tk-pill-violet-soft,
+.tk-pill-violet {
+    background-color: var(--violet);
+    color: #FFFFFF;
+}
+
+/* Left floating pill positions (scattered around giant sunset logo) */
+.tk-pos-l1 { top: 4%;  left: 9%;  transform: rotate(-28deg); z-index: 4; }
+.tk-pos-l2 { top: 38%; left: 1%;  transform: rotate(-18deg); z-index: 4; }
+.tk-pos-l3 { top: 34%; left: 16%; transform: rotate(-32deg); z-index: 4; }
+.tk-pos-l4 { top: 64%; left: 2%;  transform: rotate(22deg);  z-index: 4; }
+.tk-pos-l5 { top: 68%; left: 15%; transform: rotate(24deg);  z-index: 4; }
+.tk-pos-l6 { bottom: 6%; left: 7%; transform: rotate(-4deg); z-index: 4; }
+
+/* Right floating pill positions (scattered around giant sunset logo) */
+.tk-pos-r1 { top: 2%;  right: 10%; transform: rotate(30deg);  z-index: 4; }
+.tk-pos-r2 { top: 30%; right: 2%;  transform: rotate(-16deg); z-index: 4; }
+.tk-pos-r3 { top: 56%; right: 1%;  transform: rotate(22deg);  z-index: 4; }
+.tk-pos-r4 { top: 74%; right: 13%; transform: rotate(-14deg); z-index: 4; }
+.tk-pos-r5 { bottom: 6%; right: 3%; transform: rotate(3deg);  z-index: 4; }
+.tk-pos-r6 { top: 24%; right: 15%; transform: rotate(10deg);  z-index: 4; }
+
+/* Trust Metrics Bar inside Hero */
+.tk-hero-metrics {
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.15rem;
+    margin: 0.75rem auto 0;
+    padding: 0.65rem 1.5rem;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+}
+
+.tk-hero-metric-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+
+.tk-hero-metric-val {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--ink);
+}
+
+.tk-hero-metric-lbl {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+}
+
+.tk-hero-metric-sep {
+    width: 1px;
+    height: 18px;
+    background-color: var(--border-strong);
+}
+
+@media (max-width: 991.98px) {
+    .tk-hero-section {
+        margin-top: -82px;
+        padding: 6.25rem 0 0;
+    }
+
+    .tk-hero-stage {
+        min-height: 300px;
+        margin-top: 1.5rem;
+    }
+
+    .tk-hero-logo-center {
+        width: 100%;
+        max-width: 380px;
+        height: 290px;
+    }
+
+    .tk-hero-logo-img {
+        width: 340px;
+        height: 340px;
+        margin-bottom: -110px;
+    }
+
+    .tk-float-pill {
+        padding: 0.42rem 0.92rem;
+        font-size: 0.76rem;
+        box-shadow: 0 8px 18px rgba(31, 27, 58, 0.12);
+    }
+
+    .tk-pos-l1 { top: -2%;  left: 2%;  transform: rotate(-18deg); }
+    .tk-pos-l3 { top: 32%;  left: -1%; transform: rotate(-22deg); }
+    .tk-pos-l4 { bottom: 16%; left: 1%; transform: rotate(16deg); }
+
+    .tk-pos-r1 { top: -2%;  right: 2%;  transform: rotate(18deg); }
+    .tk-pos-r2 { top: 32%;  right: -1%; transform: rotate(-14deg); }
+    .tk-pos-r4 { bottom: 16%; right: 1%; transform: rotate(-14deg); }
+
+    .tk-hero-metrics {
+        display: inline-grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        max-width: 330px;
+        border-radius: 20px;
+        padding: 0.72rem 1rem;
+    }
+
+    .tk-hero-metric-item {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.08rem;
+        text-align: center;
+    }
+
+    .tk-hero-metric-val {
+        font-size: 1.08rem;
+        line-height: 1.15;
+    }
+
+    .tk-hero-metric-lbl {
+        font-size: 0.72rem;
+        line-height: 1.2;
+    }
+
+    .tk-hero-metric-sep {
+        display: block;
+        width: 1px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .tk-hero-title {
+        font-size: clamp(2rem, 8.8vw, 2.65rem);
+        text-wrap: balance;
+    }
+
+    .tk-hero-subtitle {
+        font-size: 0.94rem;
+        max-width: 310px;
+        line-height: 1.55;
+        text-wrap: balance;
+    }
+
+    .tk-hero-stage {
+        min-height: 265px;
+    }
+
+    .tk-hero-logo-center {
+        height: 255px;
+    }
+
+    .tk-hero-logo-img {
+        width: 295px;
+        height: 295px;
+        margin-bottom: -95px;
+    }
+
+    .tk-float-pill {
+        padding: 0.36rem 0.78rem;
+        font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tk-hero-logo-img {
+        animation: none;
+    }
 }
 
 .mobile-drawer {
     background-color: var(--surface-paper);
     border-left: 1px solid var(--border-subtle);
-    max-width: 310px;
+    max-width: 320px;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* Badges & Family Tags */
@@ -400,6 +804,208 @@ a:hover {
     border-color: var(--forest);
     color: var(--forest);
     background-color: var(--forest-soft);
+}
+
+/* Compact 22-Section Interactive Report Previewer */
+.tk-report-shell {
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-paper);
+}
+
+.tk-report-toc-pane {
+    background-color: var(--bg-cream);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+}
+
+.tk-report-toc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tk-report-free-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--mint-soft);
+    color: var(--mint-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.tk-report-toc-list {
+    padding: 0.65rem;
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.tk-toc-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--ink-soft);
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: var(--transition-soft);
+}
+
+.tk-toc-btn:hover {
+    background-color: var(--surface-paper);
+    color: var(--ink);
+}
+
+.tk-toc-btn.active {
+    background-color: var(--violet);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.tk-toc-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 24px;
+    border-radius: 8px;
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    font-size: 0.74rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.tk-toc-btn.active .tk-toc-num {
+    background-color: var(--violet-dark);
+    color: #FFFFFF;
+}
+
+.tk-toc-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tk-report-preview-pane {
+    padding: 1.5rem 1.75rem;
+    background-color: var(--surface-paper);
+}
+
+.tk-report-counter-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.tk-ctrl-sm {
+    width: 36px;
+    height: 36px;
+}
+
+.tk-report-progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--mint-soft);
+    overflow: hidden;
+}
+
+.tk-report-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--mint);
+    transition: width 0.3s ease;
+}
+
+.tk-chapter-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+@media (max-width: 991.98px) {
+    .tk-report-toc-pane {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tk-report-toc-list {
+        max-height: none;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 0.75rem 1rem;
+        gap: 0.45rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .tk-report-toc-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tk-toc-btn {
+        width: 44px;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background-color: var(--surface-paper);
+        border: 1.5px solid var(--border-subtle);
+    }
+
+    .tk-toc-btn .tk-toc-title {
+        display: none;
+    }
+
+    .tk-toc-btn .tk-toc-num {
+        background-color: transparent;
+        min-width: auto;
+        height: auto;
+        font-size: 0.82rem;
+    }
+
+    .tk-toc-btn.active {
+        border-color: var(--violet);
+    }
+
+    .tk-toc-btn.active .tk-toc-num {
+        background-color: transparent;
+        color: #FFFFFF;
+    }
+
+    .tk-report-preview-pane {
+        padding: 1.35rem 1.25rem;
+    }
 }
 
 /* Quiz Likert 5-Circle Controls */
@@ -724,6 +1330,794 @@ a:hover {
     border-top: 1px solid var(--border-subtle);
     padding: 3rem 0 2rem;
     margin-top: 4rem;
+}
+
+/* Mobile refinements */
+/* ==========================================================================
+   GSAP Top Page Scroll Progress Bar, Horizontal Scroll Showcase & Marquee
+   (100% flat solid TipeKamu brand colors — zero gradients)
+   ========================================================================== */
+.tk-page-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3.5px;
+    background-color: var(--mint);
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+.tk-hscroll-section {
+    position: relative;
+    background-color: var(--bg-cream);
+    overflow: hidden;
+}
+
+.tk-hscroll-pin {
+    padding: 3.5rem 0 2.75rem;
+}
+
+.tk-hscroll-header {
+    margin-bottom: 1.75rem;
+}
+
+.tk-hscroll-hint {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--sunshine-soft);
+    color: var(--sunshine-dark);
+}
+
+.tk-hscroll-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 0.35rem 0;
+}
+
+.tk-hscroll-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    padding-left: max(1.25rem, calc((100vw - 1140px) / 2 + 1.25rem));
+    padding-right: max(1.25rem, calc((100vw - 1140px) / 2 + 1.25rem));
+    will-change: transform;
+}
+
+.tk-hscroll-panel {
+    flex: 0 0 430px;
+    min-height: 370px;
+}
+
+.tk-hpanel-inner {
+    border-radius: 26px;
+    padding: 1.85rem;
+    border: 1.5px solid var(--border-subtle);
+    box-shadow: var(--shadow-paper);
+}
+
+.tk-hpanel-violet {
+    background-color: var(--violet);
+    border-color: var(--violet);
+}
+
+.tk-hpanel-tag-light {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    background-color: var(--violet-dark);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.tk-hpanel-arrow-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--sunshine);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tk-hpanel-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.tk-hpanel-num {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    opacity: 0.45;
+    line-height: 1;
+}
+
+.tk-hpanel-type-card {
+    display: block;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 0.75rem 0.9rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tk-hpanel-type-card:hover {
+    border-color: var(--violet);
+    transform: translateY(-2px);
+}
+
+.tk-hscroll-progress-wrap {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--violet-soft);
+    overflow: hidden;
+}
+
+.tk-hscroll-progress-bar {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--violet);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+/* Infinite Marquee Strip */
+.tk-marquee-strip {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--ink);
+    color: #FFFFFF;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+}
+
+.tk-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.tk-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.tk-marquee-item {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    color: #FFFFFF;
+}
+
+.tk-marquee-dot {
+    color: var(--sunshine);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* GSAP Floating Back-to-Top Button (Flat Solid Violet) */
+.tk-back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 0;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(31, 27, 58, 0.16);
+    cursor: pointer;
+    z-index: 1020;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.75) translateY(14px);
+}
+
+.tk-back-to-top:hover {
+    background-color: var(--violet-dark);
+    color: #FFFFFF;
+}
+
+/* GSAP Celebratory Brand Confetti Particle (Result Page) */
+.tk-confetti-dot {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: 2100;
+}
+
+/* ==========================================================================
+   TipeKamu 2.0 Subpage Redesign System (Flat Solid Colors Only)
+   ========================================================================== */
+.tk-subhero {
+    position: relative;
+    overflow: hidden;
+    margin-top: -84px;
+    padding: 7.25rem 0 3.25rem;
+    background-color: var(--violet-soft);
+}
+
+.tk-subhero-diplomat { background-color: var(--mint-soft); }
+.tk-subhero-penjaga  { background-color: var(--sunshine-soft); }
+.tk-subhero-penjelajah { background-color: var(--coral-soft); }
+.tk-subhero-analis   { background-color: var(--violet-soft); }
+.tk-subhero-bubblegum { background-color: var(--bubblegum-soft); }
+
+.tk-subhero-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.95rem, 3.8vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+.tk-highlight-inline {
+    display: inline-block;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    padding: 0.04em 0.3em 0.1em;
+    border-radius: 14px;
+}
+
+.tk-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--border-strong);
+    background-color: #FFFFFF;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tk-filter-pill:hover,
+.tk-filter-pill.active {
+    background-color: var(--violet);
+    border-color: var(--violet);
+    color: #FFFFFF;
+}
+
+/* Auth Split Brand Showcase Card */
+.tk-auth-showcase {
+    background-color: var(--violet);
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 2.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tk-auth-feature-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.95rem;
+    border-radius: 999px;
+    background-color: var(--violet-dark);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* Dashboard KPI Colored Accent Tiles (Flat Solid) */
+.tk-kpi-tile {
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 1.25rem 1.35rem;
+    height: 100%;
+    box-shadow: var(--shadow-paper);
+}
+
+.tk-kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Type Detail Letter Breakdown Pill */
+.tk-letter-chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* TipeKamu Capsule Breadcrumb (Flat Solid White + Violet Soft Pill) */
+.tk-breadcrumb-nav {
+    display: inline-flex;
+    max-width: 100%;
+}
+
+.tk-breadcrumb-list {
+    list-style: none;
+    padding: 0.32rem 0.42rem;
+    margin: 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(31, 27, 58, 0.05);
+}
+
+.tk-breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.tk-bc-sep {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.tk-bc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.26rem 0.68rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tk-bc-link:hover,
+.tk-bc-link:focus {
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+}
+
+.tk-bc-current {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.26rem 0.78rem;
+    border-radius: 999px;
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    .tk-breadcrumb-list {
+        border-radius: 16px;
+    }
+
+    .tk-bc-current {
+        max-width: 180px;
+    }
+}
+
+/* ==========================================================================
+   FULL-PAGE HORIZONTAL SECTION REEL (Homepage Desktop — Scroll Down -> Right)
+   ========================================================================== */
+.tk-hpage-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: -84px;
+}
+
+.tk-hpage-slide {
+    position: relative;
+    width: 100%;
+    padding: 3.5rem 0;
+}
+
+.tk-hpage-slide.tk-hero-section {
+    margin-top: 0;
+    padding: 6.75rem 0 0;
+}
+
+.tk-hslide-cream     { background-color: var(--bg-cream); }
+.tk-hslide-mint      { background-color: var(--mint-soft); }
+.tk-hslide-sunshine  { background-color: var(--sunshine-soft); }
+.tk-hslide-bubblegum { background-color: var(--bubblegum-soft); }
+
+@media (min-width: 992px) {
+    .tk-hpage-wrapper {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .tk-hpage-track {
+        display: flex;
+        flex-wrap: nowrap;
+        width: max-content;
+        height: 100vh;
+        will-change: transform;
+    }
+
+    .tk-hpage-slide {
+        flex: 0 0 100vw;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 5.5rem 0 4.5rem;
+        overflow: hidden;
+    }
+
+    .tk-hpage-slide.tk-hero-section {
+        align-items: flex-end;
+        padding: 5.75rem 0 0;
+    }
+
+    .tk-hpage-slide.tk-hero-section .tk-hero-stage {
+        min-height: 300px;
+        margin-top: 0.75rem;
+    }
+
+    .tk-hpage-slide.tk-hero-section .tk-hero-logo-center {
+        height: 300px;
+    }
+
+    .tk-hpage-slide.tk-hero-section .tk-hero-logo-img {
+        width: 490px;
+        height: 490px;
+        margin-bottom: -165px;
+    }
+
+    .tk-hpage-slide .tk-report-toc-list {
+        max-height: 295px;
+    }
+}
+
+/* Floating Bottom Horizontal Section Navigation Dock */
+.tk-hpage-dock {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 0.38rem 0.55rem 0.45rem;
+    box-shadow: 0 12px 30px rgba(31, 27, 58, 0.12);
+}
+
+.tk-hpage-dock-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.tk-dock-btn {
+    border: 0;
+    background-color: transparent;
+    color: var(--ink-soft);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tk-dock-btn:hover {
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+}
+
+.tk-dock-btn.active {
+    background-color: var(--violet);
+    color: #FFFFFF;
+}
+
+.tk-hpage-dock-progress {
+    width: 92%;
+    height: 3.5px;
+    border-radius: 999px;
+    background-color: var(--mint-soft);
+    overflow: hidden;
+}
+
+.tk-hpage-dock-progress-fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--mint);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+@media (max-width: 991.98px) {
+    .tk-hpage-wrapper {
+        margin-top: -82px;
+    }
+
+    .tk-hpage-slide.tk-hero-section {
+        padding: 6.25rem 0 0;
+    }
+}
+
+/* ==========================================================================
+   Lusion-Inspired Motion Layer (Flat Solid Colors Only — Zero Gradients)
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.tk-hero-physics-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Sculptural 5-Color Staggered Wave Page-Transition Curtain (Zero-Flicker) */
+.tk-page-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.tk-curtain-bars {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    height: 100%;
+}
+
+.tk-curtain-bar {
+    display: block;
+    width: 102%;
+    height: 100%;
+    transform: translateY(-102%);
+    will-change: transform;
+}
+
+.tk-curtain-crest {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 78px;
+    height: 78px;
+    margin-left: -39px;
+    margin-top: -39px;
+    border-radius: 24px;
+    background-color: #FFFFFF;
+    box-shadow: 0 20px 44px rgba(31, 27, 58, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.55) rotate(-14deg);
+    will-change: transform, opacity;
+}
+
+html.tk-is-entering .tk-curtain-bar {
+    transform: translateY(0%);
+}
+
+html.tk-is-entering .tk-curtain-crest {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+/* Masked Word Reveal Utility */
+.tk-word-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+}
+
+.tk-word-inner {
+    display: inline-block;
+    will-change: transform;
+}
+
+/* Lusion-Style Scrubbed Manifesto Text Illumination */
+.tk-manifesto-section {
+    padding: 5.5rem 0 4rem;
+    background-color: var(--bg-cream);
+}
+
+.tk-manifesto-text {
+    max-width: 920px;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.75rem, 3.8vw, 3.15rem);
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+.tk-manifesto-word {
+    display: inline-block;
+    opacity: 0.18;
+    will-change: opacity, transform;
+}
+
+/* Lusion-Style Sticky 3D Card-Stacking Deck */
+.tk-stack-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    max-width: 920px;
+    margin: 0 auto;
+    padding-bottom: 1.5rem;
+}
+
+.tk-stack-card {
+    position: sticky;
+    top: 108px;
+    border-radius: 28px;
+    padding: 2.5rem 2.25rem;
+    border: 1.5px solid var(--border-subtle);
+    box-shadow: 0 18px 42px rgba(31, 27, 58, 0.08);
+    transform-origin: center top;
+    will-change: transform, opacity;
+}
+
+.tk-stack-card:nth-child(2) { top: 128px; }
+.tk-stack-card:nth-child(3) { top: 148px; }
+
+.tk-stack-num {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.tk-stack-icon-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 767.98px) {
+    .tk-manifesto-section {
+        padding: 3.5rem 0 2.5rem;
+    }
+
+    .tk-stack-card {
+        top: 86px;
+        padding: 1.75rem 1.4rem;
+    }
+
+    .tk-stack-card:nth-child(2) { top: 100px; }
+    .tk-stack-card:nth-child(3) { top: 114px; }
+}
+
+/* Refined Dual-Layer Lusion Cursor (Dot + Hollow Ring, Off on Logo) */
+.tk-cursor-dot,
+.tk-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2500;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.tk-cursor-dot {
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    margin-top: -3.5px;
+    background-color: var(--ink);
+}
+
+.tk-cursor-ring {
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border: 1.8px solid var(--violet);
+    background-color: transparent;
+}
+
+@media (max-width: 991.98px) {
+    .tk-subhero {
+        margin-top: -82px;
+        padding: 6.25rem 0 2.5rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .tk-hscroll-pin {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .tk-hscroll-viewport {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+    }
+
+    .tk-hscroll-panel {
+        flex: 0 0 84vw;
+        max-width: 360px;
+        min-height: 330px;
+        scroll-snap-align: center;
+    }
+
+    .tk-hscroll-progress-wrap {
+        display: none;
+    }
 }
 
 /* Mobile refinements */
