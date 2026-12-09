@@ -90,11 +90,11 @@
                                         </div>
                                         <div>
                                             <label class="form-label small fw-semibold">Password Baru (Opsional)</label>
-                                            <input type="password" name="password" class="form-control form-control-editorial" placeholder="Biarkan kosong jika tidak diganti">
+                                            <x-password-input name="password" placeholder="Biarkan kosong jika tidak diganti" />
                                         </div>
                                         <div>
                                             <label class="form-label small fw-semibold">Konfirmasi Password Baru</label>
-                                            <input type="password" name="password_confirmation" class="form-control form-control-editorial">
+                                            <x-password-input name="password_confirmation" />
                                         </div>
                                         @if(!$isSelf)
                                             <div class="form-check">
@@ -144,11 +144,11 @@
                     </div>
                     <div>
                         <label class="form-label small fw-semibold">Kata Sandi</label>
-                        <input type="password" name="password" class="form-control form-control-editorial" required>
+                        <x-password-input name="password" required />
                     </div>
                     <div>
                         <label class="form-label small fw-semibold">Konfirmasi Kata Sandi</label>
-                        <input type="password" name="password_confirmation" class="form-control form-control-editorial" required>
+                        <x-password-input name="password_confirmation" required />
                     </div>
                     <div class="form-check">
                         <input type="hidden" name="is_active" value="0">
