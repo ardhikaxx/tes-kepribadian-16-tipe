@@ -42,12 +42,12 @@
                     <div class="row g-3">
                         <div class="col-sm-6">
                             <label for="password" class="form-label small fw-semibold">Kata Sandi</label>
-                            <input id="password" type="password" name="password" class="form-control form-control-editorial @error('password') is-invalid @enderror" placeholder="Minimal 8 karakter" required>
-                            @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <x-password-input id="password" name="password" placeholder="Minimal 8 karakter" :invalid="$errors->has('password')" required />
+                            @error('password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-sm-6">
                             <label for="password_confirmation" class="form-label small fw-semibold">Konfirmasi Kata Sandi</label>
-                            <input id="password_confirmation" type="password" name="password_confirmation" class="form-control form-control-editorial" placeholder="Ulangi kata sandi" required>
+                            <x-password-input id="password_confirmation" name="password_confirmation" placeholder="Ulangi kata sandi" required />
                         </div>
                     </div>
 
