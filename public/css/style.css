@@ -2,6 +2,20 @@
    TipeKamu Editorial Personality Assessment Stylesheet
    ========================================================================== */
 
+@font-face {
+    font-family: 'Darling Coffee';
+    src: url('../fonts/darling-coffee.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.tk-brand-font {
+    font-family: 'Darling Coffee', 'Plus Jakarta Sans', cursive, sans-serif !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.015em;
+}
+
 :root {
     /* TipeKamu Brand Core Palette */
     --violet-soft: #EDE8FE;
@@ -276,6 +290,10 @@ a:hover {
     display: inline-flex;
     align-items: baseline;
     line-height: 1;
+    font-family: 'Darling Coffee', 'Plus Jakarta Sans', cursive, sans-serif;
+    font-weight: 400;
+    font-size: 1.55rem;
+    letter-spacing: 0.015em;
 }
 
 .tk-word-dark {
@@ -419,10 +437,13 @@ a:hover {
     display: inline-block;
     background-color: var(--violet);
     color: #FFFFFF;
-    padding: 0.06em 0.34em 0.12em;
+    padding: 0.08em 0.36em 0.14em;
     border-radius: 16px;
     margin-right: 0.1em;
     box-shadow: 0 10px 24px rgba(108, 76, 241, 0.25);
+    font-family: 'Darling Coffee', 'Plus Jakarta Sans', cursive, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.015em;
 }
 
 .tk-hero-subtitle {
@@ -2170,9 +2191,20 @@ html.tk-is-entering .tk-curtain-crest {
     .tk-char-r6 { width: 172px; right: 12.5%; }
 }
 
+.tk-hero-mobile-periphery {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
 @media (max-width: 991.98px) {
+    .tk-hero-section {
+        padding-top: 7.4rem;
+    }
+
     .tk-hero-char-card {
-        width: 154px;
+        width: 146px;
         border-radius: 16px;
         border-width: 2.5px;
     }
@@ -2181,30 +2213,58 @@ html.tk-is-entering .tk-curtain-crest {
         border-radius: 13px;
     }
 
-    .tk-mchar-l1 { top: -2%;   left: 1%;   transform: rotate(-8deg); }
-    .tk-mchar-l2 { bottom: 14%; left: 0%;  transform: rotate(6deg); }
+    /* Tablet 10-card organic scatter framing full Hero (5 left, 5 right) */
+    .tk-mchar-l1 { top: 96px;    left: 3.5%;  width: 146px; transform: rotate(-9deg); }
+    .tk-mchar-l2 { top: 242px;   left: 1.5%;  width: 132px; transform: rotate(8deg); }
+    .tk-mchar-l3 { top: 410px;   left: 5.5%;  width: 148px; transform: rotate(-7deg); }
+    .tk-mchar-l4 { bottom: 134px; left: 2%;   width: 142px; transform: rotate(7deg); }
+    .tk-mchar-l5 { bottom: 22px;  left: 9.5%; width: 138px; transform: rotate(-6deg); }
 
-    .tk-mchar-r1 { top: -2%;   right: 1%;  transform: rotate(8deg); }
-    .tk-mchar-r2 { bottom: 14%; right: 0%; transform: rotate(-6deg); }
+    .tk-mchar-r1 { top: 94px;    right: 3.5%;  width: 146px; transform: rotate(9deg); }
+    .tk-mchar-r2 { top: 240px;   right: 1.5%;  width: 132px; transform: rotate(-8deg); }
+    .tk-mchar-r3 { top: 406px;   right: 5.5%;  width: 148px; transform: rotate(7deg); }
+    .tk-mchar-r4 { bottom: 134px; right: 2%;   width: 142px; transform: rotate(-7deg); }
+    .tk-mchar-r5 { bottom: 22px;  right: 9.5%; width: 138px; transform: rotate(6deg); }
+
+    .tk-mdot-1 { width: 12px; height: 12px; background-color: var(--sunshine);  top: 196px; left: 10%; }
+    .tk-mdot-2 { width: 10px; height: 10px; background-color: var(--coral);     top: 192px; right: 10%; }
+    .tk-mdot-3 { width: 11px; height: 11px; background-color: var(--mint);      bottom: 245px; left: 8%; }
+    .tk-mdot-4 { width: 11px; height: 11px; background-color: var(--bubblegum); bottom: 248px; right: 8%; }
 }
 
 @media (max-width: 575.98px) {
+    .tk-hero-section {
+        padding-top: 7.75rem;
+    }
+
     .tk-hero-char-card {
-        width: 126px;
-        border-radius: 14px;
+        width: 104px;
+        border-radius: 13px;
         border-width: 2px;
-        box-shadow: 0 10px 22px rgba(31, 27, 58, 0.14);
+        box-shadow: 0 8px 20px rgba(31, 27, 58, 0.14);
     }
 
     .tk-hero-char-card img {
-        border-radius: 12px;
+        border-radius: 11px;
     }
 
-    .tk-mchar-l1 { top: -4%;   left: -2px;  transform: rotate(-7deg); }
-    .tk-mchar-l2 { bottom: 14%; left: -2px; transform: rotate(5deg); }
+    /* Mobile phone 10-card organic scatter — rich in-frame from top to bottom without blocking text/CTA */
+    .tk-mchar-l1 { top: 88px;    left: 2%;     width: 104px; transform: rotate(-9deg); }
+    .tk-mchar-l2 { top: 292px;   left: -18px;  width: 94px;  transform: rotate(8deg); }
+    .tk-mchar-l3 { top: 422px;   left: 2.5%;   width: 108px; transform: rotate(-7deg); }
+    .tk-mchar-l4 { bottom: 116px; left: -10px; width: 104px; transform: rotate(7deg); }
+    .tk-mchar-l5 { bottom: 18px;  left: 5%;    width: 100px; transform: rotate(-6deg); }
 
-    .tk-mchar-r1 { top: -4%;   right: -2px; transform: rotate(7deg); }
-    .tk-mchar-r2 { bottom: 14%; right: -2px; transform: rotate(-5deg); }
+    .tk-mchar-r1 { top: 86px;    right: 2%;     width: 104px; transform: rotate(9deg); }
+    .tk-mchar-r2 { top: 290px;   right: -18px;  width: 94px;  transform: rotate(-8deg); }
+    .tk-mchar-r3 { top: 420px;   right: 2.5%;   width: 108px; transform: rotate(7deg); }
+    .tk-mchar-r4 { bottom: 116px; right: -10px; width: 104px; transform: rotate(-7deg); }
+    .tk-mchar-r5 { bottom: 18px;  right: 5%;    width: 100px; transform: rotate(6deg); }
+
+    .tk-mdot-1 { width: 10px; height: 10px; top: 175px; left: 6%; }
+    .tk-mdot-2 { width: 9px;  height: 9px;  top: 172px; right: 6%; }
+    .tk-mdot-3 { width: 10px; height: 10px; bottom: 235px; left: 4%; }
+    .tk-mdot-4 { width: 10px; height: 10px; bottom: 238px; right: 4%; }
 }
 
 @media (max-width: 991.98px) {
