@@ -13,12 +13,10 @@
             ]" />
 
             <div class="row align-items-center g-4 mt-1">
-                <div class="col-md-4 text-center">
-                    <div class="paper-card p-4 d-inline-block">
-                        <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid" style="max-width: 210px;">
-                    </div>
+                <div class="col-md-5 text-center">
+                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid rounded-4 shadow" style="max-width: 340px; width: 100%; height: auto;">
                 </div>
-                <div class="col-md-8">
+                <div class="col-md-7">
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
                         <span class="badge-editorial bg-white border-0">Keluarga {{ $type->family_name }}</span>
                         <span class="badge-editorial" style="background-color: var(--ink); color: #FFFFFF; border-color: var(--ink);">Kode: {{ $type->type_code }}</span>
