@@ -7,4 +7,4 @@
         'validationErrors' => $errors->any() ? $errors->all() : [],
     ];
 @endphp
-<script id="petadiri-flash-data" type="application/json">{!! json_encode($flashPayload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
+<script id="tipekamu-flash-data" type="application/json">{!! json_encode($flashPayload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) !!}</script>
