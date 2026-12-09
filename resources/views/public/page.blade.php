@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $page->title . ' — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', $page->title . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', $page->meta_description ?? '')
 
 @section('content')
@@ -27,7 +27,7 @@
                             <div class="d-flex flex-column gap-2 small text-secondary">
                                 <div class="d-flex align-items-center gap-2">
                                     <i data-lucide="mail" style="width:16px;height:16px;color:var(--forest);"></i>
-                                    <span>{{ $siteSettings['contact_email'] ?? 'halo@petadiri.id' }}</span>
+                                    <span>{{ $siteSettings['contact_email'] ?? 'halo@tipekamu.id' }}</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
                                     <i data-lucide="phone" style="width:16px;height:16px;color:var(--forest);"></i>
