@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Personalisasi Konteks Laporan — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Personalisasi Konteks Laporan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
