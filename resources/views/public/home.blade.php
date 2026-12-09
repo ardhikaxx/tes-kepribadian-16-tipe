@@ -3,9 +3,61 @@
 @section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
 
 @section('content')
-    <!-- Hero Section (Full-bleed, no card, flat solid colors + interactive physics canvas) -->
+    <!-- Hero Section (Full-bleed, flat solid colors + 12 Organic Periphery Character Cards) -->
     <section class="tk-hero-section">
-        <canvas id="tkHeroPhysicsCanvas" class="tk-hero-physics-canvas" aria-hidden="true"></canvas>
+        @php
+            $typeImg = fn (string $code): string => asset("images/types/{$code}.webp") . '?v=' . filemtime(public_path("images/types/{$code}.webp"));
+        @endphp
+
+        <!-- Full-Bleed Periphery Character Cards (Desktop: 12 organically scattered cards along outer edges) -->
+        <div class="tk-hero-periphery d-none d-lg-block" aria-label="Karakter 16 Tipe Kepribadian">
+            <!-- Left Wing (6 organically staggered cards) -->
+            <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-char-l1" aria-label="INTJ — The Architect">
+                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-char-l2 d-none d-xl-block" aria-label="INTP — The Logician">
+                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-char-l3" aria-label="INFJ — The Advocate">
+                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'INFP') }}" class="tk-hero-char-card tk-char-l4 d-none d-xl-block" aria-label="INFP — The Mediator">
+                <img src="{{ $typeImg('infp') }}" alt="INFP The Mediator" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-char-l5" aria-label="ISFJ — The Defender">
+                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-char-l6" aria-label="ESTP — The Entrepreneur">
+                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" loading="eager">
+            </a>
+
+            <!-- Right Wing (6 organically staggered cards) -->
+            <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-char-r1" aria-label="ENTP — The Debater">
+                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ENTJ') }}" class="tk-hero-char-card tk-char-r2 d-none d-xl-block" aria-label="ENTJ — The Commander">
+                <img src="{{ $typeImg('entj') }}" alt="ENTJ The Commander" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-char-r3" aria-label="ENFP — The Campaigner">
+                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-char-r4 d-none d-xl-block" aria-label="ENFJ — The Protagonist">
+                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-char-r5" aria-label="ESTJ — The Executive">
+                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" loading="eager">
+            </a>
+            <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-char-r6" aria-label="ESFP — The Entertainer">
+                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" loading="eager">
+            </a>
+
+            <!-- Subtle Flat Solid Confetti Accents along outer edges -->
+            <span class="tk-hero-dot tk-dot-1" aria-hidden="true"></span>
+            <span class="tk-hero-dot tk-dot-2" aria-hidden="true"></span>
+            <span class="tk-hero-dot tk-dot-3" aria-hidden="true"></span>
+            <span class="tk-hero-dot tk-dot-4" aria-hidden="true"></span>
+        </div>
+
         <div class="editorial-container position-relative" style="z-index: 2;">
             <div class="tk-hero-header text-center position-relative">
                 <p class="tk-hero-eyebrow mb-3">SAATNYA KENALI DIRIMU</p>
@@ -43,15 +95,17 @@
                 </div>
             </div>
 
-            <!-- Centerpiece Stage: Floating Violet Capsule Pills + Giant Sunset-Horizon Logo (Desktop + Mobile!) -->
+            <!-- Centerpiece Stage: Giant Sunset-Horizon Logo (+ 4 Mobile Character Cards) -->
             <div class="tk-hero-stage position-relative">
-                <div class="tk-float-pill tk-pill-violet tk-pos-l1">ENFP · Ceria</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-l2 d-none d-md-inline-flex">INFJ · Peka</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-l3">( ^‿^ )</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-l4">100% Gratis!</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-l5 d-none d-lg-inline-flex">INTJ · Visioner</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-l6 d-none d-md-inline-flex">22 Bab Lengkap</div>
+                <!-- Mobile/Tablet Flanking Character Cards -->
+                <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-mchar-l1 d-lg-none" aria-label="INTJ — The Architect">
+                    <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" loading="eager">
+                </a>
+                <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-mchar-l2 d-lg-none" aria-label="ISFJ — The Defender">
+                    <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" loading="eager">
+                </a>
 
+                <!-- Giant Sunset-Horizon Logo -->
                 <div class="tk-hero-logo-center">
                     <img
                         src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}"
@@ -62,12 +116,12 @@
                     >
                 </div>
 
-                <div class="tk-float-pill tk-pill-violet tk-pos-r1">ENTP · Penasaran</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-r2">( •̀ ᴗ •́ )</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-r3 d-none d-md-inline-flex">ISFP · Hangat</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-r4">PDF Gratis</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-r5 d-none d-lg-inline-flex">{{ $siteSettings['estimated_duration'] ?? '8–10 menit' }}</div>
-                <div class="tk-float-pill tk-pill-violet tk-pos-r6 d-none d-md-inline-flex">48 Pernyataan</div>
+                <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-mchar-r1 d-lg-none" aria-label="ENFP — The Campaigner">
+                    <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" loading="eager">
+                </a>
+                <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-mchar-r2 d-lg-none" aria-label="ESFP — The Entertainer">
+                    <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" loading="eager">
+                </a>
             </div>
         </div>
 
@@ -301,7 +355,7 @@
                                     <span class="fw-bold font-editorial fs-4" style="color: var(--violet);">{{ $sampleType->type_code }}</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-3 mb-3">
-                                    <img src="{{ $sampleType->illustration_url }}" alt="{{ $sampleType->type_code }}" style="width: 92px; height: 92px;" class="flex-shrink-0">
+                                    <img src="{{ $sampleType->illustration_url }}" alt="{{ $sampleType->type_code }}" style="width: 138px; height: auto;" class="rounded-3 shadow-sm flex-shrink-0">
                                     <div>
                                         <h3 class="h4 mb-1">{{ $sampleType->nickname }}</h3>
                                         <div class="small text-secondary mb-1">Keluarga {{ $sampleType->family_name }}</div>
