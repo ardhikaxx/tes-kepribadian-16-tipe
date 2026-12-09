@@ -11,7 +11,7 @@
     </div>
 
     <div class="text-center mb-3">
-        <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid" style="max-height: 132px;" loading="lazy">
+        <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid rounded-4 shadow-sm" style="width: 100%; height: auto;" loading="lazy">
     </div>
 
     <h3 class="h5 mb-1">{{ $type->nickname }}</h3>
