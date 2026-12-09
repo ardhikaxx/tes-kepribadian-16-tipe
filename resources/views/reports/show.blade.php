@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Laporan 22 Bagian: ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Laporan 22 Bagian: ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing pt-4">
