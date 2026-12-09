@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Checkpoint Refleksi — ' . ($siteSettings['site_name'] ?? 'PetaDiri'))
+@section('title', 'Checkpoint Refleksi — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
     <section class="section-spacing">
