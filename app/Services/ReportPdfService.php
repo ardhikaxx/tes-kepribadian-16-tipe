@@ -31,7 +31,7 @@ class ReportPdfService
             'axes' => $result->axis_percentages_json ?? [],
             'flexibleAxes' => $result->flexible_axes_json ?? [],
             'illustrationDataUri' => $illustrationDataUri,
-            'siteName' => $settings['site_name'] ?? 'PetaDiri',
+            'siteName' => $settings['site_name'] ?? 'TipeKamu',
             'disclaimer' => $settings['disclaimer_text'] ?? 'Asesmen reflektif non-klinis.',
         ])->setPaper('a4', 'portrait');
 
