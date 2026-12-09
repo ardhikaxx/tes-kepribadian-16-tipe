@@ -4,15 +4,27 @@
 @section('meta_description', $page->meta_description ?? '')
 
 @section('content')
-    <section class="section-spacing">
-        <div class="focused-container">
-            <x-breadcrumb :items="[
-                ['label' => 'Beranda', 'url' => route('home')],
-                ['label' => $page->title],
-            ]" />
+    <!-- Full-Bleed TipeKamu Subhero -->
+    <section class="tk-subhero tk-subhero-analis">
+        <div class="focused-container position-relative" style="z-index: 2;">
+            @if(($page->page_key ?? '') !== 'tentang')
+                <x-breadcrumb :items="[
+                    ['label' => 'Beranda', 'url' => route('home')],
+                    ['label' => $page->title],
+                ]" />
+            @endif
+            <span class="badge-editorial bg-white mb-2">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
+            <h1 class="tk-subhero-title mb-2">{{ $page->title }}</h1>
+            @if(!empty($page->meta_description))
+                <p class="text-secondary mb-0">{{ $page->meta_description }}</p>
+            @endif
+        </div>
+        <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
+    </section>
 
+    <section class="section-spacing pt-4">
+        <div class="focused-container">
             <div class="paper-card p-4 p-md-5 mb-4">
-                <h1 class="h1 mb-4">{{ $page->title }}</h1>
                 <div class="editorial-prose">
                     {!! $page->content !!}
                 </div>
@@ -22,19 +34,26 @@
                 <div class="paper-card p-4 p-md-5">
                     <div class="row g-4">
                         <div class="col-md-5">
+                            <span class="badge-editorial mb-2">Kontak Resmi</span>
                             <h2 class="h4 mb-2">Kirim Pesan ke Tim Kami</h2>
-                            <p class="small text-secondary mb-4">Ada kendala teknis, masukan redaksi, atau pertanyaan seputar laporan? Gunakan formulir ini atau hubungi kontak resmi berikut.</p>
-                            <div class="d-flex flex-column gap-2 small text-secondary">
+                            <p class="small text-secondary mb-4">Ada kendala teknis, masukan redaksi, atau pertanyaan seputar laporan? Gunakan formulir ini atau hubungi kontak berikut.</p>
+                            <div class="d-flex flex-column gap-3 small text-secondary">
                                 <div class="d-flex align-items-center gap-2">
-                                    <i data-lucide="mail" style="width:16px;height:16px;color:var(--forest);"></i>
+                                    <span class="tk-kpi-icon" style="width:34px;height:34px;background-color:var(--violet-soft);color:var(--violet-dark);">
+                                        <i data-lucide="mail" style="width:15px;height:15px;"></i>
+                                    </span>
                                     <span>{{ $siteSettings['contact_email'] ?? 'halo@tipekamu.id' }}</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <i data-lucide="phone" style="width:16px;height:16px;color:var(--forest);"></i>
+                                    <span class="tk-kpi-icon" style="width:34px;height:34px;background-color:var(--mint-soft);color:var(--mint-dark);">
+                                        <i data-lucide="phone" style="width:15px;height:15px;"></i>
+                                    </span>
                                     <span>{{ $siteSettings['contact_phone'] ?? '+62 811-2233-4455' }}</span>
                                 </div>
                                 <div class="d-flex align-items-start gap-2">
-                                    <i data-lucide="map-pin" style="width:16px;height:16px;color:var(--forest);" class="mt-1"></i>
+                                    <span class="tk-kpi-icon" style="width:34px;height:34px;background-color:var(--sunshine-soft);color:var(--sunshine-dark);">
+                                        <i data-lucide="map-pin" style="width:15px;height:15px;"></i>
+                                    </span>
                                     <span>{{ $siteSettings['contact_address'] ?? 'Jakarta Selatan' }}</span>
                                 </div>
                             </div>
