@@ -50,11 +50,28 @@ class ReportPdfService
             $candidates[] = storage_path('app/public/'.ltrim($path, '/'));
         }
 
-        $candidates[] = public_path('images/types/'.strtolower($typeCode).'.svg');
+        $candidates[] = public_path('images/types/'.strtolower($typeCode).'.webp');
 
         foreach ($candidates as $filePath) {
             if (is_file($filePath) && is_readable($filePath)) {
-                $mime = match (strtolower(pathinfo($filePath, PATHINFO_EXTENSION))) {
+                $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+
+                // Convert WebP to PNG data URI in-memory for universal DomPDF compatibility
+                if ($ext === 'webp' && function_exists('imagecreatefromwebp')) {
+                    $gd = @imagecreatefromwebp($filePath);
+                    if ($gd !== false) {
+                        imagesavealpha($gd, true);
+                        ob_start();
+                        imagepng($gd);
+                        $pngRaw = ob_get_clean();
+                        imagedestroy($gd);
+                        if ($pngRaw !== false && $pngRaw !== '') {
+                            return 'data:image/png;base64,'.base64_encode($pngRaw);
+                        }
+                    }
+                }
+
+                $mime = match ($ext) {
                     'svg' => 'image/svg+xml',
                     'png' => 'image/png',
                     'jpg', 'jpeg' => 'image/jpeg',
