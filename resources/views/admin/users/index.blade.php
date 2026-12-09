@@ -53,7 +53,7 @@
                             </td>
                             <td>
                                 @if($u->is_active)
-                                    <span class="badge rounded-pill" style="background-color:#E4EFE7;color:#1E4635;">Aktif</span>
+                                    <span class="badge rounded-pill" style="background-color:#D9F5F2;color:#0B5A53;">Aktif</span>
                                 @else
                                     <span class="badge rounded-pill bg-secondary-subtle text-secondary">Nonaktif</span>
                                 @endif
