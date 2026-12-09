@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const sessionUuid = app.dataset.sessionUuid;
     const answerUrl = app.dataset.answerUrl;
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-    const storageKey = 'petadiri_quiz_' + sessionUuid;
+    const storageKey = 'tipekamu_quiz_' + sessionUuid;
 
     let currentIndex = parseInt(app.dataset.startIndex || '0', 10);
     if (isNaN(currentIndex) || currentIndex < 0) {
@@ -175,9 +175,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     icon: 'error',
                     title: 'Koneksi Terputus',
                     text: 'Jawaban belum berhasil disimpan ke server. Periksa koneksi internet Anda lalu pilih ulang jawaban.',
-                    confirmButtonColor: '#285B45',
-                    background: '#FFFDF8',
-                    color: '#252C27'
+                    confirmButtonColor: '#6C4CF1',
+                    background: '#FFFFFF',
+                    color: '#1F1B3A'
                 });
             }
         }
