@@ -3,18 +3,61 @@
 @section('title', 'Dashboard Saya — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 
 @section('content')
-    <section class="section-spacing">
-        <div class="editorial-container">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <!-- Full-Bleed Greeting Subhero -->
+    <section class="tk-subhero tk-subhero-analis">
+        <div class="editorial-container position-relative" style="z-index: 2;">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
-                    <span class="badge-editorial mb-2">Ruang Pribadi</span>
-                    <h1 class="h2 mb-1">Halo, {{ $user->name }}</h1>
+                    <span class="badge-editorial bg-white mb-2">Ruang Pribadi</span>
+                    <h1 class="tk-subhero-title mb-1">Halo, <span class="tk-highlight-inline">{{ $user->name }}</span></h1>
                     <p class="text-secondary mb-0">Kelola sesi tes yang sedang berjalan serta arsip laporan lengkap 22 bagianmu.</p>
                 </div>
-                <a href="{{ route('tes.start') }}" class="btn btn-forest">
+                <a href="{{ route('tes.start') }}" class="btn btn-hero-white flex-shrink-0">
                     <i data-lucide="plus-circle" style="width:17px;height:17px;"></i>
                     <span>{{ $activeSession ? 'Kelola Sesi Tes' : 'Mulai Tes Baru' }}</span>
                 </a>
+            </div>
+        </div>
+        <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
+    </section>
+
+    <section class="section-spacing pt-4">
+        <div class="editorial-container">
+            <!-- Quick KPI Accent Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="tk-kpi-tile d-flex align-items-center gap-3">
+                        <span class="tk-kpi-icon" style="background-color: var(--violet-soft); color: var(--violet-dark);">
+                            <i data-lucide="award" style="width:20px;height:20px;"></i>
+                        </span>
+                        <div>
+                            <div class="small text-secondary">Total Riwayat Tes</div>
+                            <div class="h3 mb-0 fw-bold">{{ $results->total() }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tk-kpi-tile d-flex align-items-center gap-3">
+                        <span class="tk-kpi-icon" style="background-color: var(--mint-soft); color: var(--mint-dark);">
+                            <i data-lucide="activity" style="width:20px;height:20px;"></i>
+                        </span>
+                        <div>
+                            <div class="small text-secondary">Status Sesi Aktif</div>
+                            <div class="h5 mb-0 fw-bold">{{ $activeSession ? 'Sedang Berjalan' : 'Siap Mulai Baru' }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="tk-kpi-tile d-flex align-items-center gap-3">
+                        <span class="tk-kpi-icon" style="background-color: var(--sunshine-soft); color: var(--sunshine-dark);">
+                            <i data-lucide="book-open" style="width:20px;height:20px;"></i>
+                        </span>
+                        <div>
+                            <div class="small text-secondary">Akses Laporan &amp; PDF</div>
+                            <div class="h5 mb-0 fw-bold">22 Bagian Gratis</div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             @if($activeSession)
@@ -25,7 +68,7 @@
                 <div class="paper-card p-4 mb-4" style="border-color: rgba(108,76,241,0.28); background-color: var(--violet-soft);">
                     <div class="row align-items-center g-3">
                         <div class="col-lg-8">
-                            <span class="badge-editorial mb-2">Tes Sedang Berlangsung</span>
+                            <span class="badge-editorial bg-white mb-2">Tes Sedang Berlangsung</span>
                             <h2 class="h4 mb-1">Kamu memiliki sesi kuis yang belum selesai</h2>
                             <p class="small text-secondary mb-2">Progres tersimpan: <strong>{{ $answered }} dari {{ $totalQuestions }} pernyataan</strong> ({{ $pct }}%). Dimulai {{ $activeSession->started_at?->diffForHumans() }}.</p>
                             <div class="quiz-progress-track" style="max-width: 420px;">
@@ -54,7 +97,7 @@
 
                 @if($results->isEmpty())
                     <div class="soft-surface p-5 text-center">
-                        <i data-lucide="compass" style="width:36px;height:36px;color:var(--forest);" class="mb-2"></i>
+                        <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo TipeKamu" width="56" height="56" class="mb-3">
                         <h3 class="h5 mb-1">Belum ada hasil tes selesai</h3>
                         <p class="small text-secondary mb-3">Selesaikan 48 pernyataan untuk membuka profil kepribadian, laporan 22 bagian, dan unduhan PDF gratis.</p>
                         <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">Mulai Tes Pertama</a>
