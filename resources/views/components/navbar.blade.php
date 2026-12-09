@@ -4,7 +4,7 @@
 <header class="site-navbar">
     <nav class="editorial-container py-2 py-md-3 d-flex align-items-center justify-content-between gap-3">
         <a href="{{ route('home') }}" class="brand-mark text-decoration-none">
-            <img src="{{ asset('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="36" height="36">
+            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="36" height="36">
             <span>{{ $siteName }}</span>
         </a>
 
@@ -56,7 +56,7 @@
 <div class="offcanvas offcanvas-end mobile-drawer" tabindex="-1" id="mobileNavDrawer">
     <div class="offcanvas-header border-bottom">
         <span class="brand-mark fs-5">
-            <img src="{{ asset('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="30" height="30">
+            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="30" height="30">
             <span>{{ $siteName }}</span>
         </span>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
