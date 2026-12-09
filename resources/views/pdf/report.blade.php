@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <title>Laporan Kepribadian {{ $result->result_type_code }}</title>
     <style>
+        @font-face {
+            font-family: 'Darling Coffee';
+            src: url('file://{{ str_replace('\\', '/', public_path('fonts/darling-coffee.ttf')) }}') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        .brand-name-font {
+            font-family: 'Darling Coffee', DejaVu Sans, sans-serif;
+            font-weight: normal;
+        }
         @page {
             margin: 22mm 18mm 22mm 18mm;
         }
@@ -153,7 +163,7 @@
 
     <!-- Cover Page -->
     <div class="cover-page">
-        <div class="brand-tag">{{ $siteName }} · Laporan Kepribadian Lengkap 22 Bagian (Gratis)</div>
+        <div class="brand-tag"><span class="brand-name-font" style="font-size: 11pt;">{{ $siteName }}</span> · Laporan Kepribadian Lengkap 22 Bagian (Gratis)</div>
 
         @if($illustrationDataUri)
             <div style="margin: 10px 0;">
@@ -254,7 +264,7 @@
             @endif
 
             <div class="footer-note">
-                {{ $siteName }} · Arsip Pribadi {{ $preferredName }} ({{ $result->result_type_code }}) · Bagian {{ $sec['section_number'] }}
+                <span class="brand-name-font" style="font-size: 9.5pt;">{{ $siteName }}</span> · Arsip Pribadi {{ $preferredName }} ({{ $result->result_type_code }}) · Bagian {{ $sec['section_number'] }}
             </div>
         </div>
     @endforeach
