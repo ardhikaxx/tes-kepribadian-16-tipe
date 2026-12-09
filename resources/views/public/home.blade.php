@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($siteSettings['site_name'] ?? 'PetaDiri') . ' — Kenali Pola Dirimu, 100% Gratis')
+@section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
 
 @section('content')
     <!-- Hero Section -->
@@ -13,7 +13,7 @@
                             <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
                             <span>100% Gratis Selamanya</span>
                         </span>
-                        <span class="badge-editorial" style="background-color: var(--peach-soft); color: #8A4A28; border-color: #EBC2AB;">
+                        <span class="badge-editorial" style="background-color: var(--sunshine-soft); color: var(--sunshine-dark); border-color: rgba(255, 201, 60, 0.45);">
                             <i data-lucide="clock" style="width:14px;height:14px;"></i>
                             <span>{{ $siteSettings['estimated_duration'] ?? '8–10 menit' }} · 48 Pernyataan</span>
                         </span>
@@ -53,7 +53,7 @@
 
                 <div class="col-lg-6">
                     <div class="paper-card p-3 p-md-4 text-center">
-                        <img src="{{ asset('images/hero-editorial.svg') }}" alt="Ilustrasi Laporan Kepribadian PetaDiri" class="img-fluid rounded-4">
+                        <img src="{{ asset('images/hero-editorial.svg') }}" alt="Ilustrasi Laporan Kepribadian TipeKamu" class="img-fluid rounded-4">
                     </div>
                 </div>
             </div>
@@ -192,7 +192,7 @@
                         </ul>
                     </div>
 
-                    <div class="paper-card p-4" style="border-color: rgba(40,91,69,0.28); background-color: #F4F9F5;">
+                    <div class="paper-card p-4" style="border-color: rgba(108,76,241,0.28); background-color: var(--violet-soft);">
                         <div class="d-flex align-items-center gap-2 mb-2 fw-semibold small" style="color: var(--forest);">
                             <i data-lucide="sun" style="width:16px;height:16px;"></i>
                             <span>SESUDAH MEMAHAMI POLA DIRI</span>
@@ -350,12 +350,12 @@
                 </div>
 
                 <div class="col-lg-5">
-                    <div class="paper-card p-4 p-md-5 text-center" style="background-color: var(--forest); color: #FFFDF8;">
+                    <div class="paper-card p-4 p-md-5 text-center" style="background-color: var(--violet); color: #FFFFFF;">
                         <h3 class="h2 text-white mb-3">Siap Mengenal Dirimu Lebih Jernih?</h3>
-                        <p class="mb-4" style="color: rgba(255,253,248,0.85);">
+                        <p class="mb-4" style="color: rgba(255,255,255,0.88);">
                             Luangkan 8–10 menit untuk menjawab 48 pernyataan dan bawa pulang laporan lengkap 22 bagian serta PDF pribadi secara gratis.
                         </p>
-                        <a href="{{ route('tes.start') }}" class="btn btn-light rounded-pill px-4 py-2 fw-bold" style="color: var(--forest-dark);">
+                        <a href="{{ route('tes.start') }}" class="btn btn-peach rounded-pill px-4 py-2 fw-bold">
                             <span>Mulai Tes Gratis Sekarang</span>
                             <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
                         </a>
