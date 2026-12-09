@@ -9,7 +9,7 @@
             <div class="col-lg-5">
                 <a href="{{ route('home') }}" class="brand-mark text-decoration-none mb-2">
                     <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="36" height="36">
-                    <span>{{ $siteName }}</span>
+                    <span class="tk-brand-font" style="font-size: 1.65rem;">{{ $siteName }}</span>
                 </a>
                 <p class="text-secondary small mt-2 mb-3" style="max-width: 380px;">{{ $tagline }}</p>
                 <p class="text-muted small mb-0" style="max-width: 400px;">{{ $disclaimer }}</p>
@@ -34,7 +34,7 @@
             </div>
         </div>
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 small text-secondary">
-            <span>&copy; {{ date('Y') }} {{ $siteName }}. 100% Gratis untuk semua pengguna.</span>
+            <span>&copy; {{ date('Y') }} <span class="tk-brand-font" style="font-size: 1.05em;">{{ $siteName }}</span>. 100% Gratis untuk semua pengguna.</span>
             <span>Disusun dengan pendekatan editorial berbahasa Indonesia.</span>
         </div>
     </div>
