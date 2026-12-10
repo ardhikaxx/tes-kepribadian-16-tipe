@@ -8,7 +8,6 @@
         <div class="editorial-container position-relative" style="z-index: 2;">
             <div class="row align-items-end g-4">
                 <div class="col-lg-7">
-                    <span class="badge-editorial bg-white mb-3">Jurnal {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
                     <h1 class="tk-subhero-title mb-2">
                         Esai &amp; Panduan <span class="tk-highlight-inline">Mengenal Diri</span>
                     </h1>
