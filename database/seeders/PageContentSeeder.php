@@ -91,19 +91,26 @@ HTML,
             [
                 'page_key' => 'tentang',
                 'title' => 'Tentang TipeKamu',
-                'meta_description' => 'Mengenal visi TipeKamu sebagai platform asesmen kepribadian editorial berbahasa Indonesia yang gratis dan mendalam.',
+                'meta_description' => 'Mengenal TipeKamu sebagai sisi digital dan platform tes kepribadian gratis dari P2JAPSI (p2japsi.id) yang didirikan oleh Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog.',
                 'content' => <<<'HTML'
-<h2>Mengapa TipeKamu Hadir</h2>
-<p>Banyak orang ingin memahami pola pikir, gaya komunikasi, dan lingkungan kerja yang paling cocok untuk dirinya, tetapi sering terbentur oleh tes singkat yang dangkal atau laporan penuh istilah teknis yang kaku—dan baru terbuka setelah membayar.</p>
-<p>TipeKamu hadir untuk menjembatani kedalaman refleksi psikologis dengan pengalaman membaca editorial yang hangat, jernih, berbahasa Indonesia alami, dan sepenuhnya gratis untuk semua kalangan.</p>
+<h2>Sisi Tes Kepribadian dari P2JAPSI</h2>
+<p><strong>TipeKamu</strong> merupakan sisi lain dan ruang digital tes kepribadian yang lahir dari ekosistem <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer">P2JAPSI – Layanan Jasa Psikologi</a>, sebuah biro layanan dan konsultasi psikologi profesional di kawasan Harapan Indah, Bekasi yang didirikan oleh <strong>Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</strong>.</p>
+<p>Jika <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer">p2japsi.id</a> hadir untuk mendampingi individu, anak, remaja, dewasa, pasangan, sekolah, dan perusahaan melalui konsultasi psikolog, psikoterapi, hipnoterapi, serta asesmen psikologi komprehensif, maka <strong>TipeKamu</strong> hadir sebagai pintu refleksi diri awal yang ringan, hangat, dan dapat diakses 100% gratis dari mana saja.</p>
 
-<h2>Empat Pilar Pengalaman Kami</h2>
+<h2>Mengapa TipeKamu Hadir</h2>
+<p>Banyak orang ingin memahami pola pikir, gaya komunikasi, cara mengambil keputusan, hingga lingkungan kerja yang paling selaras dengan dirinya—namun sering terbentur oleh kuis singkat yang dangkal atau laporan penuh istilah teknis yang kaku dan baru terbuka setelah membayar.</p>
+<p>Berangkat dari semangat P2JAPSI <em>&ldquo;#melayani dengan hati dan empati&rdquo;</em>, TipeKamu menjembatani kedalaman refleksi psikologis dengan pengalaman membaca editorial berbahasa Indonesia yang jernih, manusiawi, tanpa iklan, dan bebas biaya.</p>
+
+<h2>Empat Pilar Pengalaman TipeKamu</h2>
 <ul>
-<li><strong>Alur Tenang &amp; Fokus:</strong> Satu pernyataan per layar, tanpa iklan, dengan checkpoint reflektif setiap 12 soal.</li>
-<li><strong>Skoring Transparan:</strong> Perhitungan deterministik dengan indikator spektrum persentase dan zona fleksibel.</li>
-<li><strong>Laporan 22 Bagian yang Utuh:</strong> Membahas kekuatan, titik buta, karier, hubungan, Compatibility Matrix 16 tipe, hingga rencana aksi 30 hari.</li>
-<li><strong>Arsip PDF Pribadi:</strong> Siap diunduh dan dibaca ulang kapan saja secara offline.</li>
+<li><strong>Alur Tenang &amp; Fokus:</strong> 48 pernyataan dengan satu pernyataan per layar, tanpa gangguan iklan, serta checkpoint reflektif setiap 12 soal.</li>
+<li><strong>Skoring Transparan:</strong> Perhitungan deterministik di server dengan indikator spektrum persentase empat dimensi dan zona fleksibel yang adil.</li>
+<li><strong>Laporan 22 Bagian yang Utuh:</strong> Mengulas kekuatan utama, titik buta, dinamika karier, relasi, Compatibility Matrix 16 tipe, hingga rencana aksi 30 hari.</li>
+<li><strong>Arsip PDF Pribadi:</strong> Siap diunduh dan dibaca ulang kapan saja secara offline tanpa biaya tambahan.</li>
 </ul>
+
+<h2>Dari Refleksi Mandiri ke Pendampingan Profesional</h2>
+<p>Hasil TipeKamu disusun sebagai cermin reflektif untuk pengenalan dan pengembangan diri—bukan diagnosis klinis atau medis. Apabila Anda ingin menggali lebih dalam melalui konsultasi psikolog, asesmen minat bakat, tes IQ, konseling pasangan, maupun kebutuhan asesmen SDM organisasi, Anda dapat terhubung langsung dengan tim psikolog berlisensi melalui <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer">https://p2japsi.id/</a>.</p>
 HTML,
             ],
         ];
