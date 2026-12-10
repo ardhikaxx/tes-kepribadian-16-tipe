@@ -120,6 +120,7 @@ class PublicPageController extends Controller
         return view('public.page', [
             'page' => $page,
             'isHelpPage' => $key === 'bantuan',
+            'isAboutPage' => $key === 'tentang',
         ]);
     }
 
