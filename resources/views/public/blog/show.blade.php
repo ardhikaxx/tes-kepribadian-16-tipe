@@ -13,10 +13,11 @@
                 ['label' => $article->category],
             ]" />
 
-            <span class="badge-editorial bg-white mb-3">{{ $article->category }}</span>
             <h1 class="tk-subhero-title mb-3">{{ $article->title }}</h1>
 
             <div class="d-flex flex-wrap align-items-center gap-3 small text-secondary">
+                <span>Kategori <strong class="text-dark">{{ $article->category }}</strong></span>
+                <span>&middot;</span>
                 <span>Ditulis oleh <strong class="text-dark">{{ $article->author?->name ?? 'Redaksi ' . ($siteSettings['site_name'] ?? 'TipeKamu') }}</strong></span>
                 <span>&middot;</span>
                 <span>{{ $article->published_at?->translatedFormat('d F Y') }}</span>
