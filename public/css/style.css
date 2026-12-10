@@ -2330,3 +2330,106 @@ html.tk-is-entering .tk-curtain-crest {
         font-size: 0.68rem;
     }
 }
+
+/* ==========================================================================
+   Tentang TipeKamu & P2JAPSI Founder Showcase (Flat Solid Colors Only)
+   ========================================================================== */
+.tk-about-bridge-logos {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    padding: 0.85rem 1.2rem;
+    background-color: var(--bg-cream);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 18px;
+}
+
+.tk-about-p2japsi-logo {
+    height: 44px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    display: block;
+}
+
+.tk-about-bridge-x {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tk-about-founder-frame {
+    position: relative;
+    background-color: var(--sunshine-soft);
+    border: 2px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 1.5rem 1.25rem 0;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 330px;
+}
+
+.tk-about-founder-frame::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 999px;
+    background-color: var(--sunshine);
+    opacity: 0.42;
+    bottom: -48px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.tk-about-founder-img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.tk-about-cred-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.tk-about-cta-banner {
+    background-color: var(--violet);
+    color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 2.25rem;
+    box-shadow: var(--shadow-paper);
+}
+
+@media (max-width: 767.98px) {
+    .tk-about-founder-frame {
+        min-height: 270px;
+    }
+
+    .tk-about-cta-banner {
+        padding: 1.65rem;
+    }
+}
