@@ -11,7 +11,6 @@
                     $pct = $totalQuestions > 0 ? round(($answered / $totalQuestions) * 100) : 0;
                 @endphp
 
-                <span class="badge-editorial mb-3">Sesi Tes Aktif Ditemukan</span>
                 <h1 class="tk-subhero-title mb-2" style="font-size: clamp(1.7rem, 3.2vw, 2.35rem);">
                     Lanjutkan <span class="tk-highlight-inline">Perjalanan</span> Tesmu?
                 </h1>
