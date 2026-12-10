@@ -8,7 +8,6 @@
         <div class="editorial-container position-relative" style="z-index: 2;">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
-                    <span class="badge-editorial bg-white mb-2">Ruang Pribadi</span>
                     <h1 class="tk-subhero-title mb-1">Halo, <span class="tk-highlight-inline">{{ $user->name }}</span></h1>
                     <p class="text-secondary mb-0">Kelola sesi tes yang sedang berjalan serta arsip laporan lengkap 22 bagianmu.</p>
                 </div>
