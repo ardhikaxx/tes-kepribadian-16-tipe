@@ -10,12 +10,9 @@
                 <div class="col-lg-8 d-flex align-items-center gap-3">
                     <img src="{{ $type->illustration_url }}" alt="{{ $type->type_code }}" class="rounded-3 shadow-sm flex-shrink-0" style="width: 130px; height: auto;" data-no-float>
                     <div>
-                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                            <span class="badge-editorial bg-white border-0">{{ $type->family_name }}</span>
-                            <span class="small text-secondary">Arsip Laporan Lengkap 22 Bagian · 100% Gratis</span>
-                        </div>
                         <h1 class="h2 mb-1">{{ $preferredName }} — <span class="tk-highlight-inline" style="font-size: 0.9em;">{{ $result->result_type_code }}</span></h1>
-                        <div class="fw-semibold" style="color: var(--violet-dark);">{{ $type->nickname }}</div>
+                        <div class="fw-semibold" style="color: var(--violet-dark);">{{ $type->nickname }} &middot; {{ $type->family_name }}</div>
+                        <div class="small text-secondary">Arsip Laporan Lengkap 22 Bagian &middot; 100% Gratis</div>
                     </div>
                 </div>
                 <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
