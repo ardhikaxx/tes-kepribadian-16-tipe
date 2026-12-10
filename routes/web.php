@@ -76,6 +76,7 @@ Route::middleware('auth.user')->group(function (): void {
     Route::post('/tes/analisis/{testSession}/proses', [QuizController::class, 'processAnalysis'])->name('tes.analisis.proses');
 
     Route::get('/hasil/{testSession}', [TestResultController::class, 'show'])->name('hasil.show');
+    Route::get('/hasil/{testSession}/story', [TestResultController::class, 'storyCard'])->name('hasil.story');
     Route::get('/laporan/{testSession}', [ReportController::class, 'show'])->name('laporan.show');
     Route::get('/laporan/{testSession}/pdf', [ReportController::class, 'downloadPdf'])->name('laporan.pdf');
 });
