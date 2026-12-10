@@ -8,7 +8,6 @@
         <div class="editorial-container position-relative" style="z-index: 2;">
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
-                    <span class="badge-editorial bg-white mb-3">Atlas 16 Tipe Kepribadian</span>
                     <h1 class="tk-subhero-title mb-3">
                         Jelajahi <span class="tk-highlight-inline">16 Tipe</span> dalam Empat Keluarga Besar
                     </h1>
