@@ -557,8 +557,8 @@
                 fireBrandConfettiBurst();
             }
 
-            const typeIllustrations = mainRoot.querySelectorAll('img[src*="/images/types/"]');
-            if (typeIllustrations.length === 1) {
+            const typeIllustrations = mainRoot.querySelectorAll('img[src*="/images/types/"]:not([data-no-float])');
+            if (typeIllustrations.length === 1 && path.indexOf('/dashboard') === -1) {
                 gsap.fromTo(
                     typeIllustrations[0],
                     { scale: 0.8, y: 20, opacity: 0 },
