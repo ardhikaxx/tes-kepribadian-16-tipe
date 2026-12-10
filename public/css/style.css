@@ -2366,53 +2366,186 @@ html.tk-is-entering .tk-curtain-crest {
     justify-content: center;
 }
 
-.tk-about-founder-frame {
+.tk-about-founder-card {
     position: relative;
-    background-color: var(--sunshine-soft);
-    border: 2px solid var(--border-subtle);
-    border-radius: 24px;
-    padding: 1.5rem 1.25rem 0;
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 28px;
     overflow: hidden;
+}
+
+.tk-founder-poster-stage {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem 1.75rem 0;
+    background-color: var(--surface-paper);
+}
+
+.tk-founder-corner-row {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.tk-founder-corner-meta {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.tk-founder-portrait-stage {
+    position: relative;
+    min-height: 360px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    min-height: 330px;
 }
 
-.tk-about-founder-frame::before {
-    content: "";
+.tk-founder-ribbon-svg {
     position: absolute;
-    width: 220px;
-    height: 220px;
-    border-radius: 999px;
-    background-color: var(--sunshine);
-    opacity: 0.42;
-    bottom: -48px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 0;
+    inset: -24px -32px 0 -32px;
+    width: calc(100% + 64px);
+    height: calc(100% + 24px);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .tk-about-founder-img {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 100%;
-    max-width: 280px;
+    max-width: 285px;
     height: auto;
     display: block;
     object-fit: contain;
 }
 
-.tk-about-cred-chip {
+.tk-founder-copy-stage {
+    position: relative;
+    z-index: 3;
+    padding-bottom: 2rem;
+}
+
+.tk-founder-hello-pill {
+    display: inline-block;
+    background-color: var(--mint);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    padding: 0.45rem 1rem;
+    border-radius: 12px;
+    transform: rotate(-3.5deg);
+    margin-bottom: 0.85rem;
+}
+
+.tk-founder-display-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.85rem, 3.3vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.35rem;
+}
+
+.tk-founder-block-violet {
+    display: inline-block;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    padding: 0.04em 0.34em 0.1em;
+    border-radius: 14px;
+    line-height: 1.12;
+}
+
+.tk-founder-block-sunshine {
+    display: inline-block;
+    background-color: var(--sunshine);
+    color: var(--ink);
+    padding: 0.04em 0.34em 0.1em;
+    border-radius: 14px;
+    line-height: 1.12;
+}
+
+.tk-founder-block-tilted {
+    display: inline-block;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    padding: 0.04em 0.34em 0.1em;
+    border-radius: 14px;
+    line-height: 1.12;
+    transform: rotate(3deg);
+    margin-left: 0.12em;
+}
+
+.tk-founder-cursor-accent {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.85rem;
+    vertical-align: middle;
+    margin-left: 0.25rem;
+    transform: translateY(-0.08em);
+}
+
+.tk-founder-mini-intro {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    max-width: 540px;
+}
+
+.tk-founder-mini-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background-color: var(--mint-soft);
+    border: 2.5px solid var(--mint);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.tk-founder-mini-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.tk-founder-details-band {
+    background-color: var(--bg-cream);
+    border-top: 1.5px solid var(--border-subtle);
+    padding: 1.5rem 1.75rem;
+}
+
+.tk-founder-subcard {
+    background-color: var(--surface-paper);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 1.1rem 1.2rem;
+    height: 100%;
+}
+
+.tk-founder-topic-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.68rem;
     border-radius: 999px;
     background-color: var(--bg-cream);
     border: 1px solid var(--border-subtle);
     color: var(--ink);
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 600;
 }
 
@@ -2424,11 +2557,30 @@ html.tk-is-entering .tk-curtain-crest {
     box-shadow: var(--shadow-paper);
 }
 
-@media (max-width: 767.98px) {
-    .tk-about-founder-frame {
-        min-height: 270px;
+@media (max-width: 991.98px) {
+    .tk-founder-poster-stage {
+        padding: 1.35rem 1.25rem 0;
     }
 
+    .tk-founder-portrait-stage {
+        min-height: 290px;
+        margin-bottom: 1.5rem;
+    }
+
+    .tk-about-founder-img {
+        max-width: 235px;
+    }
+
+    .tk-founder-copy-stage {
+        padding-bottom: 1.75rem;
+    }
+
+    .tk-founder-details-band {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 767.98px) {
     .tk-about-cta-banner {
         padding: 1.65rem;
     }
