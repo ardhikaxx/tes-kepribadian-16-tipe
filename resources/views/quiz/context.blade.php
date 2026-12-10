@@ -7,7 +7,6 @@
         <div class="focused-container position-relative" style="z-index: 2;">
             <div class="paper-card p-4 p-md-5">
                 <div class="text-center mb-4">
-                    <span class="badge-editorial mb-2">Langkah Terakhir · Personalisasi Gratis</span>
                     <h1 class="h2 mb-2">Sesuaikan Konteks Laporanmu</h1>
                     <p class="small text-secondary mb-0">
                         Seluruh 48 pernyataan telah selesai. Informasi di bawah ini <strong>tidak mengubah kode tipe kepribadianmu</strong>, melainkan membuat contoh rekomendasi karier, studi, dan keluarga di laporan 22 bagian terasa lebih relevan. Anda boleh melewati pertanyaan yang tidak ingin dijawab.
