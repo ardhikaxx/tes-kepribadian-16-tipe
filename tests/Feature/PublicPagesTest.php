@@ -37,6 +37,14 @@ test('all public editorial pages render cleanly', function () {
     foreach (['/tentang', '/redaksi', '/privasi', '/ketentuan', '/bantuan'] as $url) {
         $this->get($url)->assertOk();
     }
+
+    $this->get('/tentang')
+        ->assertOk()
+        ->assertSee('P2JAPSI')
+        ->assertSee('https://p2japsi.id/')
+        ->assertSee('Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog')
+        ->assertSee('images/p2japsi/p2japsi-logo.webp')
+        ->assertSee('images/p2japsi/sitti-rahmah-marsidi.webp');
 });
 
 test('contact form on help page saves message to database', function () {
