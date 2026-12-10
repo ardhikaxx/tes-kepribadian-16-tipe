@@ -3,18 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\TestSession;
+use App\Services\StoryCardService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 class TestResultController extends Controller
 {
     public function show(Request $request, TestSession $testSession): View|RedirectResponse
     {
-        $user = $request->user();
-        if (! $user || ($testSession->user_id !== $user->id && ! $user->isAdmin())) {
-            abort(403, 'Anda tidak berwenang melihat hasil tes ini.');
-        }
+        $this->authorizeResult($request, $testSession);
 
         if (! $testSession->isCompleted()) {
             return redirect()->route('tes.quiz', $testSession);
@@ -39,5 +38,33 @@ class TestResultController extends Controller
             'flexibleAxes' => $result->flexible_axes_json ?? [],
             'preferredName' => $snapshot['preferred_name'] ?? $testSession->preferred_name ?? $testSession->user?->name ?? 'Sahabat',
         ]);
+    }
+
+    public function storyCard(Request $request, TestSession $testSession, StoryCardService $storyCardService): Response|RedirectResponse
+    {
+        $this->authorizeResult($request, $testSession);
+
+        if (! $testSession->isCompleted()) {
+            return redirect()->route('tes.quiz', $testSession);
+        }
+
+        $testSession->loadMissing(['result.personalityType', 'user']);
+        $result = $testSession->result;
+
+        if (! $result) {
+            return redirect()->route('tes.analisis', $testSession);
+        }
+
+        $format = $storyCardService->normalizeFormat($request->query('format'));
+
+        return $storyCardService->response($result, $request->boolean('preview'), $format);
+    }
+
+    private function authorizeResult(Request $request, TestSession $testSession): void
+    {
+        $user = $request->user();
+        if (! $user || ($testSession->user_id !== $user->id && ! $user->isAdmin())) {
+            abort(403, 'Anda tidak berwenang melihat hasil tes ini.');
+        }
     }
 }
