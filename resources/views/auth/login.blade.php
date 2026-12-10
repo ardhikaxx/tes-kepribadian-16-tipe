@@ -9,7 +9,6 @@
                 <div class="col-lg-5">
                     <div class="paper-card p-4 p-md-5 h-100 d-flex flex-column justify-content-center">
                         <div class="mb-4">
-                            <span class="badge-editorial mb-2">Selamat Datang Kembali</span>
                             <h1 class="h2 mb-1">Masuk ke <span class="tk-brand-font">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span></h1>
                             <p class="small text-secondary mb-0">Gunakan email atau nomor telepon aktif yang telah Anda daftarkan.</p>
                         </div>
