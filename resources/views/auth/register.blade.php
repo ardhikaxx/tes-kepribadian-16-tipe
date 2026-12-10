@@ -9,7 +9,6 @@
                 <div class="col-lg-6">
                     <div class="paper-card p-4 p-md-5 h-100">
                         <div class="mb-4">
-                            <span class="badge-editorial mb-2">100% Gratis Selamanya</span>
                             <h1 class="h2 mb-1">Buat Akun <span class="tk-brand-font">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span></h1>
                             <p class="small text-secondary mb-0">Simpan progres tes, buka laporan lengkap 22 bagian, dan unduh PDF gratis kapan saja.</p>
                         </div>
