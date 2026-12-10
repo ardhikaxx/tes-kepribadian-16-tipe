@@ -18,12 +18,6 @@
                     ['label' => $page->title],
                 ]" />
             @endif
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                <span class="badge-editorial bg-white tk-brand-font" style="font-size: 1.05rem;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
-                @if($isAbout)
-                    <span class="badge-editorial" style="background-color: var(--sunshine-soft); color: var(--ink); border-color: rgba(122, 86, 0, 0.18);">Bagian dari P2JAPSI</span>
-                @endif
-            </div>
             <h1 class="tk-subhero-title mb-2">{{ $page->title }}</h1>
             @if(!empty($page->meta_description))
                 <p class="text-secondary mb-0" style="max-width: 720px;">{{ $page->meta_description }}</p>
@@ -98,64 +92,132 @@
                     </div>
                 </div>
 
-                <!-- Founder Spotlight Card -->
-                <div class="paper-card p-4 p-md-5 mb-4">
-                    <div class="row align-items-center g-4 g-lg-5">
-                        <div class="col-md-5 col-lg-4">
-                            <div class="tk-about-founder-frame">
-                                <img
-                                    src="{{ asset('images/p2japsi/sitti-rahmah-marsidi.webp') }}?v={{ filemtime(public_path('images/p2japsi/sitti-rahmah-marsidi.webp')) }}"
-                                    alt="Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog — Founder P2JAPSI dan TipeKamu"
-                                    class="tk-about-founder-img"
-                                    width="405"
-                                    height="580">
+                <!-- Founder Spotlight Card (Expressive Poster Editorial Design) -->
+                <div class="paper-card tk-about-founder-card mb-4">
+                    <div class="tk-founder-poster-stage">
+                        <div class="tk-founder-corner-row">
+                            <div class="tk-founder-corner-meta">
+                                FOUNDER P2JAPSI<br>
+                                PENGGAGAS &rarr; TIPEKAMU
+                            </div>
+                            <div class="tk-founder-corner-meta text-end">
+                                HARAPAN INDAH, BEKASI<br>
+                                &plusmn; 14 TAHUN PRAKTIK
                             </div>
                         </div>
-                        <div class="col-md-7 col-lg-8">
-                            <span class="badge-editorial mb-3" style="background-color: var(--coral-soft); color: var(--ink); border-color: rgba(140, 46, 20, 0.16);">
-                                Founder P2JAPSI &bull; Penggagas TipeKamu
-                            </span>
-                            <h2 class="h3 fw-bold mb-1">Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</h2>
-                            <p class="fw-semibold mb-3" style="color: var(--violet-dark);">
-                                Founder P2JAPSI – Layanan Jasa Psikologi &bull; Psikolog Remaja, Dewasa, Pasangan/Keluarga
-                            </p>
 
-                            <div class="d-flex flex-wrap gap-2 mb-3">
-                                <span class="tk-about-cred-chip">
-                                    <i data-lucide="briefcase" style="width:14px;height:14px;color:var(--violet);"></i>
-                                    <span>Pengalaman praktek &plusmn; 14 Tahun</span>
-                                </span>
-                                <span class="tk-about-cred-chip">
-                                    <i data-lucide="shield-check" style="width:14px;height:14px;color:var(--mint-dark);"></i>
-                                    <span>SIPP: 20150132-2025-04-2002</span>
-                                </span>
-                                <span class="tk-about-cred-chip">
-                                    <i data-lucide="award" style="width:14px;height:14px;color:var(--sunshine-dark);"></i>
-                                    <span>STR.PK: PA00002069839687</span>
-                                </span>
+                        <div class="row align-items-end g-4">
+                            <div class="col-lg-5">
+                                <div class="tk-founder-portrait-stage">
+                                    <svg class="tk-founder-ribbon-svg" viewBox="0 0 460 420" fill="none" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                                        <path d="M-20 40 C 30 220, 175 260, 265 430" stroke="#2EC4B6" stroke-width="34" stroke-linecap="round"/>
+                                        <path d="M210 -25 C 145 145, 70 295, -25 360" stroke="#6C4CF1" stroke-width="34" stroke-linecap="round"/>
+                                        <circle cx="350" cy="340" r="14" fill="#FFC93C"/>
+                                    </svg>
+                                    <img
+                                        src="{{ asset('images/p2japsi/sitti-rahmah-marsidi.webp') }}?v={{ filemtime(public_path('images/p2japsi/sitti-rahmah-marsidi.webp')) }}"
+                                        alt="Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog — Founder P2JAPSI dan TipeKamu"
+                                        class="tk-about-founder-img"
+                                        width="405"
+                                        height="580">
+                                </div>
                             </div>
 
-                            <p class="text-secondary mb-3">
-                                Sebagai Founder <strong>P2JAPSI</strong> di Harapan Indah, Bekasi, Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog membangun layanan psikologi yang berpegang teguh pada standar profesionalisme dan pembelajaran berkelanjutan (<em>continuous improvement</em>). Beliau aktif mendampingi konsultasi remaja, dewasa, pasangan, keluarga, parenting, pengelolaan stres, kecemasan, serta pemetaan karier dan minat bakat.
-                            </p>
-                            <p class="text-secondary mb-3">
-                                Hadirnya <strong>TipeKamu</strong> merupakan perpanjangan semangat tersebut ke ranah digital: membantu masyarakat Indonesia mengenali kecenderungan kepribadiannya secara tenang, bebas label kaku, dan tetap tahu ke mana harus melangkah apabila membutuhkan pendampingan psikolog profesional.
-                            </p>
+                            <div class="col-lg-7">
+                                <div class="tk-founder-copy-stage">
+                                    <span class="tk-founder-hello-pill">Salam Hangat!</span>
 
-                            <div class="soft-surface p-3 mb-4">
-                                <div class="small fw-bold mb-2" style="color: var(--ink);">Latar Belakang Pendidikan</div>
-                                <ul class="small text-secondary mb-0 ps-3 d-flex flex-column gap-1">
-                                    <li>S1 Psikologi Universitas Diponegoro</li>
-                                    <li>S2 Magister Profesi Psikologi Klinis Universitas Gadjah Mada</li>
-                                    <li>S3 Doktoral Psikologi Universitas Persada Indonesia Y.A.I (Dalam Proses)</li>
-                                </ul>
+                                    <h2 class="tk-founder-display-title">
+                                        Saya <span class="tk-founder-block-violet">Sitti Rahmah,</span><br>
+                                        Founder P2JAPSI &amp;<br>
+                                        <span class="tk-founder-block-sunshine">Psikolog</span>
+                                        <span class="tk-founder-block-tilted">Untuk</span><br>
+                                        Kenali Dirimu
+                                        <span class="tk-founder-cursor-accent" aria-hidden="true">
+                                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                                                <path d="M4.5 4.5L23.5 11.5L14.5 14.8L11.2 23.8L4.5 4.5Z" fill="#6C4CF1" stroke="#6C4CF1" stroke-width="2" stroke-linejoin="round"/>
+                                            </svg>
+                                        </span>
+                                    </h2>
+
+                                    <div class="tk-founder-mini-intro">
+                                        <div class="tk-founder-mini-avatar" aria-hidden="true">
+                                            <img src="{{ asset('images/p2japsi/sitti-rahmah-marsidi.webp') }}?v={{ filemtime(public_path('images/p2japsi/sitti-rahmah-marsidi.webp')) }}" alt="">
+                                        </div>
+                                        <p class="small text-secondary mb-0">
+                                            Nama lengkap saya <strong class="text-dark">Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</strong> — Founder P2JAPSI dan penggagas TipeKamu dengan semangat <em>#melayani dengan hati dan empati</em>.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lower Structured Credential & Bio Band -->
+                    <div class="tk-founder-details-band">
+                        <div class="row g-3 align-items-stretch">
+                            <div class="col-md-6 col-lg-4">
+                                <div class="tk-founder-subcard">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="tk-kpi-icon" style="width:32px;height:32px;border-radius:9px;background-color:var(--mint-soft);color:var(--mint-dark);">
+                                            <i data-lucide="shield-check" style="width:16px;height:16px;"></i>
+                                        </span>
+                                        <span class="small fw-bold" style="color: var(--ink);">Lisensi &amp; Praktik</span>
+                                    </div>
+                                    <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-1">
+                                        <li><strong class="text-dark">Pengalaman:</strong> &plusmn; 14 Tahun</li>
+                                        <li><strong class="text-dark">SIPP:</strong> 20150132-2025-04-2002</li>
+                                        <li><strong class="text-dark">STR.PK:</strong> PA00002069839687</li>
+                                        <li><strong class="text-dark">Komitmen:</strong> Profesionalisme &amp; <em>continuous improvement</em></li>
+                                    </ul>
+                                </div>
                             </div>
 
-                            <div class="d-flex flex-wrap gap-2">
-                                <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-forest">
-                                    <span>Lihat Layanan P2JAPSI</span>
-                                    <i data-lucide="external-link" style="width:15px;height:15px;"></i>
-                                </a>
+                            <div class="col-md-6 col-lg-4">
+                                <div class="tk-founder-subcard">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="tk-kpi-icon" style="width:32px;height:32px;border-radius:9px;background-color:var(--violet-soft);color:var(--violet-dark);">
+                                            <i data-lucide="graduation-cap" style="width:16px;height:16px;"></i>
+                                        </span>
+                                        <span class="small fw-bold" style="color: var(--ink);">Riwayat Pendidikan</span>
+                                    </div>
+                                    <ul class="small text-secondary mb-0 ps-3 d-flex flex-column gap-1">
+                                        <li>S1 Psikologi Univ. Diponegoro</li>
+                                        <li>S2 Magister Profesi Psikologi Klinis Univ. Gadjah Mada</li>
+                                        <li>S3 Doktoral Psikologi Univ. Persada Indonesia Y.A.I (Dalam Proses)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4">
+                                <div class="tk-founder-subcard d-flex flex-column justify-content-between gap-3">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <span class="tk-kpi-icon" style="width:32px;height:32px;border-radius:9px;background-color:var(--sunshine-soft);color:var(--sunshine-dark);">
+                                                <i data-lucide="compass" style="width:16px;height:16px;"></i>
+                                            </span>
+                                            <span class="small fw-bold" style="color: var(--ink);">Fokus Pendampingan</span>
+                                        </div>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <span class="tk-founder-topic-pill">Remaja &amp; Dewasa</span>
+                                            <span class="tk-founder-topic-pill">Pasangan &amp; Keluarga</span>
+                                            <span class="tk-founder-topic-pill">Parenting</span>
+                                            <span class="tk-founder-topic-pill">Stres &amp; Kecemasan</span>
+                                            <span class="tk-founder-topic-pill">Karier &amp; Minat Bakat</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-forest btn-sm">
+                                            <span>Lihat P2JAPSI.id</span>
+                                            <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+                                        </a>
+                                        <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">
+                                            <span>Mulai Tes</span>
+                                            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
