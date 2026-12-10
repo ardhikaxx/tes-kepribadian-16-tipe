@@ -13,7 +13,6 @@
                 @endphp
 
                 <div class="text-center mb-4">
-                    <span class="badge-editorial mb-2">Checkpoint {{ $checkpointNumber }} · {{ $step }}/48 Pernyataan</span>
                     <h1 class="h2 mb-2">
                         @if($step === 12)
                             Pembacaan Awal Energi Sosialmu (E / I)
@@ -23,6 +22,7 @@
                             Tiga per Empat Pola Sudah Terbentuk
                         @endif
                     </h1>
+                    <div class="small fw-semibold text-secondary mb-1">Checkpoint {{ $checkpointNumber }} &middot; {{ $step }}/48 Pernyataan</div>
                     <p class="small text-secondary mb-0">{{ $instruction }}</p>
                 </div>
 
