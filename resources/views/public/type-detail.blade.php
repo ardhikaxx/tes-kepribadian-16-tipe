@@ -17,13 +17,10 @@
                     <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid rounded-4 shadow" style="max-width: 340px; width: 100%; height: auto;">
                 </div>
                 <div class="col-md-7">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                        <span class="badge-editorial bg-white border-0">Keluarga {{ $type->family_name }}</span>
-                        <span class="badge-editorial" style="background-color: var(--ink); color: #FFFFFF; border-color: var(--ink);">Kode: {{ $type->type_code }}</span>
-                    </div>
-                    <h1 class="tk-subhero-title mb-3">
+                    <h1 class="tk-subhero-title mb-2">
                         <span class="tk-highlight-inline">{{ $type->type_code }}</span> {{ $type->nickname }}
                     </h1>
+                    <p class="small fw-semibold mb-3" style="color: var(--ink-soft);">Keluarga {{ $type->family_name }} &middot; Kode {{ $type->type_code }}</p>
                     <p class="lead text-secondary mb-4">{{ $type->short_summary }}</p>
 
                     <div class="d-flex flex-wrap gap-2">
