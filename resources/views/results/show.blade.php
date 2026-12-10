@@ -6,11 +6,6 @@
     <!-- Celebratory Family-Colored Full-Bleed Result Subhero -->
     <section class="tk-subhero tk-subhero-{{ $type->family_slug }}">
         <div class="focused-container text-center position-relative" style="z-index: 2;">
-            <span class="badge-editorial bg-white border-0 mb-2">
-                Keluarga {{ $type->family_name }}
-            </span>
-            <div class="small text-secondary mb-3">Hasil Asesmen Pribadi untuk <strong>{{ $preferredName }}</strong></div>
-
             <div class="my-3">
                 <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid rounded-4 shadow" style="max-width: 330px; width: 100%; height: auto;">
             </div>
@@ -18,6 +13,7 @@
             <h1 class="tk-subhero-title mt-3 mb-2">
                 <span class="tk-highlight-inline">{{ $type->type_code }}</span> {{ $type->nickname }}
             </h1>
+            <div class="small text-secondary mb-2">Keluarga {{ $type->family_name }} &middot; Hasil Asesmen Pribadi untuk <strong>{{ $preferredName }}</strong></div>
             <p class="text-secondary mb-4" style="max-width: 580px; margin: 0 auto;">{{ $type->short_summary }}</p>
 
             <!-- Primary Free CTAs -->
