@@ -53,8 +53,8 @@
                             <i data-lucide="book-open" style="width:20px;height:20px;"></i>
                         </span>
                         <div>
-                            <div class="small text-secondary">Akses Laporan &amp; PDF</div>
-                            <div class="h5 mb-0 fw-bold">22 Bagian Gratis</div>
+                            <div class="small text-secondary">Akses Laporan, PDF &amp; Story</div>
+                            <div class="h5 mb-0 fw-bold">100% Gratis</div>
                         </div>
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                                 <div class="row align-items-center g-3">
                                     <div class="col-md-6 d-flex align-items-center gap-3">
                                         @if($type)
-                                            <img src="{{ $type->illustration_url }}" alt="{{ $res->result_type_code }}" style="width: 112px; height: auto;" class="rounded-3 shadow-sm flex-shrink-0">
+                                            <img src="{{ $type->illustration_url }}" alt="{{ $res->result_type_code }}" style="width: 112px; height: auto;" class="rounded-3 shadow-sm flex-shrink-0" data-no-float>
                                         @endif
                                         <div>
                                             <div class="d-flex align-items-center gap-2 mb-1">
@@ -133,6 +133,15 @@
                                         <a href="{{ route('laporan.show', $session) }}" class="btn btn-forest btn-sm">
                                             <i data-lucide="book-open" style="width:15px;height:15px;"></i>
                                             <span>Laporan 22 Bagian</span>
+                                        </a>
+                                        @php $storyVer = filemtime(app_path('Services/StoryCardService.php')); @endphp
+                                        <a href="{{ route('hasil.story', ['testSession' => $session, 'format' => '9x16', 'v' => $storyVer]) }}" class="btn btn-outline-forest btn-sm" title="Unduh Kartu Story 9:16 untuk WhatsApp & Instagram Story">
+                                            <i data-lucide="smartphone" style="width:15px;height:15px;"></i>
+                                            <span>Card 9:16</span>
+                                        </a>
+                                        <a href="{{ route('hasil.story', ['testSession' => $session, 'format' => '4x5', 'v' => $storyVer]) }}" class="btn btn-outline-forest btn-sm" title="Unduh Kartu Feed 4:5 untuk Postingan Instagram & WhatsApp">
+                                            <i data-lucide="image" style="width:15px;height:15px;"></i>
+                                            <span>Card 4:5</span>
                                         </a>
                                         <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">
                                             <i data-lucide="download" style="width:15px;height:15px;"></i>
