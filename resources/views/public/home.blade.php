@@ -1,6 +1,66 @@
 @extends('layouts.app')
 
-@section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
+@section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — Tes Kepribadian Online 16 Tipe | ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
+@section('meta_description', $siteSettings['hero_subtitle'] ?? 'Tes kepribadian online 16 tipe berbasis psikologi preferensi empat dimensi. Jawab 48 pernyataan reflektif dalam 8–10 menit untuk mengenal pola dirimu.')
+@section('meta_keywords', 'tes kepribadian gratis, tes kepribadian online, tes 16 tipe kepribadian, tes mbti indonesia, cek karakter diri, atlas 16 tipe, laporan kepribadian 22 bagian')
+@section('canonical', route('home'))
+
+@push('schema')
+    @php
+        $homeFaqSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'WebApplication',
+                    'name' => ($siteSettings['site_name'] ?? 'TipeKamu') . ' — Tes Kepribadian 16 Tipe',
+                    'url' => route('home'),
+                    'applicationCategory' => 'EducationalApplication',
+                    'operatingSystem' => 'All',
+                    'inLanguage' => 'id-ID',
+                    'description' => $siteSettings['hero_subtitle'] ?? 'Tes kepribadian 16 tipe berbahasa Indonesia dengan 48 pernyataan reflektif.',
+                ],
+                [
+                    '@type' => 'FAQPage',
+                    'mainEntity' => [
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Apakah tes kepribadian ini bisa langsung diikuti?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Ya, kamu dapat mendaftar dan mengerjakan 48 pernyataan tes kepribadian secara langsung untuk melihat profil tipe, spektrum empat dimensi, serta kartu hasilmu.',
+                            ],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Rata-rata peserta membutuhkan waktu sekitar 8 hingga 10 menit untuk menjawab 48 pernyataan reflektif dan mengisi konteks opsional.',
+                            ],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Apakah hasil tes dipengaruhi oleh gender atau pekerjaan saya?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Tidak. Kode tipe kepribadian 4 huruf dihitung murni dari jawaban Anda pada 48 pernyataan menggunakan algoritma deterministik. Informasi pekerjaan dan keluarga hanya memperkaya contoh rekomendasi di laporan.',
+                            ],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Bagaimana jika saya harus berhenti di tengah jalan?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Setiap jawaban langsung tersimpan ke akun Anda. Anda dapat menutup halaman dan melanjutkannya kapan saja dari Dashboard.',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($homeFaqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <!-- Hero Section (Full-bleed, flat solid colors + 12 Organic Periphery Character Cards) -->
@@ -174,7 +234,7 @@
                 <div class="col-lg-8">
                     <span class="badge-editorial mb-2">Isi Laporan Lengkap</span>
                     <h2 class="h1 mb-2">Gambaran 22 Bagian Laporan Pribadimu</h2>
-                    <p class="text-secondary mb-0">Tidak ada halaman yang dikunci. Seluruh 22 bab dan file PDF terbuka penuh secara gratis setelah tes selesai.</p>
+                    <p class="text-secondary mb-0">Kenali seluruh 22 bab laporan terstruktur yang disusun khusus sesuai hasil asesmenmu beserta dokumen PDF pribadinya.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <a href="{{ route('tes.start') }}" class="btn btn-outline-forest btn-sm">
@@ -189,7 +249,7 @@
                     <div class="col-lg-5 tk-report-toc-pane">
                         <div class="tk-report-toc-header">
                             <span class="fw-bold small text-uppercase" style="letter-spacing: 0.06em; color: var(--ink);">Daftar 22 Bab</span>
-                            <span class="tk-report-free-tag">Gratis + PDF</span>
+                            <span class="tk-report-free-tag">22 Bab + PDF</span>
                         </div>
 
                         <div class="tk-report-toc-list" role="tablist" aria-label="Daftar 22 Bagian Laporan">
@@ -324,9 +384,9 @@
                             <div class="tk-stack-num" style="color: var(--sunshine-dark);">03</div>
                         </div>
                         <div class="col-md-7">
-                            <span class="badge-editorial bg-white mb-2" style="color: var(--sunshine-dark);">LANGKAH 03 · 100% GRATIS</span>
+                            <span class="badge-editorial bg-white mb-2" style="color: var(--sunshine-dark);">LANGKAH 03 · LAPORAN LENGKAP</span>
                             <h3 class="h2 mb-2">Baca &amp; Unduh 22 Bagian</h3>
-                            <p class="text-secondary mb-0">Pahami spektrum empat dimensimu, Compatibility Matrix 16 tipe, dan unduh PDF lengkap 22 halaman gratis tanpa paywall.</p>
+                            <p class="text-secondary mb-0">Pahami spektrum empat dimensimu, Compatibility Matrix 16 tipe, serta akses laporan lengkap 22 halaman dan dokumen PDF pribadimu.</p>
                         </div>
                         <div class="col-md-3 text-md-end">
                             <div class="tk-stack-icon-box" style="background-color: var(--sunshine); color: var(--ink);">
@@ -421,10 +481,6 @@
                         <p class="text-secondary mb-0">Scroll ke bawah untuk menggeser galeri 4 keluarga besar secara horizontal.</p>
                     </div>
                     <div class="d-flex align-items-center gap-3">
-                        <span class="tk-hscroll-hint d-none d-lg-inline-flex align-items-center gap-2 small fw-semibold">
-                            <span>Geser otomatis saat scroll</span>
-                            <i data-lucide="move-right" style="width:16px;height:16px;"></i>
-                        </span>
                         <a href="{{ route('atlas') }}" class="btn btn-outline-forest btn-sm">Buka Atlas Lengkap</a>
                     </div>
                 </div>
@@ -582,7 +638,7 @@
                     <div class="accordion" id="homeFaqAccordion">
                         @php
                             $faqs = [
-                                ['Apakah tes dan laporan 22 bagian benar-benar gratis?', 'Ya, 100% gratis tanpa biaya tersembunyi, tanpa paket langganan, dan tanpa bagian laporan yang dikunci.'],
+                                ['Apakah tes kepribadian ini bisa langsung diikuti?', 'Ya, kamu dapat mendaftar dan mengerjakan 48 pernyataan tes kepribadian secara langsung untuk melihat profil tipe, spektrum empat dimensi, serta kartu hasilmu.'],
                                 ['Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes?', 'Rata-rata peserta membutuhkan waktu sekitar 8 hingga 10 menit untuk menjawab 48 pernyataan reflektif dan mengisi konteks opsional.'],
                                 ['Apakah hasil tes dipengaruhi oleh gender atau pekerjaan saya?', 'Tidak. Kode tipe kepribadian 4 huruf dihitung murni dari jawaban Anda pada 48 pernyataan menggunakan algoritma deterministik. Informasi pekerjaan dan keluarga hanya memperkaya contoh rekomendasi di laporan.'],
                                 ['Bagaimana jika saya harus berhenti di tengah jalan?', 'Setiap jawaban langsung tersimpan ke akun Anda. Anda dapat menutup halaman dan melanjutkannya kapan saja dari Dashboard.'],
@@ -609,7 +665,7 @@
                     <div class="paper-card p-4 p-md-5 text-center" style="background-color: var(--violet); color: #FFFFFF;">
                         <h3 class="h2 text-white mb-3">Siap Mengenal Dirimu Lebih Jernih?</h3>
                         <p class="mb-4" style="color: #EDE8FE;">
-                            Luangkan 8–10 menit untuk menjawab 48 pernyataan dan bawa pulang laporan lengkap 22 bagian serta PDF pribadi secara gratis.
+                            Luangkan 8–10 menit untuk menjawab 48 pernyataan dan dapatkan laporan lengkap 22 bagian beserta dokumen PDF pribadimu.
                         </p>
                         <a href="{{ route('tes.start') }}" class="btn btn-peach rounded-pill px-4 py-2 fw-bold">
                             <span>Mulai Tes Gratis Sekarang</span>
