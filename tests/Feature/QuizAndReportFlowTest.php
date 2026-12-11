@@ -141,7 +141,8 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
 
     // PDF Download
     $pdfResponse = $this->get(route('laporan.pdf', $session));
-    $pdfResponse->assertOk();
+    $pdfResponse->assertOk()
+        ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
     expect($pdfResponse->headers->get('content-type'))->toContain('application/pdf')
         ->and(str_starts_with($pdfResponse->getContent(), '%PDF'))->toBeTrue();
 });
