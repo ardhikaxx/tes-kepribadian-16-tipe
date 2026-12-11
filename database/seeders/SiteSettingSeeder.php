@@ -25,6 +25,8 @@ class SiteSettingSeeder extends Seeder
             'contact_email' => 'halo@tipekamu.id',
             'contact_phone' => '+62 811-2233-4455',
             'contact_address' => 'Ruang Redaksi TipeKamu, Jl. Kemang Timur No. 42, Jakarta Selatan',
+            'google_site_verification' => '',
+            'bing_site_verification' => '',
             'scoring_midpoint_threshold' => '15',
             'scoring_tie_break_ei' => 'E',
             'scoring_tie_break_sn' => 'S',
