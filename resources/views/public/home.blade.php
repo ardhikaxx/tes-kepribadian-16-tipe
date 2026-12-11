@@ -1,9 +1,38 @@
 @extends('layouts.app')
 
-@section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — Tes Kepribadian Online 16 Tipe | ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
-@section('meta_description', $siteSettings['hero_subtitle'] ?? 'Tes kepribadian online 16 tipe berbasis psikologi preferensi empat dimensi. Jawab 48 pernyataan reflektif dalam 8–10 menit untuk mengenal pola dirimu.')
-@section('meta_keywords', 'tes kepribadian gratis, tes kepribadian online, tes 16 tipe kepribadian, tes mbti indonesia, cek karakter diri, atlas 16 tipe, laporan kepribadian 22 bagian')
+@section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — Tes Kepribadian Online Gratis 16 Tipe | ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
+@section('meta_description', $siteSettings['hero_subtitle'] ?? 'Tes kepribadian online gratis 16 tipe (MBTI Indonesia) berbasis psikologi preferensi empat dimensi. Jawab 48 pernyataan dalam 8–10 menit dan unduh laporan PDF 22 bagian.')
+@section('meta_keywords', 'tes kepribadian gratis, tes kepribadian online, tes 16 tipe kepribadian, tes mbti indonesia, tes mbti gratis, cek karakter diri, atlas 16 tipe, laporan kepribadian 22 bagian')
 @section('canonical', route('home'))
+
+@php
+    $homeFaqs = [
+        [
+            'Apakah tes kepribadian ini bisa langsung diikuti secara gratis?',
+            'Ya, kamu dapat mendaftar dalam 30 detik dan mengerjakan 48 pernyataan tes kepribadian secara 100% gratis untuk melihat profil tipe, spektrum empat dimensi, serta kartu hasilmu.',
+        ],
+        [
+            'Apakah tes kepribadian TipeKamu sama dengan tes MBTI?',
+            'TipeKamu menggunakan kerangka psikologi preferensi empat dimensi (E/I, S/N, T/F, J/P) yang menghasilkan 16 tipe kepribadian populer seperti INTJ, INFP, ENFP, atau ISTJ, disajikan dalam bahasa Indonesia yang hangat dengan indikator zona fleksibel.',
+        ],
+        [
+            'Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes?',
+            'Rata-rata peserta membutuhkan waktu sekitar 8 hingga 10 menit untuk menjawab 48 pernyataan reflektif dan mengisi konteks opsional.',
+        ],
+        [
+            'Apa saja isi laporan 22 bagian dan dokumen PDF yang saya dapatkan?',
+            'Laporan 22 bagian mengulas kekuatan inti, titik buta, dinamika karier dan gaya kerja, hubungan dan komunikasi, Compatibility Matrix 16 tipe, hingga rencana aksi 30 hari yang tersusun rapi dalam dokumen PDF pribadi.',
+        ],
+        [
+            'Apakah hasil tes dipengaruhi oleh gender atau pekerjaan saya?',
+            'Tidak. Kode tipe kepribadian 4 huruf dihitung murni dari jawaban Anda pada 48 pernyataan menggunakan algoritma deterministik. Informasi pekerjaan dan keluarga hanya memperkaya contoh rekomendasi di laporan.',
+        ],
+        [
+            'Bagaimana jika saya harus berhenti di tengah jalan?',
+            'Setiap jawaban langsung tersimpan ke akun Anda. Anda dapat menutup halaman dan melanjutkannya kapan saja dari Dashboard.',
+        ],
+    ];
+@endphp
 
 @push('schema')
     @php
@@ -17,44 +46,19 @@
                     'applicationCategory' => 'EducationalApplication',
                     'operatingSystem' => 'All',
                     'inLanguage' => 'id-ID',
+                    'publisher' => ['@id' => url('/') . '#organization'],
                     'description' => $siteSettings['hero_subtitle'] ?? 'Tes kepribadian 16 tipe berbahasa Indonesia dengan 48 pernyataan reflektif.',
                 ],
                 [
                     '@type' => 'FAQPage',
-                    'mainEntity' => [
-                        [
-                            '@type' => 'Question',
-                            'name' => 'Apakah tes kepribadian ini bisa langsung diikuti?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'Ya, kamu dapat mendaftar dan mengerjakan 48 pernyataan tes kepribadian secara langsung untuk melihat profil tipe, spektrum empat dimensi, serta kartu hasilmu.',
-                            ],
+                    'mainEntity' => array_map(static fn (array $faq): array => [
+                        '@type' => 'Question',
+                        'name' => $faq[0],
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => $faq[1],
                         ],
-                        [
-                            '@type' => 'Question',
-                            'name' => 'Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'Rata-rata peserta membutuhkan waktu sekitar 8 hingga 10 menit untuk menjawab 48 pernyataan reflektif dan mengisi konteks opsional.',
-                            ],
-                        ],
-                        [
-                            '@type' => 'Question',
-                            'name' => 'Apakah hasil tes dipengaruhi oleh gender atau pekerjaan saya?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'Tidak. Kode tipe kepribadian 4 huruf dihitung murni dari jawaban Anda pada 48 pernyataan menggunakan algoritma deterministik. Informasi pekerjaan dan keluarga hanya memperkaya contoh rekomendasi di laporan.',
-                            ],
-                        ],
-                        [
-                            '@type' => 'Question',
-                            'name' => 'Bagaimana jika saya harus berhenti di tengah jalan?',
-                            'acceptedAnswer' => [
-                                '@type' => 'Answer',
-                                'text' => 'Setiap jawaban langsung tersimpan ke akun Anda. Anda dapat menutup halaman dan melanjutkannya kapan saja dari Dashboard.',
-                            ],
-                        ],
-                    ],
+                    ], $homeFaqs),
                 ],
             ],
         ];
@@ -73,42 +77,42 @@
         <div class="tk-hero-periphery d-none d-lg-block" aria-label="Karakter 16 Tipe Kepribadian">
             <!-- Left Wing (6 organically staggered cards) -->
             <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-char-l1" aria-label="INTJ — The Architect">
-                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" loading="eager">
+                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-char-l2 d-none d-xl-block" aria-label="INTP — The Logician">
-                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" loading="eager">
+                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-char-l3" aria-label="INFJ — The Advocate">
-                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" loading="eager">
+                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'INFP') }}" class="tk-hero-char-card tk-char-l4 d-none d-xl-block" aria-label="INFP — The Mediator">
-                <img src="{{ $typeImg('infp') }}" alt="INFP The Mediator" loading="eager">
+                <img src="{{ $typeImg('infp') }}" alt="INFP The Mediator" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-char-l5" aria-label="ISFJ — The Defender">
-                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" loading="eager">
+                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-char-l6" aria-label="ESTP — The Entrepreneur">
-                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" loading="eager">
+                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" width="1120" height="680" decoding="async" loading="eager">
             </a>
 
             <!-- Right Wing (6 organically staggered cards) -->
             <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-char-r1" aria-label="ENTP — The Debater">
-                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" loading="eager">
+                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ENTJ') }}" class="tk-hero-char-card tk-char-r2 d-none d-xl-block" aria-label="ENTJ — The Commander">
-                <img src="{{ $typeImg('entj') }}" alt="ENTJ The Commander" loading="eager">
+                <img src="{{ $typeImg('entj') }}" alt="ENTJ The Commander" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-char-r3" aria-label="ENFP — The Campaigner">
-                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" loading="eager">
+                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-char-r4 d-none d-xl-block" aria-label="ENFJ — The Protagonist">
-                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" loading="eager">
+                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-char-r5" aria-label="ESTJ — The Executive">
-                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" loading="eager">
+                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-char-r6" aria-label="ESFP — The Entertainer">
-                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" loading="eager">
+                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" width="1120" height="680" decoding="async" loading="eager">
             </a>
 
             <!-- Subtle Flat Solid Confetti Accents along outer edges -->
@@ -122,36 +126,36 @@
         <div class="tk-hero-mobile-periphery d-lg-none" aria-label="Karakter 16 Tipe Kepribadian">
             <!-- Left Wing (5 staggered cards top-to-bottom) -->
             <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-mchar-l1" aria-label="INTJ — The Architect">
-                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" loading="eager">
+                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-mchar-l2" aria-label="INFJ — The Advocate">
-                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" loading="eager">
+                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-mchar-l3" aria-label="ISFJ — The Defender">
-                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" loading="eager">
+                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-mchar-l4" aria-label="INTP — The Logician">
-                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" loading="eager">
+                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-mchar-l5" aria-label="ESTP — The Entrepreneur">
-                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" loading="eager">
+                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" width="1120" height="680" decoding="async" loading="eager">
             </a>
 
             <!-- Right Wing (5 staggered cards top-to-bottom) -->
             <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-mchar-r1" aria-label="ENTP — The Debater">
-                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" loading="eager">
+                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-mchar-r2" aria-label="ENFJ — The Protagonist">
-                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" loading="eager">
+                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-mchar-r3" aria-label="ENFP — The Campaigner">
-                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" loading="eager">
+                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-mchar-r4" aria-label="ESTJ — The Executive">
-                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" loading="eager">
+                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" width="1120" height="680" decoding="async" loading="eager">
             </a>
             <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-mchar-r5" aria-label="ESFP — The Entertainer">
-                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" loading="eager">
+                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" width="1120" height="680" decoding="async" loading="eager">
             </a>
 
             <!-- Mobile Flat Solid Confetti Accents -->
@@ -208,6 +212,7 @@
                         class="tk-hero-logo-img"
                         width="580"
                         height="580"
+                        fetchpriority="high"
                     >
                 </div>
             </div>
@@ -222,19 +227,19 @@
         <div class="editorial-container text-center">
             <span class="badge-editorial mb-4">Filosofi <span class="tk-brand-font" style="font-size: 1.15em;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span></span>
             <p class="tk-manifesto-text mx-auto mb-0" data-scrub-manifesto>
-                Setiap orang punya cara unik mengisi energi, memproses dunia, mengambil keputusan, dan menata hidup. Pahami polamu secara jernih — 100% gratis selamanya.
+                Setiap orang punya cara unik mengisi energi, memproses dunia, mengambil keputusan, dan menata hidup. Pahami polamu secara jernih bersama {{ $siteSettings['site_name'] ?? 'TipeKamu' }}.
             </p>
         </div>
     </section>
 
-    <!-- 22-Section Report Preview (Compact Interactive Split-Panel) -->
+    <!-- 22-Section Report Overview (Simple 4-Pillar Bento Grid + On-Demand Chapter Preview) -->
     <section class="section-spacing">
         <div class="editorial-container">
             <div class="row align-items-end mb-4 g-3">
                 <div class="col-lg-8">
                     <span class="badge-editorial mb-2">Isi Laporan Lengkap</span>
                     <h2 class="h1 mb-2">Gambaran 22 Bagian Laporan Pribadimu</h2>
-                    <p class="text-secondary mb-0">Kenali seluruh 22 bab laporan terstruktur yang disusun khusus sesuai hasil asesmenmu beserta dokumen PDF pribadinya.</p>
+                    <p class="text-secondary mb-0">Semua 22 bab tersusun ke dalam 4 tema utama agar mudah dipahami. Klik bab mana saja jika ingin mengintip isinya.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <a href="{{ route('tes.start') }}" class="btn btn-outline-forest btn-sm">
@@ -244,90 +249,164 @@
                 </div>
             </div>
 
-            <div id="reportPreviewCarousel" class="tk-report-shell">
-                <div class="row g-0">
-                    <div class="col-lg-5 tk-report-toc-pane">
-                        <div class="tk-report-toc-header">
-                            <span class="fw-bold small text-uppercase" style="letter-spacing: 0.06em; color: var(--ink);">Daftar 22 Bab</span>
-                            <span class="tk-report-free-tag">22 Bab + PDF</span>
-                        </div>
+            @php
+                $reportGroups = [
+                    [
+                        'range' => 'Bab 01 – 05',
+                        'min' => 1,
+                        'max' => 5,
+                        'title' => 'Kenali Pola & Kekuatanmu',
+                        'summary' => 'Ringkasan profil 4 huruf, peta spektrum dimensi, kekuatan bawaan, dan titik buta.',
+                        'icon' => 'compass',
+                        'bg' => '#EDE8FE',
+                        'color' => '#3B2A8C',
+                    ],
+                    [
+                        'range' => 'Bab 06 – 11',
+                        'min' => 6,
+                        'max' => 11,
+                        'title' => 'Karier, Komunikasi & Kecocokan',
+                        'summary' => 'Cara berpikir, gaya kerja ideal, arah karier, relasi dekat, serta matriks kecocokan 16 tipe.',
+                        'icon' => 'briefcase',
+                        'bg' => '#D9F5F2',
+                        'color' => '#0B5A53',
+                    ],
+                    [
+                        'range' => 'Bab 12 – 17',
+                        'min' => 12,
+                        'max' => 17,
+                        'title' => 'Keluarga, Stres & Pertumbuhan',
+                        'summary' => 'Dinamika keluarga, tanda kelelahan saat tertekan, cara belajar, hingga mengelola konflik.',
+                        'icon' => 'heart-handshake',
+                        'bg' => '#FFF1CC',
+                        'color' => '#7A5600',
+                    ],
+                    [
+                        'range' => 'Bab 18 – 22',
+                        'min' => 18,
+                        'max' => 22,
+                        'title' => 'Panduan Nyata & Aksi 30 Hari',
+                        'summary' => 'Saran khusus pekerjaan dan keluargamu, eksperimen mingguan, dan rencana aksi 30 hari.',
+                        'icon' => 'calendar-check',
+                        'bg' => '#FFE6DE',
+                        'color' => '#8C2E14',
+                    ],
+                ];
 
-                        <div class="tk-report-toc-list" role="tablist" aria-label="Daftar 22 Bagian Laporan">
-                            @foreach($reportSections as $idx => $sec)
-                                <button type="button" class="tk-toc-btn" data-carousel-jump="{{ $idx }}">
-                                    <span class="tk-toc-num">{{ str_pad((string)$sec->section_number, 2, '0', STR_PAD_LEFT) }}</span>
-                                    <span class="tk-toc-title">{{ $sec->section_title }}</span>
-                                </button>
-                            @endforeach
-                        </div>
-                    </div>
+                $previewReplacements = [
+                    '{{preferred_name}}' => 'Kamu',
+                    '{{type_code}}' => 'ENFP',
+                    '{{nickname}}' => 'Pemantik Inspirasi',
+                    '{{family_name}}' => 'Diplomat',
+                    '{{work_situation}}' => 'pekerjaan atau studimu',
+                    '{{family_context}}' => 'keluargamu',
+                    '{{short_summary}}' => 'Sosok hangat dan penuh gagasan yang peka membaca potensi orang lain.',
+                    '{{EI_letter}}' => 'E',
+                    '{{SN_letter}}' => 'N',
+                    '{{TF_letter}}' => 'F',
+                    '{{JP_letter}}' => 'P',
+                    '{{EI_percentage}}' => '68',
+                    '{{SN_percentage}}' => '74',
+                    '{{TF_percentage}}' => '56',
+                    '{{JP_percentage}}' => '69',
+                    '{{EI_note}}' => 'mengisi energi lewat interaksi aktif.',
+                    '{{SN_note}}' => 'menangkap pola dan kemungkinan masa depan.',
+                    '{{TF_note}}' => 'menimbang keputusan dengan empati dan nilai.',
+                    '{{JP_note}}' => 'menjaga ruang gerak tetap luwes.',
+                    '{{flexible_summary}}' => 'Dimensi yang mendekati titik tengah ditandai sebagai Zona Fleksibel agar kamu paham sisi adaptifmu.',
+                    '{{strengths_list}}' => 'Daftar kekuatan utamamu disusun beserta contoh penerapannya di keseharian.',
+                    '{{blindspots_list}}' => 'Pola kebiasaan yang perlu diwaspadai saat lelah agar tidak memicu salah paham.',
+                    '{{decision_pattern_text}}' => 'Kamu memadukan intuisi gambaran besar dengan pertimbangan nilai kemanusiaan saat memilih langkah penting.',
+                    '{{communication_pattern_text}}' => 'Bahasa komunikasimu hangat dan ekspresif, paling hidup saat berdiskusi ide bermakna.',
+                    '{{work_style_text}}' => 'kamu bekerja paling optimal dalam ritme yang memberi otonomi, variasi tantangan, dan tujuan yang jelas.',
+                    '{{career_core_drivers}}' => 'ruang kreativitas, kolaborasi bermakna, dan dampak nyata bagi orang lain',
+                    '{{career_paths_text}}' => 'konseling, edukasi, komunikasi kreatif, pengembangan SDM, maupun perancangan pengalaman.',
+                    '{{relationship_pattern_text}}' => 'Kamu membangun kedekatan lewat ketulusan, rasa ingin tahu yang tulus, dan perhatian pada detail emosional.',
+                    '{{stress_pattern_text}}' => 'Saat beban menumpuk, pikiran bisa terasa penuh dan sulit memilih prioritas utama.',
+                    '{{learning_style_text}}' => 'Kamu paling cepat menyerap materi saat memahami gambaran besarnya terlebih dahulu lalu mempraktikkannya.',
+                    '{{conflict_pattern_text}}' => 'Gesekan sering muncul ketika kebutuhan akan harmoni bertabrakan dengan ketegasan batas atau jadwal.',
+                    '{{work_tailored_advice}}' => 'Saran penyesuaian ritme harian, cara mengatur prioritas, dan komunikasi tim disusun khusus sesuai kondisimu.',
+                    '{{family_tailored_advice}}' => 'Panduan menjaga batas energi pribadi sambil tetap hadir hangat bagi orang terdekat.',
+                    '{{weekly_experiment}}' => 'Latihan refleksi 7 hari yang ringan dan konkret untuk menguji kekuatan alamimu.',
+                ];
+            @endphp
 
-                    <div class="col-lg-7 tk-report-preview-pane d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom" style="border-color: var(--border-subtle) !important;">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span class="tk-report-counter-pill" data-carousel-counter>1 / {{ $reportSections->count() }}</span>
-                                    <span class="small text-secondary d-none d-sm-inline">Pratinjau Bab</span>
+            <div id="reportOverviewGrid" class="row g-4">
+                @foreach($reportGroups as $group)
+                    @php
+                        $groupSections = $reportSections->filter(
+                            fn ($sec) => $sec->section_number >= $group['min'] && $sec->section_number <= $group['max']
+                        );
+                    @endphp
+                    @if($groupSections->isNotEmpty())
+                        <div class="col-lg-6">
+                            <div class="tk-report-bento-card h-100">
+                                <div class="tk-report-bento-head">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                                        <span class="tk-report-range-pill" style="background-color: {{ $group['bg'] }}; color: {{ $group['color'] }};">
+                                            {{ $group['range'] }}
+                                        </span>
+                                        <span class="tk-report-group-icon" style="background-color: {{ $group['bg'] }}; color: {{ $group['color'] }};" aria-hidden="true">
+                                            <i data-lucide="{{ $group['icon'] }}" style="width:18px;height:18px;"></i>
+                                        </span>
+                                    </div>
+                                    <h3 class="h4 mb-1">{{ $group['title'] }}</h3>
+                                    <p class="small text-secondary mb-0">{{ $group['summary'] }}</p>
                                 </div>
-                                <div class="d-flex align-items-center gap-2">
-                                    <button type="button" class="carousel-control-btn tk-ctrl-sm" data-carousel-prev aria-label="Bab sebelumnya">
-                                        <i data-lucide="chevron-left" style="width:16px;height:16px;"></i>
-                                    </button>
-                                    <button type="button" class="carousel-control-btn tk-ctrl-sm" data-carousel-next aria-label="Bab berikutnya">
-                                        <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
-                                    </button>
-                                </div>
-                            </div>
 
-                            <div class="tk-report-progress-track mb-4">
-                                <div class="tk-report-progress-fill" data-carousel-progress style="width: {{ $reportSections->count() > 0 ? round(100 / $reportSections->count(), 1) : 100 }}%;"></div>
-                            </div>
-
-                            <div class="report-carousel-viewport">
-                                <div class="report-carousel-track">
-                                    @php
-                                        $accentStyles = [
-                                            ['bg' => '#EDE8FE', 'color' => '#3B2A8C'],
-                                            ['bg' => '#D9F5F2', 'color' => '#0B5A53'],
-                                            ['bg' => '#FFF1CC', 'color' => '#7A5600'],
-                                            ['bg' => '#FFE6DE', 'color' => '#8C2E14'],
-                                            ['bg' => '#FFE2EF', 'color' => '#8A1F52'],
-                                        ];
-                                    @endphp
-                                    @foreach($reportSections as $idx => $sec)
+                                <div class="tk-report-chapter-list">
+                                    @foreach($groupSections as $sec)
                                         @php
-                                            $accent = $accentStyles[$idx % count($accentStyles)];
-                                            $previewBody = preg_replace(
-                                                ['/\{\{preferred_name\}\}/', '/\{\{type_code\}\}/', '/\{\{nickname\}\}/', '/\{\{family_name\}\}/', '/\{\{work_situation\}\}/', '/\{\{family_context\}\}/', '/\{\{[A-Za-z0-9_]+\}\}/'],
-                                                ['Kamu', 'ENFP', 'Pemantik Inspirasi', 'Diplomat', 'Pekerjaan/Studi', 'Keluarga', '...'],
-                                                $sec->content_body
-                                            );
+                                            $previewBody = strtr((string) $sec->content_body, $previewReplacements);
+                                            $previewBody = preg_replace('/\{\{[A-Za-z0-9_]+\}\}/', 'detail hasil tesmu', $previewBody);
+                                            $cleanSnippet = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($previewBody))), 190);
+                                            $collapseId = 'reportChapter' . $sec->section_number;
                                         @endphp
-                                        <div class="report-carousel-slide">
-                                            <span class="tk-chapter-chip mb-3" style="background-color: {{ $accent['bg'] }}; color: {{ $accent['color'] }};">
-                                                BAB {{ str_pad((string)$sec->section_number, 2, '0', STR_PAD_LEFT) }} DARI 22
-                                            </span>
-                                            <h3 class="h3 mb-3">{{ $sec->section_title }}</h3>
-                                            <p class="text-secondary mb-0" style="line-height: 1.72;">
-                                                {{ \Illuminate\Support\Str::limit(strip_tags($previewBody), 280) }}
-                                            </p>
+                                        <div class="tk-report-chapter-item">
+                                            <button
+                                                type="button"
+                                                class="tk-report-chapter-trigger collapsed"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#{{ $collapseId }}"
+                                                aria-expanded="false"
+                                                aria-controls="{{ $collapseId }}"
+                                            >
+                                                <span class="tk-report-chapter-num" style="background-color: {{ $group['bg'] }}; color: {{ $group['color'] }};">
+                                                    {{ str_pad((string) $sec->section_number, 2, '0', STR_PAD_LEFT) }}
+                                                </span>
+                                                <span class="tk-report-chapter-title">{{ $sec->section_title }}</span>
+                                                <span class="tk-report-chapter-chevron" aria-hidden="true">
+                                                    <i data-lucide="chevron-down" style="width:16px;height:16px;"></i>
+                                                </span>
+                                            </button>
+                                            <div id="{{ $collapseId }}" class="collapse" data-bs-parent="#reportOverviewGrid">
+                                                <div class="tk-report-chapter-preview">
+                                                    <p class="small text-secondary mb-0">{{ $cleanSnippet }}</p>
+                                                </div>
+                                            </div>
                                         </div>
                                     @endforeach
                                 </div>
                             </div>
                         </div>
+                    @endif
+                @endforeach
+            </div>
 
-                        <div class="tk-report-preview-footer mt-4 pt-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-color: var(--border-subtle) !important;">
-                            <div class="d-flex align-items-center gap-2 small text-secondary">
-                                <i data-lucide="file-check-2" style="width:16px;height:16px;color:var(--mint-dark);"></i>
-                                <span>Otomatis dipersonalisasi sesuai hasil tesmu &amp; siap unduh PDF</span>
-                            </div>
-                            <a href="{{ route('tes.start') }}" class="small fw-bold" style="color: var(--violet);">
-                                Mulai Tes &rarr;
-                            </a>
-                        </div>
+            <div class="tk-report-summary-bar mt-4">
+                <div class="d-flex align-items-start align-items-md-center gap-3">
+                    <span class="tk-report-group-icon flex-shrink-0" style="background-color: var(--mint-soft); color: var(--mint-dark);" aria-hidden="true">
+                        <i data-lucide="file-check-2" style="width:20px;height:20px;"></i>
+                    </span>
+                    <div>
+                        <div class="fw-bold" style="color: var(--ink);">22 Bab Utuh &amp; Dokumen PDF Pribadi</div>
+                        <div class="small text-secondary">Otomatis dipersonalisasi sesuai skor empat dimensi, konteks pekerjaan, dan keluargamu dalam format siap simpan.</div>
                     </div>
                 </div>
+                <a href="{{ route('tes.start') }}" class="btn btn-peach flex-shrink-0">
+                    <span>Mulai Tes Gratis</span>
+                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                </a>
             </div>
         </div>
     </section>
@@ -337,7 +416,7 @@
         <div class="editorial-container">
             <div class="text-center mb-5">
                 <span class="badge-editorial mb-2">Cara Kerja</span>
-                <h2 class="h1 mb-2">Tiga Langkah Sederhana Tanpa Biaya</h2>
+                <h2 class="h1 mb-2">Tiga Langkah Sederhana Mengenal Dirimu</h2>
                 <p class="text-secondary mb-0">Dirancang agar tenang, fokus, dan langsung memberi manfaat nyata.</p>
             </div>
 
@@ -443,7 +522,7 @@
                                     <span class="fw-bold font-editorial fs-4" style="color: var(--violet);">{{ $sampleType->type_code }}</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-3 mb-3">
-                                    <img src="{{ $sampleType->illustration_url }}" alt="{{ $sampleType->type_code }}" style="width: 138px; height: auto;" class="rounded-3 shadow-sm flex-shrink-0">
+                                    <img src="{{ $sampleType->illustration_url }}" alt="Ilustrasi kepribadian {{ $sampleType->type_code }} ({{ $sampleType->nickname }})" width="1120" height="680" loading="lazy" decoding="async" style="width: 138px; height: auto;" class="rounded-3 shadow-sm flex-shrink-0">
                                     <div>
                                         <h3 class="h4 mb-1">{{ $sampleType->nickname }}</h3>
                                         <div class="small text-secondary mb-1">Keluarga {{ $sampleType->family_name }}</div>
@@ -636,15 +715,7 @@
                     <h2 class="h2 mb-4">Hal yang Sering Ditanyakan</h2>
 
                     <div class="accordion" id="homeFaqAccordion">
-                        @php
-                            $faqs = [
-                                ['Apakah tes kepribadian ini bisa langsung diikuti?', 'Ya, kamu dapat mendaftar dan mengerjakan 48 pernyataan tes kepribadian secara langsung untuk melihat profil tipe, spektrum empat dimensi, serta kartu hasilmu.'],
-                                ['Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes?', 'Rata-rata peserta membutuhkan waktu sekitar 8 hingga 10 menit untuk menjawab 48 pernyataan reflektif dan mengisi konteks opsional.'],
-                                ['Apakah hasil tes dipengaruhi oleh gender atau pekerjaan saya?', 'Tidak. Kode tipe kepribadian 4 huruf dihitung murni dari jawaban Anda pada 48 pernyataan menggunakan algoritma deterministik. Informasi pekerjaan dan keluarga hanya memperkaya contoh rekomendasi di laporan.'],
-                                ['Bagaimana jika saya harus berhenti di tengah jalan?', 'Setiap jawaban langsung tersimpan ke akun Anda. Anda dapat menutup halaman dan melanjutkannya kapan saja dari Dashboard.'],
-                            ];
-                        @endphp
-                        @foreach($faqs as $idx => $faq)
+                        @foreach($homeFaqs as $idx => $faq)
                             <div class="paper-card mb-2 overflow-hidden">
                                 <h3 class="accordion-header">
                                     <button class="accordion-button {{ $idx > 0 ? 'collapsed' : '' }} fw-semibold bg-transparent text-dark shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem{{ $idx }}">
@@ -677,7 +748,3 @@
         </div>
     </section>
 @endsection
-
-@push('scripts')
-    <script src="{{ asset('js/carousel.js') }}"></script>
-@endpush
