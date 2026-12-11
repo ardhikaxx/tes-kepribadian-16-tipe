@@ -33,7 +33,7 @@ class ReportTemplateManagementController extends Controller
             $query->where('section_number', (int) $sectionFilter);
         }
 
-        $templates = $query->paginate(25)->withQueryString();
+        $templates = $query->paginate(15)->withQueryString();
 
         return view('admin.report-templates.index', [
             'templates' => $templates,
