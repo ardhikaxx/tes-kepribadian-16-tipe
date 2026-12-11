@@ -45,40 +45,41 @@
                                 </button>
                             </td>
                         </tr>
-
-                        <div class="modal fade" id="compatModal{{ $item->id }}" tabindex="-1">
-                            <div class="modal-dialog">
-                                <form method="POST" action="{{ route('admin.compatibility.update', $item) }}" class="modal-content paper-card border-0">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">{{ $item->type_code }} × {{ $item->partner_type_code }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body d-flex flex-column gap-3">
-                                        <div>
-                                            <label class="form-label small fw-semibold">Tingkat Kecocokan</label>
-                                            <select name="compatibility_level" class="form-select form-select-editorial" required>
-                                                @foreach($levels as $lvl)
-                                                    <option value="{{ $lvl }}" {{ $item->compatibility_level === $lvl ? 'selected' : '' }}>{{ $lvl }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <label class="form-label small fw-semibold">Catatan Dinamika Hubungan</label>
-                                            <textarea name="compatibility_note" rows="4" class="form-control form-control-editorial" required>{{ $item->compatibility_note }}</textarea>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-outline-forest btn-sm" data-bs-dismiss="modal">Batal</button>
-                                        <button type="submit" class="btn btn-forest btn-sm">Simpan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                     @endforeach
                 </tbody>
             </table>
         </div>
+        <div class="mt-3">{{ $compatibilities->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
+
+    <!-- Edit Compatibility Modals -->
+    @foreach($compatibilities as $item)
+        <x-admin-modal
+            id="compatModal{{ $item->id }}"
+            title="Edit Kecocokan {{ $item->type_code }} × {{ $item->partner_type_code }}"
+            subtitle="Pasangan: {{ $item->partner_type_code }}{{ $item->partnerType?->nickname ? ' (' . $item->partnerType->nickname . ')' : '' }}"
+            badge="{{ $item->type_code }} × {{ $item->partner_type_code }}"
+            icon="git-compare"
+            tone="sunshine"
+            :action="route('admin.compatibility.update', $item)"
+            method="PUT"
+            submitLabel="Simpan Perubahan"
+            submitIcon="save"
+        >
+            <div>
+                <label class="form-label small fw-semibold">Tingkat Kecocokan</label>
+                <select name="compatibility_level" class="form-select form-select-editorial" required>
+                    @foreach($levels as $lvl)
+                        <option value="{{ $lvl }}" {{ $item->compatibility_level === $lvl ? 'selected' : '' }}>{{ $lvl }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label class="form-label small fw-semibold">Catatan Dinamika Hubungan</label>
+                <textarea name="compatibility_note" rows="5" minlength="15" maxlength="2000" class="form-control form-control-editorial" required>{{ $item->compatibility_note }}</textarea>
+                <div class="form-text small text-secondary">Minimal 15 karakter. Jelaskan kekuatan bersama dan tantangan yang perlu disadari pasangan tipe ini.</div>
+            </div>
+        </x-admin-modal>
+    @endforeach
 @endsection
