@@ -49,10 +49,12 @@
                             </td>
                             <td class="small text-secondary">{{ $s->created_at?->translatedFormat('d M Y, H:i') }}</td>
                             <td class="text-end">
-                                <a href="{{ route('admin.test-sessions.show', $s) }}" class="btn btn-outline-forest btn-sm">Inspeksi</a>
-                                @if($s->isCompleted())
-                                    <a href="{{ route('laporan.show', $s) }}" target="_blank" class="btn btn-forest btn-sm">Laporan</a>
-                                @endif
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                                    <a href="{{ route('admin.test-sessions.show', $s) }}" class="btn btn-outline-forest btn-sm">Inspeksi</a>
+                                    @if($s->isCompleted())
+                                        <a href="{{ route('laporan.show', $s) }}" target="_blank" class="btn btn-forest btn-sm">Laporan</a>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -63,6 +65,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">{{ $sessions->links() }}</div>
+        <div class="mt-3">{{ $sessions->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
 @endsection
