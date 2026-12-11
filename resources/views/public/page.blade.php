@@ -2,6 +2,52 @@
 
 @section('title', $page->title . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', $page->meta_description ?? '')
+@section('canonical', url()->current())
+@if(($page->page_key ?? '') === 'tentang')
+    @section('meta_keywords', 'tentang tipekamu, p2japsi, sitti rahmah marsidi, layanan jasa psikologi bekasi, tes kepribadian p2japsi')
+    @section('og_image', asset('images/p2japsi/sitti-rahmah-marsidi.webp'))
+@endif
+
+@push('schema')
+    @php
+        $pageKey = $page->page_key ?? '';
+        $pageSchemaType = match ($pageKey) {
+            'tentang' => 'AboutPage',
+            'bantuan' => 'ContactPage',
+            default => 'WebPage',
+        };
+        $pageGraph = [
+            [
+                '@type' => $pageSchemaType,
+                'name' => $page->title . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'),
+                'description' => $page->meta_description ?? '',
+                'url' => url()->current(),
+                'inLanguage' => 'id-ID',
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => $page->title, 'item' => url()->current()],
+                ],
+            ],
+        ];
+        if ($pageKey === 'tentang') {
+            $pageGraph[] = [
+                '@type' => 'Person',
+                'name' => 'Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog',
+                'jobTitle' => 'Founder P2JAPSI & Penggagas TipeKamu',
+                'image' => asset('images/p2japsi/sitti-rahmah-marsidi.webp'),
+                'worksFor' => [
+                    '@type' => 'Organization',
+                    'name' => 'P2JAPSI – Layanan Jasa Psikologi',
+                    'url' => 'https://p2japsi.id/',
+                ],
+            ];
+        }
+    @endphp
+    <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $pageGraph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     @php
