@@ -66,10 +66,10 @@
                                 <div class="small text-secondary">{{ \Illuminate\Support\Str::limit(strip_tags($tpl->content_body), 120) }}</div>
                             </td>
                             <td class="text-end">
-                                <div class="d-inline-flex gap-1">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                     <button type="button" class="btn btn-outline-forest btn-sm" data-bs-toggle="modal" data-bs-target="#editTemplateModal{{ $tpl->id }}">Edit</button>
                                     @if($tpl->personality_type_code !== 'ALL')
-                                        <form method="POST" action="{{ route('admin.report-templates.destroy', $tpl) }}" data-confirm="Hapus override template Bagian {{ $tpl->section_number }} ({{ $tpl->personality_type_code }})?" data-confirm-title="Hapus Override" data-confirm-button="Ya, Hapus">
+                                        <form method="POST" action="{{ route('admin.report-templates.destroy', $tpl) }}" class="d-inline-flex m-0" data-confirm="Hapus override template Bagian {{ $tpl->section_number }} ({{ $tpl->personality_type_code }})?" data-confirm-title="Hapus Override" data-confirm-button="Ya, Hapus">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-outline-danger btn-sm">Hapus</button>
@@ -78,98 +78,120 @@
                                 </div>
                             </td>
                         </tr>
-
-                        <div class="modal fade" id="editTemplateModal{{ $tpl->id }}" tabindex="-1">
-                            <div class="modal-dialog modal-lg">
-                                <form method="POST" action="{{ route('admin.report-templates.update', $tpl) }}" class="modal-content paper-card border-0">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">Edit Bagian {{ $tpl->section_number }} ({{ $tpl->personality_type_code }})</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body d-flex flex-column gap-3">
-                                        <div>
-                                            <label class="form-label small fw-semibold">Judul Bagian</label>
-                                            <input type="text" name="section_title" value="{{ $tpl->section_title }}" class="form-control form-control-editorial" required>
-                                        </div>
-                                        <div>
-                                            <label class="form-label small fw-semibold">Isi Template (HTML + Placeholder)</label>
-                                            <textarea name="content_body" rows="8" class="form-control form-control-editorial font-monospace small" required>{{ $tpl->content_body }}</textarea>
-                                        </div>
-                                        <div>
-                                            <label class="form-label small fw-semibold">Catatan Konteks Pekerjaan/Studi</label>
-                                            <textarea name="work_context_note" rows="2" class="form-control form-control-editorial">{{ $tpl->work_context_note }}</textarea>
-                                        </div>
-                                        <div>
-                                            <label class="form-label small fw-semibold">Catatan Konteks Keluarga</label>
-                                            <textarea name="family_context_note" rows="2" class="form-control form-control-editorial">{{ $tpl->family_context_note }}</textarea>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-outline-forest btn-sm" data-bs-dismiss="modal">Batal</button>
-                                        <button type="submit" class="btn btn-forest btn-sm">Simpan Perubahan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                     @endforeach
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">{{ $templates->links() }}</div>
+        <div class="mt-3">{{ $templates->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
 
+    <!-- Edit Template Modals -->
+    @foreach($templates as $tpl)
+        <x-admin-modal
+            id="editTemplateModal{{ $tpl->id }}"
+            title="Edit Bagian {{ $tpl->section_number }} ({{ $tpl->personality_type_code }})"
+            subtitle="{{ $tpl->personality_type_code === 'ALL' ? 'Template dasar global yang dipakai semua tipe kecuali ada override khusus.' : 'Override khusus untuk tipe kepribadian ' . $tpl->personality_type_code . '.' }}"
+            badge="Bab {{ str_pad((string)$tpl->section_number, 2, '0', STR_PAD_LEFT) }} · {{ $tpl->personality_type_code }}"
+            icon="book-open"
+            tone="mint"
+            size="lg"
+            :action="route('admin.report-templates.update', $tpl)"
+            method="PUT"
+            submitLabel="Simpan Perubahan"
+            submitIcon="save"
+        >
+            <div>
+                <label class="form-label small fw-semibold">Judul Bagian</label>
+                <input type="text" name="section_title" value="{{ $tpl->section_title }}" minlength="3" maxlength="200" class="form-control form-control-editorial" required>
+            </div>
+
+            <div class="tk-modal-hint-strip">
+                <div class="small fw-semibold mb-1" style="color: var(--ink);">Placeholder Dinamis Tersedia</div>
+                <div class="d-flex flex-wrap gap-1">
+                    @foreach(['@{{preferred_name}}', '@{{type_code}}', '@{{nickname}}', '@{{EI_percentage}}', '@{{SN_percentage}}', '@{{TF_percentage}}', '@{{JP_percentage}}', '@{{work_situation}}', '@{{family_context}}'] as $ph)
+                        <span class="tk-placeholder-chip">{{ $ph }}</span>
+                    @endforeach
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label small fw-semibold">Isi Template (HTML + Placeholder)</label>
+                <textarea name="content_body" rows="7" minlength="20" class="form-control form-control-editorial font-monospace small" required>{{ $tpl->content_body }}</textarea>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Catatan Konteks Pekerjaan/Studi</label>
+                    <textarea name="work_context_note" rows="3" maxlength="2000" class="form-control form-control-editorial">{{ $tpl->work_context_note }}</textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Catatan Konteks Keluarga</label>
+                    <textarea name="family_context_note" rows="3" maxlength="2000" class="form-control form-control-editorial">{{ $tpl->family_context_note }}</textarea>
+                </div>
+            </div>
+        </x-admin-modal>
+    @endforeach
+
     <!-- Create Override Modal -->
-    <div class="modal fade" id="createTemplateModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <form method="POST" action="{{ route('admin.report-templates.store') }}" class="modal-content paper-card border-0">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Override Template Spesifik Tipe</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body d-flex flex-column gap-3">
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Nomor Bagian (1–22)</label>
-                            <select name="section_number" class="form-select form-select-editorial" required>
-                                @for($i = 1; $i <= 22; $i++)
-                                    <option value="{{ $i }}">Bagian {{ $i }}</option>
-                                @endfor
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Target Tipe</label>
-                            <select name="personality_type_code" class="form-select form-select-editorial" required>
-                                @foreach($types as $tCode)
-                                    <option value="{{ $tCode }}">{{ $tCode }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Judul Bagian</label>
-                            <input type="text" name="section_title" class="form-control form-control-editorial" required>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="form-label small fw-semibold">Konten HTML</label>
-                        <textarea name="content_body" rows="6" class="form-control form-control-editorial font-monospace small" required></textarea>
-                    </div>
-                    <div>
-                        <label class="form-label small fw-semibold">Catatan Konteks Pekerjaan (Opsional)</label>
-                        <textarea name="work_context_note" rows="2" class="form-control form-control-editorial"></textarea>
-                    </div>
-                    <div>
-                        <label class="form-label small fw-semibold">Catatan Konteks Keluarga (Opsional)</label>
-                        <textarea name="family_context_note" rows="2" class="form-control form-control-editorial"></textarea>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-forest btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-forest btn-sm">Simpan Override</button>
-                </div>
-            </form>
+    <x-admin-modal
+        id="createTemplateModal"
+        title="Tambah Override Template Spesifik Tipe"
+        subtitle="Buat versi khusus untuk salah satu bab laporan pada tipe kepribadian tertentu."
+        badge="Override Baru"
+        icon="book-plus"
+        tone="violet"
+        size="lg"
+        :action="route('admin.report-templates.store')"
+        method="POST"
+        submitLabel="Simpan Override"
+        submitIcon="plus"
+    >
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Nomor Bagian (1–22)</label>
+                <select name="section_number" class="form-select form-select-editorial" required>
+                    @for($i = 1; $i <= 22; $i++)
+                        <option value="{{ $i }}">Bagian {{ $i }}</option>
+                    @endfor
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Target Tipe</label>
+                <select name="personality_type_code" class="form-select form-select-editorial" required>
+                    @foreach($types as $tCode)
+                        <option value="{{ $tCode }}">{{ $tCode }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Judul Bagian</label>
+                <input type="text" name="section_title" minlength="3" maxlength="200" class="form-control form-control-editorial" placeholder="Judul khusus bagian ini" required>
+            </div>
         </div>
-    </div>
+
+        <div class="tk-modal-hint-strip">
+            <div class="small fw-semibold mb-1" style="color: var(--ink);">Placeholder Dinamis Tersedia</div>
+            <div class="d-flex flex-wrap gap-1">
+                @foreach(['@{{preferred_name}}', '@{{type_code}}', '@{{nickname}}', '@{{EI_percentage}}', '@{{SN_percentage}}', '@{{TF_percentage}}', '@{{JP_percentage}}', '@{{work_situation}}', '@{{family_context}}'] as $ph)
+                    <span class="tk-placeholder-chip">{{ $ph }}</span>
+                @endforeach
+            </div>
+        </div>
+
+        <div>
+            <label class="form-label small fw-semibold">Konten HTML</label>
+            <textarea name="content_body" rows="6" minlength="20" class="form-control form-control-editorial font-monospace small" placeholder="<p>Halo <strong>@{{preferred_name}}</strong>, ...</p>" required></textarea>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Catatan Konteks Pekerjaan (Opsional)</label>
+                <textarea name="work_context_note" rows="3" maxlength="2000" class="form-control form-control-editorial"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label small fw-semibold">Catatan Konteks Keluarga (Opsional)</label>
+                <textarea name="family_context_note" rows="3" maxlength="2000" class="form-control form-control-editorial"></textarea>
+            </div>
+        </div>
+    </x-admin-modal>
 @endsection
