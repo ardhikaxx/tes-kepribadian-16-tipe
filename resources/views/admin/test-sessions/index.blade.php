@@ -74,6 +74,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">{{ $sessions->links() }}</div>
+        <div class="mt-3">{{ $sessions->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
 @endsection
