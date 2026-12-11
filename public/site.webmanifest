@@ -1,0 +1,17 @@
+{
+    "name": "TipeKamu — Kenali dirimu dengan 16 tipe kepribadian",
+    "short_name": "TipeKamu",
+    "description": "Tes kepribadian online 16 tipe gratis berbahasa Indonesia dengan laporan mendalam 22 bagian dan arsip PDF pribadi.",
+    "lang": "id-ID",
+    "start_url": "/",
+    "display": "browser",
+    "theme_color": "#6C4CF1",
+    "background_color": "#FFF8EE",
+    "icons": [
+        {
+            "src": "/images/logo-tipekamu.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}
