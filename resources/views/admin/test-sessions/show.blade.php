@@ -25,8 +25,10 @@
                     <div class="mb-2">
                         <span class="badge-editorial fs-6">{{ $session->result->result_type_code }} · {{ $session->result->personalityType?->nickname }}</span>
                     </div>
-                    <a href="{{ route('laporan.show', $session) }}" target="_blank" class="btn btn-forest btn-sm">Buka Laporan</a>
-                    <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">Unduh PDF</a>
+                    <div class="d-inline-flex flex-wrap align-items-center justify-content-md-end gap-2">
+                        <a href="{{ route('laporan.show', $session) }}" target="_blank" class="btn btn-forest btn-sm">Buka Laporan</a>
+                        <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">Unduh PDF</a>
+                    </div>
                 @endif
             </div>
         </div>
@@ -40,7 +42,7 @@
     @endif
 
     <div class="paper-card p-4">
-        <h3 class="h5 mb-3">Rincian Jawaban ({{ $answers->count() }})</h3>
+        <h3 class="h5 mb-3">Rincian Jawaban ({{ $totalAnswers ?? $answers->total() }})</h3>
         <div class="table-responsive">
             <table class="table table-sm align-middle mb-0">
                 <thead class="small text-secondary">
@@ -67,5 +69,6 @@
                 </tbody>
             </table>
         </div>
+        <div class="mt-3">{{ $answers->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
 @endsection
