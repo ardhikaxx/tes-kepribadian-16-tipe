@@ -27,6 +27,9 @@
                     'name' => 'Atlas 16 Tipe Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'),
                     'url' => route('atlas'),
                     'description' => 'Daftar lengkap 16 tipe kepribadian dalam empat keluarga besar: Analis, Diplomat, Penjaga, dan Penjelajah.',
+                    'inLanguage' => 'id-ID',
+                    'isPartOf' => ['@id' => url('/') . '#website'],
+                    'publisher' => ['@id' => url('/') . '#organization'],
                     'mainEntity' => [
                         '@type' => 'ItemList',
                         'itemListElement' => $atlasItems,
@@ -49,6 +52,10 @@
     <!-- Full-Bleed TipeKamu Subhero -->
     <section class="tk-subhero tk-subhero-analis">
         <div class="editorial-container position-relative" style="z-index: 2;">
+            <x-breadcrumb :items="[
+                ['label' => 'Beranda', 'url' => route('home')],
+                ['label' => '16 Tipe Kepribadian'],
+            ]" />
             <div class="row align-items-center g-4">
                 <div class="col-lg-7">
                     <h1 class="tk-subhero-title mb-3">
@@ -129,6 +136,51 @@
                     </div>
                 </div>
             @endforeach
+
+            <!-- Educational 4-Dimension Guide for Search Discoverability -->
+            <div class="paper-card p-4 p-md-5 mt-4">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-5">
+                        <span class="badge-editorial mb-2">Cara Membaca 4 Huruf</span>
+                        <h2 class="h3 mb-2">Empat Dimensi 16 Tipe Kepribadian</h2>
+                        <p class="small text-secondary mb-3">
+                            Setiap kode 4 huruf (seperti <strong>INTJ</strong> atau <strong>ENFP</strong>) dibentuk dari kombinasi preferensi Anda pada empat spektrum psikologis berikut. Tidak ada huruf yang lebih baik—semuanya mencerminkan cara alami Anda mengisi energi dan mengambil keputusan.
+                        </p>
+                        <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">
+                            <span>Cek Tipe Kepribadianmu</span>
+                            <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+                        </a>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="soft-surface p-3 h-100">
+                                    <div class="fw-bold small mb-1" style="color: var(--violet-dark);">E vs I · Sumber Energi</div>
+                                    <div class="small text-secondary"><strong>Ekstrovert (E)</strong> terisi ulang lewat interaksi dan diskusi aktif; <strong>Introvert (I)</strong> lewat ketenangan dan refleksi batin.</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="soft-surface p-3 h-100">
+                                    <div class="fw-bold small mb-1" style="color: var(--mint-dark);">S vs N · Cara Menyerap Info</div>
+                                    <div class="small text-secondary"><strong>Sensing (S)</strong> bertumpu pada fakta konkret dan pengalaman nyata; <strong>Intuition (N)</strong> menangkap pola dan makna masa depan.</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="soft-surface p-3 h-100">
+                                    <div class="fw-bold small mb-1" style="color: var(--coral-dark);">T vs F · Dasar Keputusan</div>
+                                    <div class="small text-secondary"><strong>Thinking (T)</strong> menimbang objektivitas logis dan konsistensi sistem; <strong>Feeling (F)</strong> menimbang empati dan keselarasan nilai.</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="soft-surface p-3 h-100">
+                                    <div class="fw-bold small mb-1" style="color: var(--sunshine-dark);">J vs P · Gaya Menata Hidup</div>
+                                    <div class="small text-secondary"><strong>Judging (J)</strong> menyukai rencana terstruktur dan kepastian; <strong>Perceiving (P)</strong> menyukai keluwesan dan ruang eksplorasi terbuka.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 @endsection
