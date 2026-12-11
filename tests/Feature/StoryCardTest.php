@@ -134,7 +134,8 @@ test('owner can download and preview personalized story card png', function () {
     $previewResponse = $this->actingAs($user)->get(route('hasil.story', ['testSession' => $session, 'preview' => 1]));
 
     $previewResponse->assertOk()
-        ->assertHeader('Content-Type', 'image/png');
+        ->assertHeader('Content-Type', 'image/png')
+        ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
 
     expect((string) $previewResponse->headers->get('Content-Disposition'))->toContain('inline');
 });
@@ -165,7 +166,8 @@ test('owner can download and preview personalized 4x5 feed card png', function (
     ]));
 
     $previewResponse->assertOk()
-        ->assertHeader('Content-Type', 'image/png');
+        ->assertHeader('Content-Type', 'image/png')
+        ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
 
     expect((string) $previewResponse->headers->get('Content-Disposition'))->toContain('inline');
 });
