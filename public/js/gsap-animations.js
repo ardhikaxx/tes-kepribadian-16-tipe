@@ -660,19 +660,6 @@
                     }
                 );
             });
-
-            document.querySelectorAll('.tk-report-shell').forEach(function (shell) {
-                gsap.fromTo(
-                    shell,
-                    { scale: 0.92, borderRadius: '40px' },
-                    {
-                        scale: 1,
-                        borderRadius: '24px',
-                        ease: 'none',
-                        scrollTrigger: { trigger: shell, start: 'top 92%', end: 'top 40%', scrub: 0.7 }
-                    }
-                );
-            });
         }
 
         /* ==================================================================
@@ -923,7 +910,7 @@
             card.addEventListener('pointerleave', function () { gsap.to(card, { y: 0, scale: 1, duration: 0.24, ease: 'power2.out', overwrite: 'auto' }); });
         });
 
-        document.querySelectorAll('.tk-toc-btn, .report-nav-item, .admin-nav-link, .site-footer ul a').forEach(function (item) {
+        document.querySelectorAll('.report-nav-item, .admin-nav-link, .site-footer ul a').forEach(function (item) {
             item.addEventListener('pointerenter', function () { if (!item.classList.contains('active')) gsap.to(item, { x: 5, duration: 0.2, ease: 'power2.out', overwrite: 'auto' }); });
             item.addEventListener('pointerleave', function () { gsap.to(item, { x: 0, duration: 0.22, ease: 'power2.out', overwrite: 'auto' }); });
         });
@@ -943,16 +930,6 @@
             });
         });
 
-        const reportPreview = document.getElementById('reportPreviewCarousel');
-        if (reportPreview) {
-            reportPreview.addEventListener('click', function (e) {
-                const trigger = e.target.closest('[data-carousel-jump], [data-carousel-prev], [data-carousel-next]');
-                if (!trigger) return;
-                const viewport = reportPreview.querySelector('.report-carousel-viewport');
-                if (viewport) gsap.fromTo(viewport, { opacity: 0.65, y: 12 }, { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out', clearProps: 'transform,opacity' });
-            });
-        }
-
         document.querySelectorAll('.report-nav-item, .report-mobile-pill').forEach(function (navBtn) {
             navBtn.addEventListener('click', function () {
                 const activePane = document.querySelector('.report-chapter-pane:not(.d-none)');
@@ -960,7 +937,7 @@
             });
         });
 
-        const clickableSelectors = '.btn, .tk-nav-pill-cta, .tk-nav-icon-btn, .tk-toc-btn, .carousel-control-btn, .report-nav-item, .report-mobile-pill, .tk-hpanel-type-card, .admin-nav-link, .tk-back-to-top, .password-toggle-btn';
+        const clickableSelectors = '.btn, .tk-nav-pill-cta, .tk-nav-icon-btn, .report-nav-item, .report-mobile-pill, .tk-hpanel-type-card, .admin-nav-link, .tk-back-to-top, .password-toggle-btn';
         document.addEventListener('pointerdown', function (e) {
             const target = e.target.closest(clickableSelectors);
             if (!target || target.disabled) return;
