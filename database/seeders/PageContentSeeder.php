@@ -13,10 +13,10 @@ class PageContentSeeder extends Seeder
             [
                 'page_key' => 'redaksi',
                 'title' => 'Standar Redaksi & Metodologi',
-                'meta_description' => 'Bagaimana TipeKamu menyusun 48 pernyataan, menghitung spektrum empat dimensi, dan menjaga independensi akses gratis 100%.',
+                'meta_description' => 'Bagaimana TipeKamu menyusun 48 pernyataan, menghitung spektrum empat dimensi, dan menjaga kualitas editorial laporan.',
                 'content' => <<<'HTML'
 <h2>Komitmen Editorial TipeKamu</h2>
-<p>TipeKamu dibangun di atas keyakinan sederhana: refleksi diri yang jernih dan mendalam tidak seharusnya terkunci di balik paywall atau taktik pemasaran yang memanipulasi kecemasan pengguna. Seluruh 48 pernyataan asesmen, laporan lengkap 22 bagian, Compatibility Matrix 16 tipe, serta file PDF dapat diakses dan diunduh 100% gratis oleh siapa pun.</p>
+<p>TipeKamu dibangun di atas keyakinan sederhana: refleksi diri yang jernih dan mendalam harus disajikan dengan bahasa yang hangat, jujur, dan mudah dipahami tanpa taktik pemasaran yang memanipulasi kecemasan pengguna. Seluruh 48 pernyataan asesmen, laporan lengkap 22 bagian, Compatibility Matrix 16 tipe, serta dokumen PDF disusun dengan standar editorial yang konsisten.</p>
 
 <h2>Metodologi Empat Dimensi</h2>
 <p>Asesmen ini mengukur empat spektrum preferensi psikologis yang populer dalam kerangka 16 tipe kepribadian:</p>
@@ -82,7 +82,7 @@ HTML,
                 'meta_description' => 'Jawaban atas pertanyaan umum seputar tes kepribadian TipeKamu serta formulir pesan langsung ke tim kami.',
                 'content' => <<<'HTML'
 <h2>Pertanyaan yang Sering Diajukan</h2>
-<p><strong>Apakah tes dan laporan PDF di TipeKamu benar-benar gratis?</strong><br>Ya, 100% gratis. Mulai dari pendaftaran, pengerjaan 48 pernyataan, pembacaan laporan lengkap 22 bagian, hingga pengunduhan PDF tidak dikenakan biaya sama sekali.</p>
+<p><strong>Bagaimana cara mengakses laporan lengkap 22 bagian dan dokumen PDF?</strong><br>Setelah mendaftar dan menyelesaikan seluruh 48 pernyataan serta mengisi konteks laporan, Anda dapat melihat ringkasan hasil serta mengakses laporan 22 bagian dan dokumen PDF dari halaman Hasil atau Dashboard.</p>
 <p><strong>Bagaimana jika koneksi terputus saat mengerjakan kuis?</strong><br>Setiap jawaban yang Anda pilih langsung tersimpan aman ke database kami sekaligus dicadangkan sementara di peramban Anda. Saat login kembali, Anda dapat melanjutkan dari pertanyaan terakhir tanpa mengulang dari awal.</p>
 <p><strong>Apakah hasil tipe bisa berubah jika saya mengulang tes?</strong><br>Bisa saja, terutama jika ada dimensi yang berada di zona fleksibel (dekat titik tengah) atau ketika Anda menjawab pada fase kehidupan yang sangat berbeda. Riwayat tes lama Anda tetap tersimpan rapi di dashboard.</p>
 <p><strong>Apakah saya bisa login dengan nomor telepon?</strong><br>Bisa. Pada halaman Masuk, cukup masukkan email atau nomor telepon yang terdaftar beserta kata sandi Anda.</p>
@@ -106,7 +106,7 @@ HTML,
 <li><strong>Alur Tenang &amp; Fokus:</strong> 48 pernyataan dengan satu pernyataan per layar, tanpa gangguan iklan, serta checkpoint reflektif setiap 12 soal.</li>
 <li><strong>Skoring Transparan:</strong> Perhitungan deterministik di server dengan indikator spektrum persentase empat dimensi dan zona fleksibel yang adil.</li>
 <li><strong>Laporan 22 Bagian yang Utuh:</strong> Mengulas kekuatan utama, titik buta, dinamika karier, relasi, Compatibility Matrix 16 tipe, hingga rencana aksi 30 hari.</li>
-<li><strong>Arsip PDF Pribadi:</strong> Siap diunduh dan dibaca ulang kapan saja secara offline tanpa biaya tambahan.</li>
+<li><strong>Arsip PDF Pribadi:</strong> Tersusun rapi sebagai dokumen pribadi yang siap disimpan dan dibaca ulang kapan saja secara offline.</li>
 </ul>
 
 <h2>Dari Refleksi Mandiri ke Pendampingan Profesional</h2>
