@@ -77,14 +77,14 @@
                                 @endif
                             </td>
                             <td class="text-end">
-                                <div class="d-inline-flex gap-1">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                     <button type="button" class="btn btn-outline-forest btn-sm" data-bs-toggle="modal" data-bs-target="#editQuestionModal{{ $q->id }}">Edit</button>
-                                    <form method="POST" action="{{ route('admin.questions.toggle', $q) }}" data-confirm="Ubah status aktif soal {{ $q->question_code }}?" data-confirm-title="Status Soal">
+                                    <form method="POST" action="{{ route('admin.questions.toggle', $q) }}" class="d-inline-flex m-0" data-confirm="Ubah status aktif soal {{ $q->question_code }}?" data-confirm-title="Status Soal">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="btn btn-outline-forest btn-sm">{{ $q->is_active ? 'Off' : 'On' }}</button>
                                     </form>
-                                    <form method="POST" action="{{ route('admin.questions.destroy', $q) }}" data-confirm="Hapus soal {{ $q->question_code }}?" data-confirm-title="Hapus Soal" data-confirm-button="Ya, Hapus">
+                                    <form method="POST" action="{{ route('admin.questions.destroy', $q) }}" class="d-inline-flex m-0" data-confirm="Hapus soal {{ $q->question_code }}?" data-confirm-title="Hapus Soal" data-confirm-button="Ya, Hapus">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-outline-danger btn-sm">Hapus</button>
@@ -92,117 +92,138 @@
                                 </div>
                             </td>
                         </tr>
-
-                        <!-- Edit Modal -->
-                        <div class="modal fade" id="editQuestionModal{{ $q->id }}" tabindex="-1">
-                            <div class="modal-dialog modal-lg">
-                                <form method="POST" action="{{ route('admin.questions.update', $q) }}" class="modal-content paper-card border-0">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="modal-header">
-                                        <h5 class="modal-title">Edit Soal {{ $q->question_code }}</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body d-flex flex-column gap-3">
-                                        <div class="row g-3">
-                                            <div class="col-md-4">
-                                                <label class="form-label small fw-semibold">Kode Soal</label>
-                                                <input type="text" name="question_code" value="{{ $q->question_code }}" class="form-control form-control-editorial" required>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <label class="form-label small fw-semibold">Dimensi</label>
-                                                <select name="dimension_code" class="form-select form-select-editorial" required>
-                                                    @foreach($dimensions as $dim)
-                                                        <option value="{{ $dim->code }}" {{ $q->dimension_code === $dim->code ? 'selected' : '' }}>{{ $dim->code }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <label class="form-label small fw-semibold">Urutan Tampil</label>
-                                                <input type="number" name="sort_order" value="{{ $q->sort_order }}" class="form-control form-control-editorial" required>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <label class="form-label small fw-semibold">Teks Pernyataan</label>
-                                            <textarea name="statement_text" rows="3" class="form-control form-control-editorial" required>{{ $q->statement_text }}</textarea>
-                                        </div>
-                                        <div class="d-flex gap-4">
-                                            <div class="form-check">
-                                                <input type="hidden" name="is_reversed" value="0">
-                                                <input class="form-check-input" type="checkbox" name="is_reversed" value="1" id="rev{{ $q->id }}" {{ $q->is_reversed ? 'checked' : '' }}>
-                                                <label class="form-check-label small" for="rev{{ $q->id }}">Reverse-scored (6 - jawaban)</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input type="hidden" name="is_active" value="0">
-                                                <input class="form-check-input" type="checkbox" name="is_active" value="1" id="act{{ $q->id }}" {{ $q->is_active ? 'checked' : '' }}>
-                                                <label class="form-check-label small" for="act{{ $q->id }}">Aktif</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-                                        <button type="button" class="btn btn-outline-forest btn-sm" data-bs-dismiss="modal">Batal</button>
-                                        <button type="submit" class="btn btn-forest btn-sm">Simpan</button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
                     @endforeach
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">{{ $questions->links() }}</div>
+        <div class="mt-3">{{ $questions->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
 
-    <!-- Create Question Modal -->
-    <div class="modal fade" id="createQuestionModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <form method="POST" action="{{ route('admin.questions.store') }}" class="modal-content paper-card border-0">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Pertanyaan Baru</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    <!-- Edit Question Modals -->
+    @foreach($questions as $q)
+        <x-admin-modal
+            id="editQuestionModal{{ $q->id }}"
+            title="Edit Soal {{ $q->question_code }}"
+            subtitle="Sesuaikan teks pernyataan, dimensi, urutan tampil, atau arah skoring."
+            badge="Dimensi {{ $q->dimension_code }} · #{{ $q->sort_order }}"
+            icon="file-pen-line"
+            tone="mint"
+            size="lg"
+            :action="route('admin.questions.update', $q)"
+            method="PUT"
+            submitLabel="Simpan Perubahan"
+            submitIcon="save"
+        >
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Kode Soal</label>
+                    <input type="text" name="question_code" value="{{ $q->question_code }}" class="form-control form-control-editorial font-monospace" maxlength="20" required>
                 </div>
-                <div class="modal-body d-flex flex-column gap-3">
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Kode Soal</label>
-                            <input type="text" name="question_code" class="form-control form-control-editorial" placeholder="EI13" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Dimensi</label>
-                            <select name="dimension_code" class="form-select form-select-editorial" required>
-                                @foreach($dimensions as $dim)
-                                    <option value="{{ $dim->code }}">{{ $dim->code }} — {{ $dim->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label small fw-semibold">Urutan Tampil</label>
-                            <input type="number" name="sort_order" value="49" class="form-control form-control-editorial" required>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="form-label small fw-semibold">Teks Pernyataan</label>
-                        <textarea name="statement_text" rows="3" class="form-control form-control-editorial" required></textarea>
-                    </div>
-                    <div class="d-flex gap-4">
-                        <div class="form-check">
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Dimensi</label>
+                    <select name="dimension_code" class="form-select form-select-editorial" required>
+                        @foreach($dimensions as $dim)
+                            <option value="{{ $dim->code }}" {{ $q->dimension_code === $dim->code ? 'selected' : '' }}>{{ $dim->code }} — {{ $dim->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Urutan Tampil</label>
+                    <input type="number" name="sort_order" value="{{ $q->sort_order }}" min="1" max="999" class="form-control form-control-editorial" required>
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label small fw-semibold">Teks Pernyataan</label>
+                <textarea name="statement_text" rows="3" minlength="10" maxlength="1000" class="form-control form-control-editorial" required>{{ $q->statement_text }}</textarea>
+                <div class="form-text small text-secondary">Minimal 10 karakter; gunakan kalimat reflektif yang netral dan mudah dipahami.</div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="tk-modal-option-card h-100">
+                        <div class="form-check form-switch mb-0">
                             <input type="hidden" name="is_reversed" value="0">
-                            <input class="form-check-input" type="checkbox" name="is_reversed" value="1" id="newRev">
-                            <label class="form-check-label small" for="newRev">Reverse-scored</label>
+                            <input class="form-check-input" type="checkbox" role="switch" name="is_reversed" value="1" id="rev{{ $q->id }}" {{ $q->is_reversed ? 'checked' : '' }}>
+                            <label class="form-check-label small fw-semibold" for="rev{{ $q->id }}">Reverse-scored (6 − jawaban)</label>
                         </div>
-                        <div class="form-check">
-                            <input type="hidden" name="is_active" value="0">
-                            <input class="form-check-input" type="checkbox" name="is_active" value="1" id="newAct" checked>
-                            <label class="form-check-label small" for="newAct">Aktif</label>
-                        </div>
+                        <div class="small text-secondary mt-1">Aktifkan jika pernyataan mengarah ke kutub berlawanan pada dimensi.</div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-forest btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-forest btn-sm">Tambah Soal</button>
+                <div class="col-md-6">
+                    <div class="tk-modal-option-card h-100">
+                        <div class="form-check form-switch mb-0">
+                            <input type="hidden" name="is_active" value="0">
+                            <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" id="act{{ $q->id }}" {{ $q->is_active ? 'checked' : '' }}>
+                            <label class="form-check-label small fw-semibold" for="act{{ $q->id }}">Soal Aktif di Kuis</label>
+                        </div>
+                        <div class="small text-secondary mt-1">Hanya soal aktif yang ditampilkan kepada peserta tes baru.</div>
+                    </div>
                 </div>
-            </form>
+            </div>
+        </x-admin-modal>
+    @endforeach
+
+    <!-- Create Question Modal -->
+    <x-admin-modal
+        id="createQuestionModal"
+        title="Tambah Pertanyaan Baru"
+        subtitle="Tambahkan item pernyataan reflektif ke dalam bank soal kuis kepribadian."
+        badge="Bank Soal"
+        icon="list-plus"
+        tone="violet"
+        size="lg"
+        :action="route('admin.questions.store')"
+        method="POST"
+        submitLabel="Tambah Soal"
+        submitIcon="plus"
+    >
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Kode Soal</label>
+                <input type="text" name="question_code" class="form-control form-control-editorial font-monospace" placeholder="EI13" maxlength="20" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Dimensi</label>
+                <select name="dimension_code" class="form-select form-select-editorial" required>
+                    @foreach($dimensions as $dim)
+                        <option value="{{ $dim->code }}">{{ $dim->code }} — {{ $dim->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Urutan Tampil</label>
+                <input type="number" name="sort_order" value="49" min="1" max="999" class="form-control form-control-editorial" required>
+            </div>
         </div>
-    </div>
+
+        <div>
+            <label class="form-label small fw-semibold">Teks Pernyataan</label>
+            <textarea name="statement_text" rows="3" minlength="10" maxlength="1000" class="form-control form-control-editorial" placeholder="Contoh: Saya merasa berenergi setelah berdiskusi ide dengan banyak orang." required></textarea>
+            <div class="form-text small text-secondary">Minimal 10 karakter; skala pilihan peserta adalah 1 (Sangat Tidak Setuju) hingga 5 (Sangat Setuju).</div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="tk-modal-option-card h-100">
+                    <div class="form-check form-switch mb-0">
+                        <input type="hidden" name="is_reversed" value="0">
+                        <input class="form-check-input" type="checkbox" role="switch" name="is_reversed" value="1" id="newRev">
+                        <label class="form-check-label small fw-semibold" for="newRev">Reverse-scored (6 − jawaban)</label>
+                    </div>
+                    <div class="small text-secondary mt-1">Gunakan untuk pernyataan dengan arah makna kebalikan dari kutub utama.</div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="tk-modal-option-card h-100">
+                    <div class="form-check form-switch mb-0">
+                        <input type="hidden" name="is_active" value="0">
+                        <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" id="newAct" checked>
+                        <label class="form-check-label small fw-semibold" for="newAct">Aktifkan Soal Sekarang</label>
+                    </div>
+                    <div class="small text-secondary mt-1">Jika aktif, soal langsung masuk ke alur kuis sesuai nomor urutnya.</div>
+                </div>
+            </div>
+        </div>
+    </x-admin-modal>
 @endsection
