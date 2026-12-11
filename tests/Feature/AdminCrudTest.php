@@ -13,7 +13,11 @@ test('admin can view dashboard and manage admins with self-protection', function
     $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
     $this->actingAs($admin);
 
-    $this->get(route('admin.dashboard'))->assertOk()->assertSee('Distribusi 16 Tipe Kepribadian');
+    $this->get(route('admin.dashboard'))
+        ->assertOk()
+        ->assertSee('Distribusi 16 Tipe Kepribadian')
+        ->assertSee('admin-sidebar-floating', false)
+        ->assertSee('Asesmen &amp; Konten', false);
     $this->get(route('admin.admins.index'))->assertOk();
 
     // Cannot delete or deactivate self
@@ -81,4 +85,74 @@ test('admin can manage questions, articles, settings, and compatibility', functi
     ] as $url) {
         $this->get($url)->assertOk();
     }
+
+    // Polished modal dialogs render cleanly on all modal-based admin pages
+    $this->get(route('admin.admins.index'))
+        ->assertOk()
+        ->assertSee('tk-admin-modal-content', false)
+        ->assertSee('id="createAdminModal"', false);
+
+    $this->get(route('admin.questions.index'))
+        ->assertOk()
+        ->assertSee('tk-admin-modal-content', false)
+        ->assertSee('id="createQuestionModal"', false);
+
+    $this->get(route('admin.compatibility.index'))
+        ->assertOk()
+        ->assertSee('tk-admin-modal-content', false)
+        ->assertSee('Edit Kecocokan INTJ', false);
+
+    $this->get(route('admin.report-templates.index'))
+        ->assertOk()
+        ->assertSee('tk-admin-modal-content', false)
+        ->assertSee('id="createTemplateModal"', false);
+});
+
+test('all admin tables paginate at 15 items per page with number-only themed pagination', function () {
+    $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+    $this->actingAs($admin);
+
+    // 48 seeded questions -> 15 on page 1, page 2+ links with tk-pagination-numbers and no Prev/Next text
+    $questionsPage1 = $this->get(route('admin.questions.index'))
+        ->assertOk()
+        ->assertSee('tk-pagination-numbers', false)
+        ->assertDontSee('pagination.previous')
+        ->assertDontSee('Showing');
+
+    expect($questionsPage1->viewData('questions')->count())->toBe(15)
+        ->and($questionsPage1->viewData('questions')->perPage())->toBe(15);
+
+    // 16 compatibility rows per selected type -> 15 on page 1, 1 on page 2
+    $compatPage1 = $this->get(route('admin.compatibility.index'))
+        ->assertOk()
+        ->assertSee('tk-pagination-numbers', false);
+
+    expect($compatPage1->viewData('compatibilities')->count())->toBe(15)
+        ->and($compatPage1->viewData('compatibilities')->perPage())->toBe(15);
+
+    $compatPage2 = $this->get(route('admin.compatibility.index', ['page' => 2]))
+        ->assertOk();
+
+    expect($compatPage2->viewData('compatibilities')->count())->toBe(1);
+
+    // 22 ALL report templates -> 15 on page 1, 7 on page 2
+    $templatesPage1 = $this->get(route('admin.report-templates.index'))
+        ->assertOk()
+        ->assertSee('tk-pagination-numbers', false);
+
+    expect($templatesPage1->viewData('templates')->count())->toBe(15)
+        ->and($templatesPage1->viewData('templates')->perPage())->toBe(15);
+
+    $templatesPage2 = $this->get(route('admin.report-templates.index', ['page' => 2]))
+        ->assertOk();
+
+    expect($templatesPage2->viewData('templates')->count())->toBe(7);
+
+    // Users, admins, articles, sessions, and messages all use perPage = 15
+    expect($this->get(route('admin.users.index'))->assertOk()->viewData('users')->perPage())->toBe(15)
+        ->and($this->get(route('admin.admins.index'))->assertOk()->viewData('admins')->perPage())->toBe(15)
+        ->and($this->get(route('admin.articles.index'))->assertOk()->viewData('articles')->perPage())->toBe(15)
+        ->and($this->get(route('admin.test-sessions.index'))->assertOk()->viewData('sessions')->perPage())->toBe(15)
+        ->and($this->get(route('admin.pages.index'))->assertOk()->viewData('messages')->perPage())->toBe(15)
+        ->and($this->get(route('admin.dashboard'))->assertOk()->viewData('latestResults')->perPage())->toBe(15);
 });
