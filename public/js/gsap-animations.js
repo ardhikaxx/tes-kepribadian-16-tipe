@@ -692,25 +692,32 @@
                         return Math.max(0, hTrack.scrollWidth - hViewport.clientWidth);
                     };
 
-                    const panels = hTrack.querySelectorAll('.tk-hpanel-inner');
-                    const skewSetter = gsap.quickTo(panels, 'skewX', { duration: 0.35, ease: 'power3.out' });
+                    const getTotalPinDistance = function () {
+                        const dist = getScrollDistance();
+                        const dwell = Math.max(380, Math.round(window.innerHeight * 0.55));
+                        return Math.round(dist + dwell);
+                    };
 
-                    const horizontalTween = gsap.to(hTrack, {
-                        x: function () {
-                            return -getScrollDistance();
-                        },
-                        ease: 'none',
+                    const panels = hTrack.querySelectorAll('.tk-hpanel-inner');
+                    const skewSetter = gsap.quickTo(panels, 'skewX', { duration: 0.3, ease: 'power3.out' });
+
+                    const horizontalTl = gsap.timeline({
                         scrollTrigger: {
                             trigger: hSection,
                             start: 'top top',
                             end: function () {
-                                return '+=' + (getScrollDistance() + 180);
+                                return '+=' + getTotalPinDistance();
                             },
                             pin: true,
-                            scrub: 0.9,
+                            scrub: 0.55,
                             anticipatePin: 1,
                             invalidateOnRefresh: true,
                             onUpdate: function (self) {
+                                // Smoothly flatten skew once we enter the final dwell zone on KELUARGA PENJELAJAH
+                                if (self.progress >= 0.72) {
+                                    skewSetter(0);
+                                    return;
+                                }
                                 const skew = Math.max(-4.5, Math.min(4.5, self.getVelocity() / -360));
                                 skewSetter(skew);
                             },
@@ -720,21 +727,32 @@
                         }
                     });
 
-                    if (hProgressBar) {
-                        gsap.to(hProgressBar, {
-                            scaleX: 1,
+                    horizontalTl.to(
+                        hTrack,
+                        {
+                            x: function () {
+                                return -getScrollDistance();
+                            },
                             ease: 'none',
-                            scrollTrigger: {
-                                trigger: hSection,
-                                start: 'top top',
-                                end: function () {
-                                    return '+=' + (getScrollDistance() + 180);
-                                },
-                                scrub: 0.9,
-                                invalidateOnRefresh: true
-                            }
-                        });
+                            duration: 1
+                        },
+                        0
+                    );
+
+                    if (hProgressBar) {
+                        horizontalTl.to(
+                            hProgressBar,
+                            {
+                                scaleX: 1,
+                                ease: 'none',
+                                duration: 1
+                            },
+                            0
+                        );
                     }
+
+                    // Intentional dwell hold so KELUARGA PENJELAJAH stays comfortably visible before unpinning
+                    horizontalTl.to({}, { duration: 0.38 });
 
                     panels.forEach(function (panel, idx) {
                         if (idx === 0) return;
@@ -747,10 +765,10 @@
                                 ease: 'power2.out',
                                 scrollTrigger: {
                                     trigger: panel,
-                                    containerAnimation: horizontalTween,
+                                    containerAnimation: horizontalTl,
                                     start: 'left 94%',
-                                    end: 'left 55%',
-                                    scrub: 0.5
+                                    end: 'left 78%',
+                                    scrub: 0.45
                                 }
                             }
                         );
