@@ -2,10 +2,27 @@
 
 @section('title', 'Kepribadian ' . $type->type_code . ' (' . $type->nickname . '): Karakter, Kelebihan & Kecocokan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', 'Mengenal tipe kepribadian ' . $type->type_code . ' (' . $type->nickname . ') dari keluarga ' . $type->family_name . ': sifat utama, kekuatan, titik buta, dan dinamika kecocokan. ' . $type->short_summary)
-@section('meta_keywords', 'kepribadian ' . strtolower($type->type_code) . ', tipe ' . strtolower($type->type_code) . ', sifat ' . strtolower($type->type_code) . ', kelebihan kekurangan ' . strtolower($type->type_code) . ', ' . strtolower($type->nickname) . ', keluarga ' . strtolower($type->family_name))
+@section('meta_keywords', 'kepribadian ' . strtolower($type->type_code) . ', tipe ' . strtolower($type->type_code) . ', sifat ' . strtolower($type->type_code) . ', kelebihan kekurangan ' . strtolower($type->type_code) . ', kecocokan ' . strtolower($type->type_code) . ', ' . strtolower($type->nickname) . ', keluarga ' . strtolower($type->family_name))
 @section('canonical', route('type.show', $type->type_code))
 @section('og_type', 'article')
 @section('og_image', $type->illustration_url)
+
+@php
+    $allTypesByCode = $allTypes->keyBy('type_code');
+    $topCompatible = ($compatibilities ?? collect())
+        ->where('compatibility_level', 'Sangat Selaras')
+        ->where('partner_type_code', '!=', $type->type_code)
+        ->values();
+    if ($topCompatible->isEmpty()) {
+        $topCompatible = ($compatibilities ?? collect())->take(4);
+    }
+    $topCompatibleNames = $topCompatible
+        ->map(function ($c) use ($allTypesByCode): string {
+            $p = $allTypesByCode->get($c->partner_type_code);
+            return $c->partner_type_code . ($p ? ' (' . $p->nickname . ')' : '');
+        })
+        ->implode(', ');
+@endphp
 
 @push('schema')
     @php
@@ -18,12 +35,23 @@
                     '@type' => 'Article',
                     'headline' => 'Kepribadian ' . $type->type_code . ' (' . $type->nickname . ') — Karakter, Kekuatan & Kecocokan',
                     'description' => $type->short_summary,
-                    'image' => $type->illustration_url,
+                    'image' => [
+                        '@type' => 'ImageObject',
+                        'url' => $type->illustration_url,
+                        'width' => 1120,
+                        'height' => 680,
+                    ],
                     'url' => route('type.show', $type->type_code),
                     'inLanguage' => 'id-ID',
-                    'publisher' => [
-                        '@type' => 'Organization',
-                        'name' => $siteSettings['site_name'] ?? 'TipeKamu',
+                    'keywords' => 'kepribadian ' . $type->type_code . ', ' . $type->nickname . ', keluarga ' . $type->family_name . ', 16 tipe kepribadian',
+                    'datePublished' => ($type->created_at ?? now())->toIso8601String(),
+                    'dateModified' => ($type->updated_at ?? now())->toIso8601String(),
+                    'author' => ['@id' => url('/') . '#organization'],
+                    'publisher' => ['@id' => url('/') . '#organization'],
+                    'isPartOf' => ['@id' => url('/') . '#website'],
+                    'mainEntityOfPage' => [
+                        '@type' => 'WebPage',
+                        '@id' => route('type.show', $type->type_code),
                     ],
                 ],
                 [
@@ -51,6 +79,14 @@
                             'acceptedAnswer' => [
                                 '@type' => 'Answer',
                                 'text' => 'Beberapa titik buta yang perlu diperhatikan ' . $type->type_code . ' meliputi: ' . $blindspotNames . '.',
+                            ],
+                        ] : null,
+                        $topCompatibleNames !== '' ? [
+                            '@type' => 'Question',
+                            'name' => 'Tipe kepribadian apa yang paling cocok dengan ' . $type->type_code . '?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Tipe yang cenderung sangat selaras dengan ' . $type->type_code . ' antara lain ' . $topCompatibleNames . ' karena memiliki kesamaan cara memandang dunia sambil saling menyeimbangkan energi.',
                             ],
                         ] : null,
                     ])),
@@ -81,7 +117,7 @@
 
             <div class="row align-items-center g-4 mt-1">
                 <div class="col-md-5 text-center">
-                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi kepribadian {{ $type->type_code }} ({{ $type->nickname }}) keluarga {{ $type->family_name }}" class="img-fluid rounded-4 shadow" style="max-width: 340px; width: 100%; height: auto;" decoding="async">
+                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi kepribadian {{ $type->type_code }} ({{ $type->nickname }}) keluarga {{ $type->family_name }}" width="1120" height="680" fetchpriority="high" class="img-fluid rounded-4 shadow" style="max-width: 340px; width: 100%; height: auto;" decoding="async">
                 </div>
                 <div class="col-md-7">
                     <h1 class="tk-subhero-title mb-2">
@@ -196,6 +232,54 @@
                     <span>{{ $siteSettings['disclaimer_text'] ?? 'Asesmen kepribadian bersifat edukatif dan reflektif, bukan diagnosis medis atau klinis.' }}</span>
                 </div>
             </div>
+
+            <!-- Compatibility Highlight & Matrix -->
+            @if(($compatibilities ?? collect())->isNotEmpty())
+                <div class="paper-card p-4 p-md-5 mb-4">
+                    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
+                        <div>
+                            <span class="badge-editorial mb-2">Dinamika Relasi</span>
+                            <h2 class="h3 mb-1">Kecocokan {{ $type->type_code }} dengan Tipe Kepribadian Lain</h2>
+                            <p class="small text-secondary mb-0">
+                                Tipe yang cenderung sangat selaras dengan {{ $type->type_code }} antara lain <strong>{{ $topCompatibleNames }}</strong>. Klik tipe pasangan untuk membaca profil lengkapnya.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        @foreach($compatibilities->take(4) as $compat)
+                            @php
+                                $partner = $allTypesByCode->get($compat->partner_type_code);
+                                $badgeStyle = match ($compat->compatibility_level) {
+                                    'Sangat Selaras' => 'background-color: #D9F5F2; color: #0B5A53;',
+                                    'Saling Melengkapi' => 'background-color: #EDE8FE; color: #3B2A8C;',
+                                    'Dinamis & Bertumbuh' => 'background-color: #FFF1CC; color: #7A5600;',
+                                    default => 'background-color: #FFE2EF; color: #8A1F52;',
+                                };
+                            @endphp
+                            <div class="col-md-6">
+                                <a href="{{ route('type.show', $compat->partner_type_code) }}" class="soft-surface p-3 h-100 d-flex flex-column text-decoration-none">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                        <div>
+                                            <span class="fw-bold font-editorial fs-5" style="color: var(--ink);">{{ $compat->partner_type_code }}</span>
+                                            @if($partner)
+                                                <span class="small text-secondary ms-1">&middot; {{ $partner->nickname }}</span>
+                                            @endif
+                                        </div>
+                                        <span class="badge rounded-pill px-3 py-1 fw-semibold" style="{{ $badgeStyle }}">{{ $compat->compatibility_level }}</span>
+                                    </div>
+                                    <p class="small text-secondary mb-0">{{ $compat->compatibility_note }}</p>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                        <span class="small text-secondary">Ingin melihat Compatibility Matrix 16 tipe lengkap khusus sesuai skor dimensimu?</span>
+                        <a href="{{ route('tes.start') }}" class="small fw-bold" style="color: var(--violet);">Ikuti Tes Gratis &rarr;</a>
+                    </div>
+                </div>
+            @endif
 
             <!-- Related & All Types Navigation -->
             <div class="paper-card p-4">
