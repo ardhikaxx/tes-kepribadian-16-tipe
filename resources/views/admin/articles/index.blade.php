@@ -51,17 +51,17 @@
                             </td>
                             <td class="small text-secondary">{{ $art->published_at?->translatedFormat('d M Y') ?? '-' }}</td>
                             <td class="text-end">
-                                <div class="d-inline-flex gap-1">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                     <a href="{{ route('blog.show', $art->slug) }}" target="_blank" class="btn btn-outline-forest btn-sm">Lihat</a>
                                     <a href="{{ route('admin.articles.edit', $art->id) }}" class="btn btn-outline-forest btn-sm">Edit</a>
-                                    <form method="POST" action="{{ route('admin.articles.toggle', $art->id) }}" data-confirm="Ubah status publikasi artikel '{{ $art->title }}'?" data-confirm-title="Status Publikasi">
+                                    <form method="POST" action="{{ route('admin.articles.toggle', $art->id) }}" class="d-inline-flex m-0" data-confirm="Ubah status publikasi artikel '{{ $art->title }}'?" data-confirm-title="Status Publikasi">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="btn btn-outline-forest btn-sm">
                                             {{ $art->status === 'published' ? 'Unpublish' : 'Terbitkan' }}
                                         </button>
                                     </form>
-                                    <form method="POST" action="{{ route('admin.articles.destroy', $art->id) }}" data-confirm="Hapus permanen artikel '{{ $art->title }}'?" data-confirm-title="Hapus Artikel" data-confirm-button="Ya, Hapus">
+                                    <form method="POST" action="{{ route('admin.articles.destroy', $art->id) }}" class="d-inline-flex m-0" data-confirm="Hapus permanen artikel '{{ $art->title }}'?" data-confirm-title="Hapus Artikel" data-confirm-button="Ya, Hapus">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-outline-danger btn-sm">Hapus</button>
@@ -77,6 +77,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">{{ $articles->links() }}</div>
+        <div class="mt-3">{{ $articles->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
 @endsection
