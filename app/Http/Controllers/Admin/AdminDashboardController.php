@@ -62,8 +62,8 @@ class AdminDashboardController extends Controller
             ->with(['user:id,name,email', 'personalityType:type_code,nickname', 'testSession:id,session_uuid,completed_at'])
             ->orderByDesc('created_at')
             ->orderByDesc('id')
-            ->limit(8)
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.dashboard', [
             'stats' => [
