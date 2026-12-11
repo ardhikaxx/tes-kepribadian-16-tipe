@@ -738,7 +738,7 @@
                         <p class="mb-4" style="color: #EDE8FE;">
                             Luangkan 8–10 menit untuk menjawab 48 pernyataan dan dapatkan laporan lengkap 22 bagian beserta dokumen PDF pribadimu.
                         </p>
-                        <a href="{{ route('tes.start') }}" class="btn btn-peach rounded-pill px-4 py-2 fw-bold">
+                        <a href="{{ route('tes.start') }}" class="btn btn-peach">
                             <span>Mulai Tes Gratis Sekarang</span>
                             <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
                         </a>
