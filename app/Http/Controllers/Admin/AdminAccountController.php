@@ -18,7 +18,8 @@ class AdminAccountController extends Controller
         $admins = User::query()
             ->where('role', User::ROLE_ADMIN)
             ->orderBy('id')
-            ->paginate(12);
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.admins.index', [
             'admins' => $admins,
