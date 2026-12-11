@@ -11,7 +11,7 @@
     </div>
 
     <div class="text-center mb-3">
-        <img src="{{ $type->illustration_url }}" alt="Ilustrasi kepribadian {{ $type->type_code }} ({{ $type->nickname }}) keluarga {{ $type->family_name }}" class="img-fluid rounded-4 shadow-sm" style="width: 100%; height: auto;" loading="lazy" decoding="async">
+        <img src="{{ $type->illustration_url }}" alt="Ilustrasi kepribadian {{ $type->type_code }} ({{ $type->nickname }}) keluarga {{ $type->family_name }}" class="img-fluid rounded-4 shadow-sm" width="1120" height="680" style="width: 100%; height: auto;" loading="lazy" decoding="async">
     </div>
 
     <h3 class="h5 mb-1">{{ $type->nickname }}</h3>
