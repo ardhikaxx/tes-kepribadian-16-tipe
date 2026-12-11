@@ -6,6 +6,8 @@
 @if(($page->page_key ?? '') === 'tentang')
     @section('meta_keywords', 'tentang tipekamu, p2japsi, sitti rahmah marsidi, layanan jasa psikologi bekasi, tes kepribadian p2japsi')
     @section('og_image', asset('images/p2japsi/sitti-rahmah-marsidi.webp'))
+    @section('og_image_width', '405')
+    @section('og_image_height', '580')
 @endif
 
 @push('schema')
@@ -23,6 +25,8 @@
                 'description' => $page->meta_description ?? '',
                 'url' => url()->current(),
                 'inLanguage' => 'id-ID',
+                'isPartOf' => ['@id' => url('/') . '#website'],
+                'publisher' => ['@id' => url('/') . '#organization'],
             ],
             [
                 '@type' => 'BreadcrumbList',
@@ -32,6 +36,45 @@
                 ],
             ],
         ];
+        if ($pageKey === 'bantuan') {
+            $pageGraph[] = [
+                '@type' => 'FAQPage',
+                'mainEntity' => [
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Bagaimana cara mengakses laporan lengkap 22 bagian dan dokumen PDF?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Setelah mendaftar dan menyelesaikan seluruh 48 pernyataan serta mengisi konteks laporan, Anda dapat melihat ringkasan hasil serta mengakses laporan 22 bagian dan dokumen PDF dari halaman Hasil atau Dashboard.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Bagaimana jika koneksi terputus saat mengerjakan kuis?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Setiap jawaban yang Anda pilih langsung tersimpan aman ke database kami sekaligus dicadangkan sementara di peramban Anda. Saat login kembali, Anda dapat melanjutkan dari pertanyaan terakhir tanpa mengulang dari awal.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Apakah hasil tipe bisa berubah jika saya mengulang tes?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Bisa saja, terutama jika ada dimensi yang berada di zona fleksibel (dekat titik tengah) atau ketika Anda menjawab pada fase kehidupan yang sangat berbeda. Riwayat tes lama Anda tetap tersimpan rapi di dashboard.',
+                        ],
+                    ],
+                    [
+                        '@type' => 'Question',
+                        'name' => 'Apakah saya bisa login dengan nomor telepon?',
+                        'acceptedAnswer' => [
+                            '@type' => 'Answer',
+                            'text' => 'Bisa. Pada halaman Masuk, cukup masukkan email atau nomor telepon yang terdaftar beserta kata sandi Anda.',
+                        ],
+                    ],
+                ],
+            ];
+        }
         if ($pageKey === 'tentang') {
             $pageGraph[] = [
                 '@type' => 'Person',
@@ -82,10 +125,10 @@
                             <span class="badge-editorial mb-3">Ekosistem Psikologi P2JAPSI</span>
                             <h2 class="h3 fw-bold mb-3">Sisi Digital Tes Kepribadian dari P2JAPSI</h2>
                             <p class="text-secondary mb-3">
-                                <strong>TipeKamu</strong> adalah platform asesmen kepribadian gratis yang hadir sebagai sisi lain dari <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-underline">P2JAPSI – Layanan Jasa Psikologi</a>, biro konsultan dan praktik psikologi profesional di kawasan Harapan Indah, Bekasi.
+                                <strong>TipeKamu</strong> adalah platform asesmen kepribadian yang hadir sebagai sisi lain dari <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-underline">P2JAPSI – Layanan Jasa Psikologi</a>, biro konsultan dan praktik psikologi profesional di kawasan Harapan Indah, Bekasi.
                             </p>
                             <p class="text-secondary mb-4">
-                                Sementara <strong>p2japsi.id</strong> mendampingi anak, remaja, dewasa, pasangan, sekolah, dan perusahaan melalui konsultasi psikolog, psikoterapi, hipnoterapi, serta psikotes langsung, <strong>TipeKamu</strong> membuka pintu refleksi diri awal yang hangat, ringkas, dan dapat diakses siapa saja tanpa biaya.
+                                Sementara <strong>p2japsi.id</strong> mendampingi anak, remaja, dewasa, pasangan, sekolah, dan perusahaan melalui konsultasi psikolog, psikoterapi, hipnoterapi, serta psikotes langsung, <strong>TipeKamu</strong> membuka pintu refleksi diri awal yang hangat, ringkas, dan mudah diakses secara online.
                             </p>
 
                             <div class="d-flex flex-wrap gap-2">
@@ -123,7 +166,7 @@
                                     <div class="col-6">
                                         <div class="p-3 rounded-4 h-100" style="background-color: var(--mint-soft); color: var(--ink);">
                                             <div class="h3 fw-bold mb-0">22</div>
-                                            <div class="small fw-semibold">Bab Laporan Gratis</div>
+                                            <div class="small fw-semibold">Bab Laporan Lengkap</div>
                                         </div>
                                     </div>
                                     <div class="col-12">
