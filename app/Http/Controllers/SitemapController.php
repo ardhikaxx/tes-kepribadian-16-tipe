@@ -11,30 +11,47 @@ class SitemapController extends Controller
 {
     public function index(): Response
     {
+        $types = PersonalityType::query()
+            ->orderBy('id')
+            ->get(['type_code', 'nickname', 'family_name', 'illustration_path', 'updated_at']);
+
+        $articles = Article::query()
+            ->published()
+            ->orderByDesc('published_at')
+            ->get(['title', 'slug', 'cover_image_path', 'published_at', 'updated_at']);
+
+        $latestTypeDate = $types->max('updated_at');
+        $latestArticleDate = $articles->max(fn (Article $article) => $article->updated_at ?? $article->published_at);
+        $homeLastMod = collect([$latestTypeDate, $latestArticleDate])->filter()->max() ?? now();
+
         $urls = [
             [
                 'loc' => route('home'),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => $homeLastMod->toAtomString(),
                 'changefreq' => 'weekly',
                 'priority' => '1.0',
+                'images' => [
+                    [
+                        'loc' => asset('images/types/enfp.webp'),
+                        'title' => 'TipeKamu — Tes Kepribadian Online 16 Tipe',
+                    ],
+                ],
             ],
             [
                 'loc' => route('atlas'),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => ($latestTypeDate ?? now())->toAtomString(),
                 'changefreq' => 'weekly',
                 'priority' => '0.9',
+                'images' => [],
             ],
             [
                 'loc' => route('blog.index'),
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => ($latestArticleDate ?? now())->toAtomString(),
                 'changefreq' => 'daily',
                 'priority' => '0.85',
+                'images' => [],
             ],
         ];
-
-        $types = PersonalityType::query()
-            ->orderBy('id')
-            ->get(['type_code', 'updated_at']);
 
         foreach ($types as $type) {
             $urls[] = [
@@ -42,20 +59,30 @@ class SitemapController extends Controller
                 'lastmod' => ($type->updated_at ?? now())->toAtomString(),
                 'changefreq' => 'monthly',
                 'priority' => '0.85',
+                'images' => [
+                    [
+                        'loc' => $type->illustration_url,
+                        'title' => "Kepribadian {$type->type_code} ({$type->nickname}) — Keluarga {$type->family_name}",
+                    ],
+                ],
             ];
         }
 
-        $articles = Article::query()
-            ->published()
-            ->orderByDesc('published_at')
-            ->get(['slug', 'published_at', 'updated_at']);
-
         foreach ($articles as $article) {
+            $images = [];
+            if ($article->cover_url) {
+                $images[] = [
+                    'loc' => $article->cover_url,
+                    'title' => $article->title,
+                ];
+            }
+
             $urls[] = [
                 'loc' => route('blog.show', $article->slug),
                 'lastmod' => ($article->updated_at ?? $article->published_at ?? now())->toAtomString(),
                 'changefreq' => 'weekly',
                 'priority' => '0.8',
+                'images' => $images,
             ];
         }
 
@@ -83,6 +110,7 @@ class SitemapController extends Controller
                 'lastmod' => ($pageModel->updated_at ?? now())->toAtomString(),
                 'changefreq' => 'monthly',
                 'priority' => $meta['priority'],
+                'images' => [],
             ];
         }
 
@@ -104,6 +132,7 @@ class SitemapController extends Controller
             'Disallow: /masuk',
             'Disallow: /daftar',
             'Disallow: /keluar',
+            'Disallow: /up',
             '',
             'Sitemap: '.url('/sitemap.xml'),
             '',
