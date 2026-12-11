@@ -148,22 +148,46 @@ a:hover {
     border-radius: var(--radius-md);
 }
 
-/* Buttons */
-/* Primary CTA: Coral with Ink text (per TipeKamu brand contrast rules) */
-.btn-forest {
-    background-color: var(--coral);
-    border: 1px solid var(--coral);
-    color: var(--ink);
+/* Buttons — Unified Capsule Pill Shape & Normal Proportions */
+.btn {
     border-radius: 999px;
-    padding: 0.72rem 1.55rem;
-    font-weight: 700;
-    font-size: 0.95rem;
+    padding: 0.52rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    min-height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
+    white-space: nowrap;
     transition: var(--transition-soft);
-    min-height: 44px;
+}
+
+.btn.btn-sm {
+    border-radius: 999px;
+    padding: 0.34rem 0.9rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    min-height: 32px;
+    gap: 0.35rem;
+}
+
+.btn.btn-lg {
+    border-radius: 999px;
+    padding: 0.72rem 1.65rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    min-height: 48px;
+    gap: 0.5rem;
+}
+
+/* Primary CTA: Coral with Ink text (per TipeKamu brand contrast rules) */
+.btn-forest {
+    background-color: var(--coral);
+    border: 1.5px solid var(--coral);
+    color: var(--ink);
+    font-weight: 700;
 }
 
 .btn-forest:hover,
@@ -180,16 +204,7 @@ a:hover {
     background-color: var(--surface-paper);
     border: 1.5px solid var(--violet);
     color: var(--violet-dark);
-    border-radius: 999px;
-    padding: 0.7rem 1.45rem;
     font-weight: 600;
-    font-size: 0.95rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    transition: var(--transition-soft);
-    min-height: 44px;
 }
 
 .btn-outline-forest:hover,
@@ -202,17 +217,9 @@ a:hover {
 /* Highlight CTA on Violet/Dark surfaces: Sunshine with Ink text */
 .btn-peach {
     background-color: var(--sunshine);
-    border: 1px solid var(--sunshine);
+    border: 1.5px solid var(--sunshine);
     color: var(--ink);
-    border-radius: 999px;
-    padding: 0.65rem 1.35rem;
     font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    min-height: 44px;
-    transition: var(--transition-soft);
 }
 
 .btn-peach:hover,
@@ -228,17 +235,8 @@ a:hover {
     background-color: #FFFFFF;
     border: 1.5px solid rgba(234, 228, 245, 0.95);
     color: var(--ink);
-    border-radius: 999px;
-    padding: 0.72rem 1.65rem;
     font-weight: 700;
-    font-size: 0.95rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
     box-shadow: 0 10px 24px rgba(31, 27, 58, 0.08);
-    transition: var(--transition-soft);
 }
 
 .btn-hero-white:hover,
@@ -248,6 +246,22 @@ a:hover {
     color: #FFFFFF;
     transform: translateY(-1px);
     box-shadow: 0 12px 26px rgba(108, 76, 241, 0.28);
+}
+
+/* Destructive Action Pill (Admin Delete Actions) */
+.btn-outline-danger {
+    background-color: var(--surface-paper);
+    border: 1.5px solid #DC3545;
+    color: #B02A37;
+    font-weight: 600;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+    background-color: #DC3545;
+    border-color: #DC3545;
+    color: #FFFFFF;
+    transform: translateY(-1px);
 }
 
 /* Navbar (Floating Capsule — flat solid white surface) */
@@ -1212,44 +1226,183 @@ a:hover {
     background-color: var(--forest-soft);
 }
 
-/* Admin Panel Layout */
+/* Admin Panel Layout — Floating Sidebar & Rounded Topbar */
 .admin-shell {
     min-height: 100vh;
     display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem 1.5rem;
     background-color: var(--bg-cream);
 }
 
 .admin-sidebar {
-    width: 268px;
+    width: 274px;
     flex-shrink: 0;
     background-color: var(--ink);
     color: #EDE8FE;
     display: flex;
     flex-direction: column;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar-floating {
+    position: sticky;
+    top: 1rem;
+    height: calc(100vh - 2rem);
+    padding: 1.15rem;
+    border-radius: 24px;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 44px rgba(31, 27, 58, 0.16);
+}
+
+.admin-sidebar-mobile {
+    width: 290px !important;
+    border-right: 0 !important;
+    border-top-right-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.admin-brand-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.65rem;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 0.2s ease;
+}
+
+.admin-brand-header:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-brand-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.admin-brand-pill {
+    display: inline-block;
+    margin-top: 0.2rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background-color: rgba(108, 76, 241, 0.35);
+    color: #EDE8FE;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.admin-sidebar-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.15rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(237, 232, 254, 0.25) transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(237, 232, 254, 0.22);
+    border-radius: 999px;
+}
+
+.admin-nav-group {
+    margin-bottom: 0.85rem;
+}
+
+.admin-nav-group:last-child {
+    margin-bottom: 0;
+}
+
+.admin-nav-group-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(237, 232, 254, 0.48);
+    padding: 0.2rem 0.7rem 0.35rem;
 }
 
 .admin-sidebar .admin-nav-link {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.65rem 0.95rem;
-    border-radius: 10px;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.9rem;
+    gap: 0.68rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 13px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.88rem;
     font-weight: 500;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.18rem;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.admin-nav-icon-wrap {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.07);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease;
 }
 
 .admin-sidebar .admin-nav-link:hover {
-    background-color: rgba(108, 76, 241, 0.25);
+    background-color: rgba(108, 76, 241, 0.28);
     color: #FFFFFF;
+}
+
+.admin-sidebar .admin-nav-link:hover .admin-nav-icon-wrap {
+    background-color: rgba(255, 255, 255, 0.14);
 }
 
 .admin-sidebar .admin-nav-link.active {
     background-color: var(--violet);
     color: #FFFFFF;
     font-weight: 600;
+    box-shadow: 0 8px 20px rgba(108, 76, 241, 0.35);
+}
+
+.admin-sidebar .admin-nav-link.active .admin-nav-icon-wrap {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.admin-sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.admin-profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: var(--sunshine);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .admin-main {
@@ -1257,12 +1410,52 @@ a:hover {
     min-width: 0;
     display: flex;
     flex-direction: column;
+    gap: 1.15rem;
 }
 
 .admin-topbar {
     background-color: var(--surface-paper);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 0.85rem 1.5rem;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 0.85rem 1.35rem;
+    box-shadow: var(--shadow-paper);
+}
+
+.admin-topbar-breadcrumb {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.admin-topbar-user {
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.admin-content-body {
+    padding: 0;
+}
+
+@media (max-width: 991.98px) {
+    .admin-shell {
+        padding: 0.75rem;
+        gap: 0;
+    }
+
+    .admin-main {
+        gap: 0.95rem;
+    }
+
+    .admin-topbar {
+        padding: 0.75rem 1rem;
+        border-radius: 16px;
+    }
 }
 
 /* Footer */
@@ -2505,5 +2698,232 @@ html.tk-is-entering .tk-curtain-crest {
 @media (max-width: 767.98px) {
     .tk-about-cta-banner {
         padding: 1.65rem;
+    }
+}
+
+/* ==========================================================================
+   Admin Panel Polished Modal Dialogs
+   ========================================================================== */
+.modal-backdrop.show {
+    background-color: var(--ink);
+    opacity: 0.46;
+}
+
+.tk-admin-modal .modal-dialog {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tk-admin-modal-content {
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(31, 27, 58, 0.22);
+    overflow: hidden;
+}
+
+.tk-admin-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1.1rem;
+    background-color: var(--surface-soft);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tk-admin-modal-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tk-admin-modal-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.tk-admin-modal-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.tk-admin-modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-paper);
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition-soft);
+}
+
+.tk-admin-modal-close:hover {
+    background-color: var(--violet-soft);
+    border-color: var(--violet);
+    color: var(--violet-dark);
+}
+
+.tk-admin-modal-close:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+}
+
+.tk-admin-modal-body {
+    padding: 1.35rem 1.5rem;
+    background-color: var(--surface-paper);
+}
+
+.tk-admin-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    padding: 0.95rem 1.5rem;
+    background-color: var(--bg-cream);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.tk-modal-option-card {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 0.78rem 0.95rem;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.tk-modal-option-card:has(input:checked) {
+    background-color: var(--violet-soft);
+    border-color: rgba(108, 76, 241, 0.35);
+}
+
+.tk-modal-hint-strip {
+    background-color: var(--surface-soft);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.65rem 0.85rem;
+}
+
+.tk-placeholder-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border-radius: 8px;
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+    .tk-admin-modal-header,
+    .tk-admin-modal-body,
+    .tk-admin-modal-footer {
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+    }
+
+    .tk-admin-modal-content {
+        border-radius: 18px;
+    }
+}
+
+/* ==========================================================================
+   Themed Number-Only Table Pagination (TipeKamu Violet & Cream Palette)
+   ========================================================================== */
+.tk-pagination-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 0.35rem;
+}
+
+.tk-pagination-numbers {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tk-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.68rem;
+    border-radius: 12px;
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-subtle);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.87rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: var(--transition-soft);
+}
+
+.tk-page-item:not(.active) .tk-page-link:hover {
+    background-color: var(--violet-soft);
+    border-color: var(--violet);
+    color: var(--violet-dark);
+    transform: translateY(-1px);
+}
+
+.tk-page-item:not(.active) .tk-page-link:focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+}
+
+.tk-page-item.active .tk-page-link {
+    background-color: var(--violet);
+    border-color: var(--violet);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(108, 76, 241, 0.24);
+    cursor: default;
+}
+
+.tk-page-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 38px;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 767.98px) {
+    .tk-pagination-wrap {
+        justify-content: center;
+    }
+
+    .tk-page-link {
+        min-width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 0.84rem;
     }
 }
