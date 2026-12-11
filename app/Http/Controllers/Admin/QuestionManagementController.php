@@ -33,7 +33,7 @@ class QuestionManagementController extends Controller
             });
         }
 
-        $questions = $query->ordered()->paginate(16)->withQueryString();
+        $questions = $query->ordered()->paginate(15)->withQueryString();
 
         $dimensionCounts = QuizQuestion::query()
             ->active()
