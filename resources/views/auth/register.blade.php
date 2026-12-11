@@ -82,7 +82,7 @@
                         <div class="d-flex flex-column gap-2">
                             <span class="tk-auth-feature-pill"><i data-lucide="clock" style="width:14px;height:14px;"></i> Progres Tersimpan Otomatis</span>
                             <span class="tk-auth-feature-pill"><i data-lucide="git-compare" style="width:14px;height:14px;"></i> Compatibility Matrix 16 Tipe</span>
-                            <span class="tk-auth-feature-pill"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> Privasi Terjaga &amp; Gratis</span>
+                            <span class="tk-auth-feature-pill"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> Privasi Terjaga &amp; Aman</span>
                         </div>
                     </div>
                 </div>
