@@ -80,7 +80,7 @@
                             </div>
                         @endforeach
                     </div>
-                    <div class="mt-3">{{ $messages->links() }}</div>
+                    <div class="mt-3">{{ $messages->onEachSide(1)->links('components.pagination-numbers') }}</div>
                 @endif
             </div>
         </div>
