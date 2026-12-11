@@ -57,7 +57,8 @@ class TestResultController extends Controller
 
         $format = $storyCardService->normalizeFormat($request->query('format'));
 
-        return $storyCardService->response($result, $request->boolean('preview'), $format);
+        return $storyCardService->response($result, $request->boolean('preview'), $format)
+            ->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     private function authorizeResult(Request $request, TestSession $testSession): void
