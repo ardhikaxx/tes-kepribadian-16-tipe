@@ -78,6 +78,14 @@
                     <label class="form-label small fw-semibold">Alamat Redaksi</label>
                     <input type="text" name="contact_address" value="{{ old('contact_address', $settings['contact_address'] ?? '') }}" class="form-control form-control-editorial" required>
                 </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Google Search Console Verification Code (Opsional)</label>
+                    <input type="text" name="google_site_verification" value="{{ old('google_site_verification', $settings['google_site_verification'] ?? '') }}" class="form-control form-control-editorial" placeholder="Contoh: abc123xyz... (isi nilai content saja)">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Bing Webmaster Verification Code (Opsional)</label>
+                    <input type="text" name="bing_site_verification" value="{{ old('bing_site_verification', $settings['bing_site_verification'] ?? '') }}" class="form-control form-control-editorial" placeholder="Isi nilai content msvalidate.01 (opsional)">
+                </div>
             </div>
         </div>
 
