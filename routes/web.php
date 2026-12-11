@@ -17,11 +17,14 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TestResultController;
 use App\Http\Controllers\TestSessionController;
 use Illuminate\Support\Facades\Route;
 
-// Public Pages
+// Public Pages & SEO
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/', [PublicPageController::class, 'home'])->name('home');
 Route::get('/16-tipe-kepribadian', [PublicPageController::class, 'atlas'])->name('atlas');
 Route::post('/coba-pertanyaan-pertama', [PublicPageController::class, 'saveFirstQuestionPreview'])->name('atlas.preview');
