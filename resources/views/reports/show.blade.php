@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Laporan 22 Bagian: ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <!-- Family-Colored Full-Bleed Report Header -->
@@ -12,7 +13,7 @@
                     <div>
                         <h1 class="h2 mb-1">{{ $preferredName }} — <span class="tk-highlight-inline" style="font-size: 0.9em;">{{ $result->result_type_code }}</span></h1>
                         <div class="fw-semibold" style="color: var(--violet-dark);">{{ $type->nickname }} &middot; {{ $type->family_name }}</div>
-                        <div class="small text-secondary">Arsip Laporan Lengkap 22 Bagian &middot; 100% Gratis</div>
+                        <div class="small text-secondary">Arsip Laporan Lengkap 22 Bagian</div>
                     </div>
                 </div>
                 <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
@@ -28,7 +29,7 @@
                     </a>
                     <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-hero-white btn-sm">
                         <i data-lucide="download" style="width:16px;height:16px;"></i>
-                        <span>Unduh PDF Gratis</span>
+                        <span>Unduh Laporan PDF</span>
                     </a>
                 </div>
             </div>
