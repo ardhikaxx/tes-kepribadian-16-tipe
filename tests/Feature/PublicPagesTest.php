@@ -58,3 +58,60 @@ test('contact form on help page saves message to database', function () {
     $response->assertRedirect();
     expect(ContactMessage::query()->where('email', 'budi@example.com')->exists())->toBeTrue();
 });
+
+test('seo metadata, structured data, robots directives, and xml sitemap are properly configured', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<link rel="canonical"', false)
+        ->assertSee('hreflang="id-ID"', false)
+        ->assertSee('property="og:title"', false)
+        ->assertSee('name="twitter:card"', false)
+        ->assertSee('application/ld+json', false)
+        ->assertSee('"@type":"WebApplication"', false)
+        ->assertSee('"@type":"FAQPage"', false)
+        ->assertSee('https://p2japsi.id/', false);
+
+    $this->get('/16-tipe-kepribadian')
+        ->assertOk()
+        ->assertSee('"@type":"CollectionPage"', false);
+
+    $this->get('/tipe/enfp')
+        ->assertOk()
+        ->assertSee(route('type.show', 'ENFP'), false)
+        ->assertSee('"@type":"Article"', false)
+        ->assertSee('"@type":"FAQPage"', false);
+
+    $article = Article::query()->published()->first();
+    $this->get('/blog/'.$article->slug)
+        ->assertOk()
+        ->assertSee('property="og:type" content="article"', false)
+        ->assertSee('"@type":"BlogPosting"', false);
+
+    $this->get('/blog?q=kepribadian')
+        ->assertOk()
+        ->assertSee('content="noindex, follow"', false);
+
+    $this->get('/tentang')
+        ->assertOk()
+        ->assertSee('"@type":"AboutPage"', false);
+
+    $this->get('/masuk')
+        ->assertOk()
+        ->assertSee('content="noindex, nofollow"', false);
+
+    $robotsResponse = $this->get('/robots.txt')
+        ->assertOk();
+    expect((string) $robotsResponse->headers->get('Content-Type'))->toContain('text/plain')
+        ->and($robotsResponse->getContent())->toContain('Disallow: /admin')
+        ->and($robotsResponse->getContent())->toContain('Sitemap: '.url('/sitemap.xml'));
+
+    $sitemapResponse = $this->get('/sitemap.xml')
+        ->assertOk();
+
+    expect((string) $sitemapResponse->headers->get('Content-Type'))->toContain('application/xml')
+        ->and($sitemapResponse->getContent())->toContain(route('home'))
+        ->and($sitemapResponse->getContent())->toContain(route('atlas'))
+        ->and($sitemapResponse->getContent())->toContain(route('type.show', 'INTJ'))
+        ->and($sitemapResponse->getContent())->toContain(route('blog.show', $article->slug))
+        ->and($sitemapResponse->getContent())->toContain(route('page.tentang'));
+});
