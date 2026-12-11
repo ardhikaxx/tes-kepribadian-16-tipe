@@ -49,7 +49,8 @@ class UserManagementController extends Controller
             ->with(['result.personalityType'])
             ->withCount('answers')
             ->orderByDesc('created_at')
-            ->paginate(10);
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.users.show', [
             'user' => $user,
