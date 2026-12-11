@@ -25,7 +25,8 @@ class CompatibilityManagementController extends Controller
             ->with('partnerType')
             ->where('type_code', $selectedType)
             ->orderBy('id')
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.compatibility.index', [
             'types' => $types,
