@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Daftar Akun Gratis — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <section class="tk-subhero tk-subhero-analis pb-5">
@@ -10,7 +11,7 @@
                     <div class="paper-card p-4 p-md-5 h-100">
                         <div class="mb-4">
                             <h1 class="h2 mb-1">Buat Akun <span class="tk-brand-font">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span></h1>
-                            <p class="small text-secondary mb-0">Simpan progres tes, buka laporan lengkap 22 bagian, dan unduh PDF gratis kapan saja.</p>
+                            <p class="small text-secondary mb-0">Simpan progres tes, baca laporan lengkap 22 bagian, dan akses dokumen PDF pribadimu kapan saja.</p>
                         </div>
 
                         @if(session('first_question_preview'))
