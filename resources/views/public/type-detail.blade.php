@@ -1,6 +1,73 @@
 @extends('layouts.app')
 
-@section('title', $type->type_code . ' (' . $type->nickname . ') — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('title', 'Kepribadian ' . $type->type_code . ' (' . $type->nickname . '): Karakter, Kelebihan & Kecocokan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('meta_description', 'Mengenal tipe kepribadian ' . $type->type_code . ' (' . $type->nickname . ') dari keluarga ' . $type->family_name . ': sifat utama, kekuatan, titik buta, dan dinamika kecocokan. ' . $type->short_summary)
+@section('meta_keywords', 'kepribadian ' . strtolower($type->type_code) . ', tipe ' . strtolower($type->type_code) . ', sifat ' . strtolower($type->type_code) . ', kelebihan kekurangan ' . strtolower($type->type_code) . ', ' . strtolower($type->nickname) . ', keluarga ' . strtolower($type->family_name))
+@section('canonical', route('type.show', $type->type_code))
+@section('og_type', 'article')
+@section('og_image', $type->illustration_url)
+
+@push('schema')
+    @php
+        $strengthNames = collect($type->strengths_json ?? [])->pluck('title')->filter()->implode(', ');
+        $blindspotNames = collect($type->blindspots_json ?? [])->pluck('title')->filter()->implode(', ');
+        $typeSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Article',
+                    'headline' => 'Kepribadian ' . $type->type_code . ' (' . $type->nickname . ') — Karakter, Kekuatan & Kecocokan',
+                    'description' => $type->short_summary,
+                    'image' => $type->illustration_url,
+                    'url' => route('type.show', $type->type_code),
+                    'inLanguage' => 'id-ID',
+                    'publisher' => [
+                        '@type' => 'Organization',
+                        'name' => $siteSettings['site_name'] ?? 'TipeKamu',
+                    ],
+                ],
+                [
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_values(array_filter([
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Apa itu tipe kepribadian ' . $type->type_code . ' (' . $type->nickname . ')?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => $type->type_code . ' (' . $type->nickname . ') merupakan salah satu dari 16 tipe kepribadian yang berada di keluarga ' . $type->family_name . '. ' . $type->short_summary,
+                            ],
+                        ],
+                        $strengthNames !== '' ? [
+                            '@type' => 'Question',
+                            'name' => 'Apa saja kekuatan utama tipe kepribadian ' . $type->type_code . '?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Kekuatan utama ' . $type->type_code . ' antara lain: ' . $strengthNames . '.',
+                            ],
+                        ] : null,
+                        $blindspotNames !== '' ? [
+                            '@type' => 'Question',
+                            'name' => 'Apa titik buta yang perlu disadari oleh tipe ' . $type->type_code . '?',
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => 'Beberapa titik buta yang perlu diperhatikan ' . $type->type_code . ' meliputi: ' . $blindspotNames . '.',
+                            ],
+                        ] : null,
+                    ])),
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => '16 Tipe Kepribadian', 'item' => route('atlas')],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $type->type_code . ' — ' . $type->nickname, 'item' => route('type.show', $type->type_code)],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($typeSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <!-- Family-Colored Full-Bleed Subhero -->
@@ -14,7 +81,7 @@
 
             <div class="row align-items-center g-4 mt-1">
                 <div class="col-md-5 text-center">
-                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid rounded-4 shadow" style="max-width: 340px; width: 100%; height: auto;">
+                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi kepribadian {{ $type->type_code }} ({{ $type->nickname }}) keluarga {{ $type->family_name }}" class="img-fluid rounded-4 shadow" style="max-width: 340px; width: 100%; height: auto;" decoding="async">
                 </div>
                 <div class="col-md-7">
                     <h1 class="tk-subhero-title mb-2">
