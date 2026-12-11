@@ -59,10 +59,10 @@ HTML,
             [
                 'page_key' => 'ketentuan',
                 'title' => 'Ketentuan Penggunaan',
-                'meta_description' => 'Ketentuan layanan penggunaan platform tes kepribadian gratis TipeKamu.',
+                'meta_description' => 'Ketentuan layanan penggunaan platform tes kepribadian TipeKamu.',
                 'content' => <<<'HTML'
-<h2>Layanan Gratis &amp; Akses Terbuka</h2>
-<p>Platform TipeKamu disediakan secara gratis untuk penggunaan pribadi, pendidikan, dan refleksi pengembangan diri. Tidak ada biaya tersembunyi, langganan berbayar, maupun pembatasan bab laporan.</p>
+<h2>Akses Layanan &amp; Ketentuan Umum</h2>
+<p>Platform TipeKamu menyediakan asesmen kepribadian 48 pernyataan dan ringkasan profil tipe untuk penggunaan pribadi, pendidikan, serta refleksi pengembangan diri. Pengunduhan laporan lengkap atau dokumen PDF mengikuti ketentuan paket layanan yang berlaku pada aplikasi.</p>
 
 <h2>Penggunaan yang Wajar</h2>
 <p>Dengan mendaftar dan menggunakan TipeKamu, Anda setuju untuk:</p>
@@ -91,15 +91,15 @@ HTML,
             [
                 'page_key' => 'tentang',
                 'title' => 'Tentang TipeKamu',
-                'meta_description' => 'Mengenal TipeKamu sebagai sisi digital dan platform tes kepribadian gratis dari P2JAPSI (p2japsi.id) yang didirikan oleh Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog.',
+                'meta_description' => 'Mengenal TipeKamu sebagai sisi digital dan platform tes kepribadian dari P2JAPSI (p2japsi.id) yang didirikan oleh Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog.',
                 'content' => <<<'HTML'
 <h2>Sisi Tes Kepribadian dari P2JAPSI</h2>
 <p><strong>TipeKamu</strong> merupakan sisi lain dan ruang digital tes kepribadian yang lahir dari ekosistem <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer">P2JAPSI – Layanan Jasa Psikologi</a>, sebuah biro layanan dan konsultasi psikologi profesional di kawasan Harapan Indah, Bekasi yang didirikan oleh <strong>Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</strong>.</p>
-<p>Jika <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer">p2japsi.id</a> hadir untuk mendampingi individu, anak, remaja, dewasa, pasangan, sekolah, dan perusahaan melalui konsultasi psikolog, psikoterapi, hipnoterapi, serta asesmen psikologi komprehensif, maka <strong>TipeKamu</strong> hadir sebagai pintu refleksi diri awal yang ringan, hangat, dan dapat diakses 100% gratis dari mana saja.</p>
+<p>Jika <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer">p2japsi.id</a> hadir untuk mendampingi individu, anak, remaja, dewasa, pasangan, sekolah, dan perusahaan melalui konsultasi psikolog, psikoterapi, hipnoterapi, serta asesmen psikologi komprehensif, maka <strong>TipeKamu</strong> hadir sebagai pintu refleksi diri awal yang ringan, hangat, dan mudah diakses dari mana saja.</p>
 
 <h2>Mengapa TipeKamu Hadir</h2>
-<p>Banyak orang ingin memahami pola pikir, gaya komunikasi, cara mengambil keputusan, hingga lingkungan kerja yang paling selaras dengan dirinya—namun sering terbentur oleh kuis singkat yang dangkal atau laporan penuh istilah teknis yang kaku dan baru terbuka setelah membayar.</p>
-<p>Berangkat dari semangat P2JAPSI <em>&ldquo;#melayani dengan hati dan empati&rdquo;</em>, TipeKamu menjembatani kedalaman refleksi psikologis dengan pengalaman membaca editorial berbahasa Indonesia yang jernih, manusiawi, tanpa iklan, dan bebas biaya.</p>
+<p>Banyak orang ingin memahami pola pikir, gaya komunikasi, cara mengambil keputusan, hingga lingkungan kerja yang paling selaras dengan dirinya—namun sering terbentur oleh kuis singkat yang dangkal atau laporan penuh istilah teknis yang sulit dipahami.</p>
+<p>Berangkat dari semangat P2JAPSI <em>&ldquo;#melayani dengan hati dan empati&rdquo;</em>, TipeKamu menjembatani kedalaman refleksi psikologis dengan pengalaman membaca editorial berbahasa Indonesia yang jernih, manusiawi, dan bebas iklan.</p>
 
 <h2>Empat Pilar Pengalaman TipeKamu</h2>
 <ul>
