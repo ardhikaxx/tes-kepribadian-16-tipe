@@ -1,14 +1,94 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    @php
+        $seoSiteName = $siteSettings['site_name'] ?? 'TipeKamu';
+        $seoTagline = $siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian';
+        $seoTitle = trim((string) $__env->yieldContent('title', $seoSiteName . ' — ' . $seoTagline));
+        $seoDescription = trim((string) $__env->yieldContent('meta_description', $siteSettings['hero_subtitle'] ?? 'Platform asesmen kepribadian 16 tipe dengan laporan lengkap 22 bagian.'));
+        $seoBaseKeywords = 'tes kepribadian, tes kepribadian online, tes kepribadian 16 tipe, tes mbti indonesia, cek kepribadian, karakter 16 tipe, tipekamu, analisis kepribadian, p2japsi';
+        $seoPageKeywords = trim((string) $__env->yieldContent('meta_keywords'));
+        $seoKeywords = $seoPageKeywords !== '' ? $seoPageKeywords . ', ' . $seoBaseKeywords : $seoBaseKeywords;
+        $seoCanonical = trim((string) $__env->yieldContent('canonical', url()->current()));
+        $seoRobots = trim((string) $__env->yieldContent('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
+        $seoOgType = trim((string) $__env->yieldContent('og_type', 'website'));
+        $seoOgImage = trim((string) $__env->yieldContent('og_image', asset('images/types/enfp.webp')));
+
+        $seoSiteSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'WebSite',
+                    'name' => $seoSiteName,
+                    'alternateName' => $seoSiteName . ' — ' . $seoTagline,
+                    'url' => url('/'),
+                    'inLanguage' => 'id-ID',
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => route('blog.index') . '?q={search_term_string}',
+                        'query-input' => 'required name=search_term_string',
+                    ],
+                ],
+                [
+                    '@type' => 'Organization',
+                    'name' => $seoSiteName,
+                    'description' => $seoDescription,
+                    'url' => url('/'),
+                    'logo' => asset('images/logo-tipekamu.svg'),
+                    'parentOrganization' => [
+                        '@type' => 'Organization',
+                        'name' => 'P2JAPSI – Layanan Jasa Psikologi',
+                        'url' => 'https://p2japsi.id/',
+                    ],
+                    'founder' => [
+                        '@type' => 'Person',
+                        'name' => 'Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog',
+                    ],
+                    'sameAs' => [
+                        'https://p2japsi.id/',
+                        'https://www.instagram.com/p2japsi.id/',
+                    ],
+                ],
+            ],
+        ];
+    @endphp
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))</title>
-    <meta name="description" content="@yield('meta_description', $siteSettings['hero_subtitle'] ?? 'Platform asesmen kepribadian 16 tipe dengan laporan lengkap 22 bagian gratis.')">
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="keywords" content="{{ $seoKeywords }}">
+    <meta name="robots" content="{{ $seoRobots }}">
+    <meta name="author" content="P2JAPSI &amp; {{ $seoSiteName }}">
+    <meta name="theme-color" content="#6C4CF1">
+    <link rel="canonical" href="{{ $seoCanonical }}">
+    <link rel="alternate" hreflang="id-ID" href="{{ $seoCanonical }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $seoCanonical }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ route('sitemap') }}">
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="{{ $seoOgType }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta property="og:site_name" content="{{ $seoSiteName }}">
+    <meta property="og:image" content="{{ $seoOgImage }}">
+    <meta property="og:image:alt" content="{{ $seoTitle }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoOgImage }}">
+    @stack('meta')
+
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
     <link rel="shortcut icon" type="image/svg+xml" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
+
+    <script type="application/ld+json">{!! json_encode($seoSiteSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @stack('schema')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
