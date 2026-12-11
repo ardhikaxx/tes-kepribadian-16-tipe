@@ -13,7 +13,7 @@ class SiteSettingSeeder extends Seeder
             'site_name' => 'TipeKamu',
             'site_tagline' => 'Kenali dirimu dengan 16 tipe kepribadian',
             'hero_headline' => 'Kenali Pola Dirimu, Pahami Cara Kamu Menjalani Dunia.',
-            'hero_subtitle' => 'Tes kepribadian 16 tipe berbasis psikologi preferensi empat dimensi. Jawab 48 pernyataan reflektif dalam 8–10 menit dan dapatkan laporan mendalam 22 bagian serta PDF lengkap secara gratis.',
+            'hero_subtitle' => 'Tes kepribadian 16 tipe berbasis psikologi preferensi empat dimensi. Jawab 48 pernyataan reflektif dalam 8–10 menit dan dapatkan laporan mendalam 22 bagian serta dokumen PDF pribadimu.',
             'estimated_duration' => '8–10 menit',
             'participant_count' => '48.200+',
             'reports_downloaded' => '31.500+',
