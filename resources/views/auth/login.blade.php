@@ -61,7 +61,7 @@
                         </div>
 
                         <div class="d-flex flex-wrap gap-2">
-                            <span class="tk-auth-feature-pill"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> 100% Gratis</span>
+                            <span class="tk-auth-feature-pill"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> 48 Pernyataan Reflektif</span>
                             <span class="tk-auth-feature-pill"><i data-lucide="book-open" style="width:14px;height:14px;"></i> 22 Bab Lengkap</span>
                             <span class="tk-auth-feature-pill"><i data-lucide="file-down" style="width:14px;height:14px;"></i> PDF Siap Unduh</span>
                         </div>
