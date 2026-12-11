@@ -260,7 +260,7 @@ HTML,
 <li><strong>Pekan 3 — Kalibrasi Komunikasi:</strong> Latih satu percakapan terbuka menggunakan bahasa yang menjembatani tipe lawan bicara yang berbeda darimu.</li>
 <li><strong>Pekan 4 — Evaluasi &amp; Ritual Baru:</strong> Pertahankan dua kebiasaan kecil yang terbukti paling meningkatkan ketenangan, fokus, dan kehangatan relasimu.</li>
 </ul>
-<p>Selamat bertumbuh, {{preferred_name}}. Kamu selalu dapat mengunduh laporan PDF ini secara gratis atau mengulang asesmen di masa mendatang saat fase hidupmu berubah.</p>
+<p>Selamat bertumbuh, {{preferred_name}}. Kamu selalu dapat menyimpan laporan PDF ini sebagai arsip pribadi atau mengulang asesmen di masa mendatang saat fase hidupmu berubah.</p>
 HTML,
                 'work_context_note' => 'Tandai progres setiap pekan di kalender kerjamu agar momentum 30 hari tidak tenggelam oleh kesibukan {{work_situation}}.',
                 'family_context_note' => 'Bagikan satu pembelajaran terbesarmu selama 30 hari kepada orang yang kamu percaya di lingkup {{family_context}}.',
