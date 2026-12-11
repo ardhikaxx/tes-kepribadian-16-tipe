@@ -59,9 +59,9 @@
                                 @endif
                             </td>
                             <td class="text-end">
-                                <div class="d-inline-flex gap-1">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                     <a href="{{ route('admin.users.show', $u) }}" class="btn btn-outline-forest btn-sm">Detail Riwayat</a>
-                                    <form method="POST" action="{{ route('admin.users.toggle', $u) }}" data-confirm="Ubah status aktif akun {{ $u->name }}?" data-confirm-title="Status Akun Pengguna">
+                                    <form method="POST" action="{{ route('admin.users.toggle', $u) }}" class="d-inline-flex m-0" data-confirm="Ubah status aktif akun {{ $u->name }}?" data-confirm-title="Status Akun Pengguna">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="btn btn-outline-forest btn-sm">
@@ -79,6 +79,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="mt-3">{{ $users->links() }}</div>
+        <div class="mt-3">{{ $users->onEachSide(1)->links('components.pagination-numbers') }}</div>
     </div>
 @endsection
