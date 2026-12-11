@@ -1381,6 +1381,12 @@ a:hover {
     padding: 3.5rem 0 2.75rem;
 }
 
+@media (min-width: 992px) {
+    .tk-hscroll-pin {
+        padding: 5.5rem 0 2.75rem;
+    }
+}
+
 .tk-hscroll-header {
     margin-bottom: 1.75rem;
 }
