@@ -1,6 +1,49 @@
 @extends('layouts.app')
 
-@section('title', 'Atlas 16 Tipe Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('title', '16 Tipe Kepribadian: Analis, Diplomat, Penjaga & Penjelajah — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('meta_description', 'Jelajahi profil lengkap 16 tipe kepribadian (INTJ, INTP, ENTJ, ENTP, INFJ, INFP, ENFJ, ENFP, ISTJ, ISFJ, ESTJ, ESFJ, ISTP, ISFP, ESTP, ESFP) beserta kekuatan dan kecocokannya.')
+@section('meta_keywords', '16 tipe kepribadian, atlas kepribadian, analis, diplomat, penjaga, penjelajah, intj, intp, entj, entp, infj, infp, enfj, enfp, istj, isfj, estj, esfj, istp, isfp, estp, esfp')
+@section('canonical', route('atlas'))
+
+@push('schema')
+    @php
+        $atlasItems = [];
+        $pos = 1;
+        foreach ($groupedFamilies as $familyTypes) {
+            foreach ($familyTypes as $t) {
+                $atlasItems[] = [
+                    '@type' => 'ListItem',
+                    'position' => $pos++,
+                    'name' => $t->type_code . ' — ' . $t->nickname,
+                    'url' => route('type.show', $t->type_code),
+                ];
+            }
+        }
+        $atlasSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'CollectionPage',
+                    'name' => 'Atlas 16 Tipe Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'),
+                    'url' => route('atlas'),
+                    'description' => 'Daftar lengkap 16 tipe kepribadian dalam empat keluarga besar: Analis, Diplomat, Penjaga, dan Penjelajah.',
+                    'mainEntity' => [
+                        '@type' => 'ItemList',
+                        'itemListElement' => $atlasItems,
+                    ],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Atlas 16 Tipe Kepribadian', 'item' => route('atlas')],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($atlasSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <!-- Full-Bleed TipeKamu Subhero -->
