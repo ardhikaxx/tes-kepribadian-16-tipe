@@ -15,7 +15,7 @@
                 <p class="text-muted small mb-0" style="max-width: 380px;">{{ $disclaimer }}</p>
             </div>
             <div class="col-6 col-lg-2">
-                <h6 class="fw-bold mb-3">Jelajahi</h6>
+                <p class="fw-bold mb-3" style="color: var(--ink);">Jelajahi</p>
                 <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
                     <li><a href="{{ route('atlas') }}" class="text-secondary">Atlas 16 Tipe</a></li>
                     <li><a href="{{ route('blog.index') }}" class="text-secondary">Jurnal &amp; Artikel</a></li>
@@ -24,7 +24,7 @@
                 </ul>
             </div>
             <div class="col-6 col-lg-3">
-                <h6 class="fw-bold mb-3">Tipe Populer</h6>
+                <p class="fw-bold mb-3" style="color: var(--ink);">Tipe Populer</p>
                 <div class="d-flex flex-wrap gap-2 small">
                     @foreach(['INTJ', 'INTP', 'INFJ', 'INFP', 'ENFP', 'ENFJ', 'ISTJ', 'ISFJ'] as $popCode)
                         <a href="{{ route('type.show', $popCode) }}" class="text-secondary fw-semibold">{{ $popCode }}</a>
@@ -35,7 +35,7 @@
                 </div>
             </div>
             <div class="col-12 col-lg-3">
-                <h6 class="fw-bold mb-3">Transparansi &amp; Bantuan</h6>
+                <p class="fw-bold mb-3" style="color: var(--ink);">Transparansi &amp; Bantuan</p>
                 <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
                     <li><a href="{{ route('page.redaksi') }}" class="text-secondary">Standar Redaksi</a></li>
                     <li><a href="{{ route('page.privasi') }}" class="text-secondary">Kebijakan Privasi</a></li>
