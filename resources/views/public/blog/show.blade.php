@@ -2,6 +2,65 @@
 
 @section('title', $article->title . ' — Jurnal ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', $article->excerpt)
+@section('meta_keywords', strtolower($article->category) . ', artikel kepribadian, jurnal tipekamu, ' . strtolower($article->title))
+@section('canonical', route('blog.show', $article->slug))
+@section('og_type', 'article')
+@if($article->cover_url)
+    @section('og_image', $article->cover_url)
+@endif
+
+@push('meta')
+    @if($article->published_at)
+        <meta property="article:published_time" content="{{ $article->published_at->toIso8601String() }}">
+    @endif
+    @if($article->updated_at)
+        <meta property="article:modified_time" content="{{ $article->updated_at->toIso8601String() }}">
+    @endif
+    <meta property="article:section" content="{{ $article->category }}">
+@endpush
+
+@push('schema')
+    @php
+        $articleAuthorName = $article->author?->name ?? 'Redaksi ' . ($siteSettings['site_name'] ?? 'TipeKamu');
+        $blogPostSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'BlogPosting',
+                    'headline' => $article->title,
+                    'description' => $article->excerpt,
+                    'url' => route('blog.show', $article->slug),
+                    'image' => $article->cover_url ?: asset('images/types/enfp.webp'),
+                    'articleSection' => $article->category,
+                    'inLanguage' => 'id-ID',
+                    'datePublished' => $article->published_at?->toIso8601String(),
+                    'dateModified' => ($article->updated_at ?? $article->published_at)?->toIso8601String(),
+                    'author' => [
+                        '@type' => 'Person',
+                        'name' => $articleAuthorName,
+                    ],
+                    'publisher' => [
+                        '@type' => 'Organization',
+                        'name' => $siteSettings['site_name'] ?? 'TipeKamu',
+                    ],
+                    'mainEntityOfPage' => [
+                        '@type' => 'WebPage',
+                        '@id' => route('blog.show', $article->slug),
+                    ],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Jurnal', 'item' => route('blog.index')],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $article->title, 'item' => route('blog.show', $article->slug)],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($blogPostSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <!-- Full-Bleed Reading Header -->
