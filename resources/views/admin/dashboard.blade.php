@@ -10,8 +10,10 @@
         <div class="col-sm-6 col-xl-3">
             <div class="paper-card p-3 p-md-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="small text-secondary">Total Pengguna</span>
-                    <i data-lucide="users" style="width:18px;height:18px;color:var(--forest);"></i>
+                    <span class="small fw-semibold text-secondary">Total Pengguna</span>
+                    <span class="tk-kpi-icon" style="width:36px;height:36px;border-radius:11px;background-color:var(--violet-soft);color:var(--violet-dark);">
+                        <i data-lucide="users" style="width:17px;height:17px;"></i>
+                    </span>
                 </div>
                 <div class="h2 font-editorial mb-0">{{ number_format($stats['total_users']) }}</div>
                 <div class="small text-muted mt-1">Akun peserta terdaftar</div>
@@ -20,8 +22,10 @@
         <div class="col-sm-6 col-xl-3">
             <div class="paper-card p-3 p-md-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="small text-secondary">Total Sesi Tes</span>
-                    <i data-lucide="clipboard-list" style="width:18px;height:18px;color:var(--family-penjaga);"></i>
+                    <span class="small fw-semibold text-secondary">Total Sesi Tes</span>
+                    <span class="tk-kpi-icon" style="width:36px;height:36px;border-radius:11px;background-color:var(--sunshine-soft);color:var(--sunshine-dark);">
+                        <i data-lucide="clipboard-list" style="width:17px;height:17px;"></i>
+                    </span>
                 </div>
                 <div class="h2 font-editorial mb-0">{{ number_format($stats['total_sessions']) }}</div>
                 <div class="small text-muted mt-1">{{ $stats['in_progress_sessions'] }} sedang berlangsung</div>
@@ -30,8 +34,10 @@
         <div class="col-sm-6 col-xl-3">
             <div class="paper-card p-3 p-md-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="small text-secondary">Tes Selesai</span>
-                    <i data-lucide="check-circle-2" style="width:18px;height:18px;color:var(--forest);"></i>
+                    <span class="small fw-semibold text-secondary">Tes Selesai</span>
+                    <span class="tk-kpi-icon" style="width:36px;height:36px;border-radius:11px;background-color:var(--mint-soft);color:var(--mint-dark);">
+                        <i data-lucide="check-circle-2" style="width:17px;height:17px;"></i>
+                    </span>
                 </div>
                 <div class="h2 font-editorial mb-0">{{ number_format($stats['completed_sessions']) }}</div>
                 <div class="small text-muted mt-1">{{ $stats['active_questions'] }} soal aktif</div>
@@ -40,8 +46,10 @@
         <div class="col-sm-6 col-xl-3">
             <div class="paper-card p-3 p-md-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="small text-secondary">Artikel &amp; Pesan</span>
-                    <i data-lucide="mail" style="width:18px;height:18px;color:var(--family-penjelajah);"></i>
+                    <span class="small fw-semibold text-secondary">Artikel &amp; Pesan</span>
+                    <span class="tk-kpi-icon" style="width:36px;height:36px;border-radius:11px;background-color:var(--coral-soft);color:var(--coral-dark);">
+                        <i data-lucide="mail" style="width:17px;height:17px;"></i>
+                    </span>
                 </div>
                 <div class="h2 font-editorial mb-0">{{ number_format($stats['published_articles']) }}</div>
                 <div class="small text-muted mt-1">{{ $stats['unread_messages'] }} pesan belum dibaca</div>
@@ -110,6 +118,7 @@
                     </tbody>
                 </table>
             </div>
+            <div class="mt-3">{{ $latestResults->onEachSide(1)->links('components.pagination-numbers') }}</div>
         @endif
     </div>
 @endsection
