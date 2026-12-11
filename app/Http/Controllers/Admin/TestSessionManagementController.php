@@ -54,15 +54,23 @@ class TestSessionManagementController extends Controller
         $testSession->load([
             'user',
             'result.personalityType',
-            'answers.question',
         ]);
 
-        $answers = $testSession->answers->sortBy(fn ($a) => $a->question?->sort_order ?? 999);
-        $totalTimeMs = $answers->sum('time_spent_ms');
+        $totalTimeMs = (int) $testSession->answers()->sum('time_spent_ms');
+        $totalAnswers = $testSession->answers()->count();
+
+        $answers = $testSession->answers()
+            ->with('question')
+            ->leftJoin('quiz_questions', 'test_answers.question_id', '=', 'quiz_questions.id')
+            ->orderByRaw('COALESCE(quiz_questions.sort_order, 999) ASC')
+            ->select('test_answers.*')
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.test-sessions.show', [
             'session' => $testSession,
             'answers' => $answers,
+            'totalAnswers' => $totalAnswers,
             'totalTimeMs' => $totalTimeMs,
         ]);
     }
