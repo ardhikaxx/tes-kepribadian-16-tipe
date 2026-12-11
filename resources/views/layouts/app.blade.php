@@ -6,23 +6,30 @@
         $seoTagline = $siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian';
         $seoTitle = trim((string) $__env->yieldContent('title', $seoSiteName . ' — ' . $seoTagline));
         $seoDescription = trim((string) $__env->yieldContent('meta_description', $siteSettings['hero_subtitle'] ?? 'Platform asesmen kepribadian 16 tipe dengan laporan lengkap 22 bagian.'));
-        $seoBaseKeywords = 'tes kepribadian, tes kepribadian online, tes kepribadian 16 tipe, tes mbti indonesia, cek kepribadian, karakter 16 tipe, tipekamu, analisis kepribadian, p2japsi';
+        $seoBaseKeywords = 'tes kepribadian, tes kepribadian online, tes kepribadian gratis, tes kepribadian 16 tipe, tes mbti indonesia, cek kepribadian, karakter 16 tipe, tipekamu, analisis kepribadian, p2japsi';
         $seoPageKeywords = trim((string) $__env->yieldContent('meta_keywords'));
         $seoKeywords = $seoPageKeywords !== '' ? $seoPageKeywords . ', ' . $seoBaseKeywords : $seoBaseKeywords;
         $seoCanonical = trim((string) $__env->yieldContent('canonical', url()->current()));
         $seoRobots = trim((string) $__env->yieldContent('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
         $seoOgType = trim((string) $__env->yieldContent('og_type', 'website'));
         $seoOgImage = trim((string) $__env->yieldContent('og_image', asset('images/types/enfp.webp')));
+        $seoOgImageWidth = trim((string) $__env->yieldContent('og_image_width', '1120'));
+        $seoOgImageHeight = trim((string) $__env->yieldContent('og_image_height', '680'));
+        $seoOrgId = url('/') . '#organization';
+        $seoWebSiteId = url('/') . '#website';
 
         $seoSiteSchema = [
             '@context' => 'https://schema.org',
             '@graph' => [
                 [
                     '@type' => 'WebSite',
+                    '@id' => $seoWebSiteId,
                     'name' => $seoSiteName,
                     'alternateName' => $seoSiteName . ' — ' . $seoTagline,
+                    'description' => $seoDescription,
                     'url' => url('/'),
                     'inLanguage' => 'id-ID',
+                    'publisher' => ['@id' => $seoOrgId],
                     'potentialAction' => [
                         '@type' => 'SearchAction',
                         'target' => route('blog.index') . '?q={search_term_string}',
@@ -31,10 +38,20 @@
                 ],
                 [
                     '@type' => 'Organization',
+                    '@id' => $seoOrgId,
                     'name' => $seoSiteName,
                     'description' => $seoDescription,
                     'url' => url('/'),
-                    'logo' => asset('images/logo-tipekamu.svg'),
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => asset('images/logo-tipekamu.svg'),
+                    ],
+                    'contactPoint' => [
+                        '@type' => 'ContactPoint',
+                        'email' => $siteSettings['contact_email'] ?? 'halo@tipekamu.id',
+                        'contactType' => 'customer support',
+                        'availableLanguage' => ['Indonesian'],
+                    ],
                     'parentOrganization' => [
                         '@type' => 'Organization',
                         'name' => 'P2JAPSI – Layanan Jasa Psikologi',
@@ -61,10 +78,17 @@
     <meta name="robots" content="{{ $seoRobots }}">
     <meta name="author" content="P2JAPSI &amp; {{ $seoSiteName }}">
     <meta name="theme-color" content="#6C4CF1">
+    @if(!empty($siteSettings['google_site_verification']))
+        <meta name="google-site-verification" content="{{ $siteSettings['google_site_verification'] }}">
+    @endif
+    @if(!empty($siteSettings['bing_site_verification']))
+        <meta name="msvalidate.01" content="{{ $siteSettings['bing_site_verification'] }}">
+    @endif
     <link rel="canonical" href="{{ $seoCanonical }}">
     <link rel="alternate" hreflang="id-ID" href="{{ $seoCanonical }}">
     <link rel="alternate" hreflang="x-default" href="{{ $seoCanonical }}">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ route('sitemap') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     <!-- Open Graph -->
     <meta property="og:locale" content="id_ID">
@@ -74,6 +98,8 @@
     <meta property="og:url" content="{{ $seoCanonical }}">
     <meta property="og:site_name" content="{{ $seoSiteName }}">
     <meta property="og:image" content="{{ $seoOgImage }}">
+    <meta property="og:image:width" content="{{ $seoOgImageWidth }}">
+    <meta property="og:image:height" content="{{ $seoOgImageHeight }}">
     <meta property="og:image:alt" content="{{ $seoTitle }}">
 
     <!-- Twitter Card -->
@@ -81,8 +107,10 @@
     <meta name="twitter:title" content="{{ $seoTitle }}">
     <meta name="twitter:description" content="{{ $seoDescription }}">
     <meta name="twitter:image" content="{{ $seoOgImage }}">
+    <meta name="twitter:image:alt" content="{{ $seoTitle }}">
     @stack('meta')
 
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
     <link rel="shortcut icon" type="image/svg+xml" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
     <link rel="apple-touch-icon" href="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}">
@@ -92,6 +120,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="https://unpkg.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
