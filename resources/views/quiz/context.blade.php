@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Personalisasi Konteks Laporan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <section class="tk-subhero tk-subhero-analis pb-5">
