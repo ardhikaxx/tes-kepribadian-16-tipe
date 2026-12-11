@@ -291,7 +291,7 @@ HTML,
 <p>Halo <strong>{{preferred_name}}</strong>, selamat datang di peta reflektif pribadimu. Hasil 48 pernyataan menempatkan kecenderunganmu pada tipe <strong>{$type->type_code} — {$type->nickname}</strong> dalam keluarga besar <strong>{$type->family_name}</strong>.</p>
 <p>{$type->short_summary}</p>
 <p>Spektrum empat dimensimu menunjukkan komposisi <strong>{{EI_letter}} ({{EI_percentage}}%)</strong>, <strong>{{SN_letter}} ({{SN_percentage}}%)</strong>, <strong>{{TF_letter}} ({{TF_percentage}}%)</strong>, dan <strong>{{JP_letter}} ({{JP_percentage}}%)</strong>. Setiap persentase ini menggambarkan seberapa kuat preferensi tersebut hadir saat kamu menghadapi pilihan keseharian.</p>
-<p>Laporan 22 bagian ini disusun 100% gratis untuk menemani proses mengenal diri, menyusun strategi karier, serta memperdalam kualitas hubunganmu tanpa membatasi halaman apa pun.</p>
+<p>Laporan 22 bagian ini disusun secara menyeluruh untuk menemani proses mengenal diri, menyusun strategi karier, serta memperdalam kualitas hubunganmu.</p>
 HTML,
                     'work_context_note' => "Untuk peranmu saat ini ({{work_situation}}), karakter {$type->nickname} paling bertenaga ketika diberi ruang menyalurkan pola pikir {$type->family_name}.",
                     'family_context_note' => "Dalam konteks {{family_context}}, memahami kebutuhan energi {$type->type_code} membantumu menjaga kehangatan tanpa mengorbankan ketenangan batin.",
