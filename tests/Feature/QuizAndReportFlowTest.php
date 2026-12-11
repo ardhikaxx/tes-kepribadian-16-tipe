@@ -120,7 +120,8 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
         ->assertOk()
         ->assertSee('INTJ')
         ->assertSee('Baca Laporan Lengkap 22 Bagian')
-        ->assertSee('Unduh PDF Gratis');
+        ->assertSee('Unduh Laporan PDF')
+        ->assertDontSee('PDF Gratis');
 
     $this->get(route('laporan.show', $session))
         ->assertOk()
