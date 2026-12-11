@@ -1,6 +1,37 @@
 @extends('layouts.app')
 
-@section('title', 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('title', ($activeCategory !== '' ? $activeCategory . ' — ' : '') . 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('meta_description', 'Esai, panduan praktis, dan artikel mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.')
+@section('meta_keywords', 'jurnal kepribadian, artikel psikologi kepribadian, karier 16 tipe, relasi kepribadian, pengembangan diri')
+@section('canonical', $activeCategory !== '' ? route('blog.index', ['category' => $activeCategory]) : route('blog.index'))
+@if($search !== '')
+    @section('robots', 'noindex, follow')
+@endif
+
+@push('schema')
+    @php
+        $blogSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Blog',
+                    'name' => 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'),
+                    'url' => route('blog.index'),
+                    'description' => 'Tulisan mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.',
+                    'inLanguage' => 'id-ID',
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Jurnal Kepribadian', 'item' => route('blog.index')],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($blogSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <!-- Full-Bleed TipeKamu Subhero -->
