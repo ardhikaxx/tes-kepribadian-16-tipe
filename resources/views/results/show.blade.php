@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Hasil Tes: ' . $result->result_type_code . ' (' . $type->nickname . ') — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <!-- Celebratory Family-Colored Full-Bleed Result Subhero -->
@@ -16,7 +17,7 @@
             <div class="small text-secondary mb-2">Keluarga {{ $type->family_name }} &middot; Hasil Asesmen Pribadi untuk <strong>{{ $preferredName }}</strong></div>
             <p class="text-secondary mb-4" style="max-width: 580px; margin: 0 auto;">{{ $type->short_summary }}</p>
 
-            <!-- Primary Free CTAs -->
+            <!-- Primary CTAs -->
             <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-3">
                 <a href="{{ route('laporan.show', $session) }}" class="btn btn-hero-white">
                     <i data-lucide="book-open" style="width:17px;height:17px;"></i>
@@ -28,7 +29,7 @@
                 </a>
                 <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach">
                     <i data-lucide="download" style="width:17px;height:17px;"></i>
-                    <span>Unduh PDF Gratis</span>
+                    <span>Unduh Laporan PDF</span>
                 </a>
             </div>
         </div>
