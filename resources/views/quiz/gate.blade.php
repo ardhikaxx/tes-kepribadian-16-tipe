@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Gerbang Tes Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <section class="tk-subhero tk-subhero-analis pb-5">
