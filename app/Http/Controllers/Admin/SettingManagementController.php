@@ -41,6 +41,8 @@ class SettingManagementController extends Controller
             'contact_email' => ['required', 'email', 'max:150'],
             'contact_phone' => ['required', 'string', 'max:60'],
             'contact_address' => ['required', 'string', 'max:300'],
+            'google_site_verification' => ['nullable', 'string', 'max:120'],
+            'bing_site_verification' => ['nullable', 'string', 'max:120'],
             'dimensions' => ['required', 'array'],
             'dimensions.*.midpoint_threshold' => ['required', 'integer', 'between:0,50'],
             'dimensions.*.tie_break_letter' => ['required', 'string', 'size:1'],
@@ -62,10 +64,12 @@ class SettingManagementController extends Controller
             'contact_email',
             'contact_phone',
             'contact_address',
+            'google_site_verification',
+            'bing_site_verification',
         ];
 
         foreach ($settingKeys as $key) {
-            SiteSetting::setValue($key, $validated[$key]);
+            SiteSetting::setValue($key, trim((string) ($validated[$key] ?? '')));
         }
 
         foreach ($validated['dimensions'] as $code => $dimData) {
