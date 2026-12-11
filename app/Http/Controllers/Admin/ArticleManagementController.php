@@ -33,7 +33,7 @@ class ArticleManagementController extends Controller
             });
         }
 
-        $articles = $query->orderByDesc('updated_at')->orderByDesc('id')->paginate(12)->withQueryString();
+        $articles = $query->orderByDesc('updated_at')->orderByDesc('id')->paginate(15)->withQueryString();
 
         return view('admin.articles.index', [
             'articles' => $articles,
