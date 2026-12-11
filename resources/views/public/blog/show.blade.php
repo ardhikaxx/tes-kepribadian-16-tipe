@@ -10,6 +10,7 @@
 @endif
 
 @push('meta')
+    <meta property="article:author" content="{{ $article->author?->name ?? 'Redaksi ' . ($siteSettings['site_name'] ?? 'TipeKamu') }}">
     @if($article->published_at)
         <meta property="article:published_time" content="{{ $article->published_at->toIso8601String() }}">
     @endif
@@ -22,6 +23,7 @@
 @push('schema')
     @php
         $articleAuthorName = $article->author?->name ?? 'Redaksi ' . ($siteSettings['site_name'] ?? 'TipeKamu');
+        $articleWordCount = str_word_count(strip_tags((string) $article->content));
         $blogPostSchema = [
             '@context' => 'https://schema.org',
             '@graph' => [
@@ -30,8 +32,14 @@
                     'headline' => $article->title,
                     'description' => $article->excerpt,
                     'url' => route('blog.show', $article->slug),
-                    'image' => $article->cover_url ?: asset('images/types/enfp.webp'),
+                    'image' => [
+                        '@type' => 'ImageObject',
+                        'url' => $article->cover_url ?: asset('images/types/enfp.webp'),
+                    ],
                     'articleSection' => $article->category,
+                    'keywords' => $article->category . ', tes kepribadian, 16 tipe kepribadian, tipekamu',
+                    'wordCount' => $articleWordCount,
+                    'timeRequired' => 'PT' . max(1, (int) $article->reading_time_minutes) . 'M',
                     'inLanguage' => 'id-ID',
                     'datePublished' => $article->published_at?->toIso8601String(),
                     'dateModified' => ($article->updated_at ?? $article->published_at)?->toIso8601String(),
@@ -39,10 +47,8 @@
                         '@type' => 'Person',
                         'name' => $articleAuthorName,
                     ],
-                    'publisher' => [
-                        '@type' => 'Organization',
-                        'name' => $siteSettings['site_name'] ?? 'TipeKamu',
-                    ],
+                    'publisher' => ['@id' => url('/') . '#organization'],
+                    'isPartOf' => ['@id' => url('/') . '#website'],
                     'mainEntityOfPage' => [
                         '@type' => 'WebPage',
                         '@id' => route('blog.show', $article->slug),
@@ -92,7 +98,7 @@
             <article class="paper-card p-4 p-md-5 mb-5">
                 @if($article->cover_url)
                     <div class="text-center mb-4">
-                        <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" class="img-fluid rounded-4" style="max-height: 280px;">
+                        <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" class="img-fluid rounded-4" style="max-height: 280px;" fetchpriority="high" decoding="async">
                     </div>
                 @endif
 
@@ -105,7 +111,7 @@
                 <div class="p-4 rounded-4 mt-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="background-color: var(--violet); color: #FFFFFF;">
                     <div>
                         <div class="fw-bold mb-1">Ingin tahu tipe kepribadianmu?</div>
-                        <div class="small" style="color: #EDE8FE;">Ikuti tes 48 pernyataan dan unduh laporan 22 bagian gratis.</div>
+                        <div class="small" style="color: #EDE8FE;">Ikuti tes 48 pernyataan untuk mengetahui tipe kepribadian dan laporan lengkap 22 bagianmu.</div>
                     </div>
                     <a href="{{ route('tes.start') }}" class="btn btn-peach btn-sm flex-shrink-0">Mulai Tes Gratis</a>
                 </div>
