@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Checkpoint Refleksi — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <section class="tk-subhero tk-subhero-analis pb-5">
