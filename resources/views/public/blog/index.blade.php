@@ -1,12 +1,32 @@
 @extends('layouts.app')
 
-@section('title', ($activeCategory !== '' ? $activeCategory . ' — ' : '') . 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@php
+    $currentPage = $articles->currentPage();
+    $canonicalParams = array_filter([
+        'category' => $activeCategory !== '' ? $activeCategory : null,
+        'page' => $currentPage > 1 ? $currentPage : null,
+    ]);
+    $pageSuffix = $currentPage > 1 ? ' (Halaman ' . $currentPage . ')' : '';
+@endphp
+
+@section('title', ($activeCategory !== '' ? $activeCategory . ' — ' : '') . 'Jurnal Kepribadian' . $pageSuffix . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', 'Esai, panduan praktis, dan artikel mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.')
 @section('meta_keywords', 'jurnal kepribadian, artikel psikologi kepribadian, karier 16 tipe, relasi kepribadian, pengembangan diri')
-@section('canonical', $activeCategory !== '' ? route('blog.index', ['category' => $activeCategory]) : route('blog.index'))
+@section('canonical', route('blog.index', $canonicalParams))
 @if($search !== '')
     @section('robots', 'noindex, follow')
 @endif
+
+@push('meta')
+    @if($search === '')
+        @if($articles->previousPageUrl())
+            <link rel="prev" href="{{ $articles->currentPage() === 2 ? route('blog.index', array_filter(['category' => $activeCategory !== '' ? $activeCategory : null])) : $articles->previousPageUrl() }}">
+        @endif
+        @if($articles->nextPageUrl())
+            <link rel="next" href="{{ $articles->nextPageUrl() }}">
+        @endif
+    @endif
+@endpush
 
 @push('schema')
     @php
@@ -16,9 +36,11 @@
                 [
                     '@type' => 'Blog',
                     'name' => 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'),
-                    'url' => route('blog.index'),
+                    'url' => route('blog.index', $canonicalParams),
                     'description' => 'Tulisan mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.',
                     'inLanguage' => 'id-ID',
+                    'isPartOf' => ['@id' => url('/') . '#website'],
+                    'publisher' => ['@id' => url('/') . '#organization'],
                 ],
                 [
                     '@type' => 'BreadcrumbList',
@@ -37,6 +59,10 @@
     <!-- Full-Bleed TipeKamu Subhero -->
     <section class="tk-subhero tk-subhero-bubblegum">
         <div class="editorial-container position-relative" style="z-index: 2;">
+            <x-breadcrumb :items="[
+                ['label' => 'Beranda', 'url' => route('home')],
+                ['label' => 'Jurnal Kepribadian'],
+            ]" />
             <div class="row align-items-end g-4">
                 <div class="col-lg-7">
                     <h1 class="tk-subhero-title mb-2">
@@ -95,7 +121,7 @@
                         </div>
                         @if($featuredArticle->cover_url)
                             <div class="col-lg-4 text-center">
-                                <img src="{{ $featuredArticle->cover_url }}" alt="{{ $featuredArticle->title }}" class="img-fluid rounded-4" style="max-height: 190px;">
+                                <img src="{{ $featuredArticle->cover_url }}" alt="{{ $featuredArticle->title }}" class="img-fluid rounded-4" style="max-height: 190px;" decoding="async">
                             </div>
                         @endif
                     </div>
@@ -117,7 +143,7 @@
                             <a href="{{ route('blog.show', $article->slug) }}" class="paper-card paper-card-hover p-4 d-flex flex-column h-100 text-decoration-none">
                                 @if($article->cover_url)
                                     <div class="text-center mb-3">
-                                        <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" class="img-fluid rounded-3" style="max-height: 140px;">
+                                        <img src="{{ $article->cover_url }}" alt="{{ $article->title }}" class="img-fluid rounded-3" style="max-height: 140px;" loading="lazy" decoding="async">
                                     </div>
                                 @endif
                                 <span class="badge-editorial align-self-start mb-2">{{ $article->category }}</span>
