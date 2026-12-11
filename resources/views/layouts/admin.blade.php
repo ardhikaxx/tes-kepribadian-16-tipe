@@ -20,14 +20,14 @@
 </head>
 <body>
     <div class="admin-shell">
-        <aside class="admin-sidebar d-none d-lg-flex p-3">
+        <aside class="admin-sidebar admin-sidebar-floating d-none d-lg-flex">
             <x-admin-sidebar />
         </aside>
 
         <!-- Mobile Admin Offcanvas -->
-        <div class="offcanvas offcanvas-start admin-sidebar p-3" tabindex="-1" id="adminMobileSidebar">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="fw-bold text-white">Menu Admin</span>
+        <div class="offcanvas offcanvas-start admin-sidebar admin-sidebar-mobile p-3" tabindex="-1" id="adminMobileSidebar">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-white border-opacity-10">
+                <span class="small fw-bold text-uppercase" style="letter-spacing: 0.06em; color: #EDE8FE;">Menu Admin</span>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
             </div>
             <x-admin-sidebar />
@@ -35,22 +35,24 @@
 
         <div class="admin-main">
             <header class="admin-topbar d-flex align-items-center justify-content-between gap-3">
-                <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-outline-forest btn-sm d-lg-none px-2 py-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" aria-label="Buka menu">
+                <div class="d-flex align-items-center gap-3 min-w-0">
+                    <button class="btn btn-outline-forest btn-sm d-lg-none px-2 py-1 flex-shrink-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" aria-label="Buka menu">
                         <i data-lucide="menu" style="width:18px;height:18px;"></i>
                     </button>
-                    <div>
-                        <div class="small text-secondary">@yield('breadcrumb', 'Panel Administrator')</div>
-                        <h1 class="h5 mb-0 fw-bold">@yield('page_title', 'Dashboard')</h1>
+                    <div class="min-w-0">
+                        <div class="admin-topbar-breadcrumb text-truncate">@yield('breadcrumb', 'Panel Administrator')</div>
+                        <h1 class="h5 mb-0 fw-bold text-truncate">@yield('page_title', 'Dashboard')</h1>
                     </div>
                 </div>
 
-                <div class="d-flex align-items-center gap-2">
-                    <a href="{{ route('home') }}" class="btn btn-outline-forest btn-sm d-none sm-inline-flex d-md-inline-flex" target="_blank">
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <a href="{{ route('home') }}" class="btn btn-outline-forest btn-sm d-none d-md-inline-flex" target="_blank" rel="noopener noreferrer">
                         <i data-lucide="external-link" style="width:15px;height:15px;"></i>
                         <span>Lihat Situs</span>
                     </a>
-                    <span class="small text-secondary d-none d-sm-inline">{{ auth()->user()->name }}</span>
+                    <span class="admin-topbar-user d-none d-sm-inline-flex">
+                        <span>{{ auth()->user()->name }}</span>
+                    </span>
                     <form method="POST" action="{{ route('logout') }}" data-confirm="Apakah Anda yakin ingin keluar dari panel admin?" data-confirm-title="Keluar dari Akun" data-confirm-button="Ya, Keluar">
                         @csrf
                         <button type="submit" class="btn btn-outline-forest btn-sm">
@@ -61,7 +63,7 @@
                 </div>
             </header>
 
-            <main class="p-3 p-md-4 flex-grow-1">
+            <main class="admin-content-body flex-grow-1">
                 @yield('content')
             </main>
         </div>
