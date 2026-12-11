@@ -19,7 +19,8 @@ class PageContentManagementController extends Controller
         $messages = ContactMessage::query()
             ->orderByRaw("CASE WHEN status = 'unread' THEN 0 ELSE 1 END")
             ->orderByDesc('created_at')
-            ->paginate(10);
+            ->paginate(15)
+            ->withQueryString();
 
         return view('admin.pages.index', [
             'pages' => $pages,
