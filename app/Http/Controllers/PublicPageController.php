@@ -99,6 +99,21 @@ class PublicPageController extends Controller
             ->orderBy('id')
             ->get();
 
+        $compatibilities = $type->compatibilities()
+            ->orderBy('id')
+            ->get()
+            ->sortBy(function ($item) use ($type): int {
+                $rank = match ($item->compatibility_level) {
+                    'Sangat Selaras' => $item->partner_type_code === $type->type_code ? 1 : 0,
+                    'Saling Melengkapi' => 2,
+                    'Dinamis & Bertumbuh' => 3,
+                    default => 4,
+                };
+
+                return ($rank * 1000) + $item->id;
+            })
+            ->values();
+
         $relatedTypes = $allTypes
             ->where('family_name', $type->family_name)
             ->where('type_code', '!=', $type->type_code)
@@ -108,6 +123,7 @@ class PublicPageController extends Controller
             'type' => $type,
             'relatedTypes' => $relatedTypes,
             'allTypes' => $allTypes,
+            'compatibilities' => $compatibilities,
         ]);
     }
 
