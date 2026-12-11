@@ -56,7 +56,8 @@ class ReportController extends Controller
             return redirect()->route('tes.analisis', $testSession);
         }
 
-        return $pdfService->download($result);
+        return $pdfService->download($result)
+            ->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     private function authorizeReport(Request $request, TestSession $testSession): void
