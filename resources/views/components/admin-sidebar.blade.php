@@ -12,6 +12,7 @@
                 ['route' => 'admin.admins.index', 'active' => 'admin.admins.*', 'icon' => 'shield-check', 'label' => 'Admin'],
                 ['route' => 'admin.users.index', 'active' => 'admin.users.*', 'icon' => 'users', 'label' => 'Pengguna'],
                 ['route' => 'admin.test-sessions.index', 'active' => 'admin.test-sessions.*', 'icon' => 'activity', 'label' => 'Sesi & Hasil Tes'],
+                ['route' => 'admin.payments.index', 'active' => 'admin.payments.*', 'icon' => 'credit-card', 'label' => 'Pembayaran PDF'],
             ],
         ],
         [
