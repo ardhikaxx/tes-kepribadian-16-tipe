@@ -31,7 +31,7 @@
                         @endif
                     </div>
                     <div class="d-inline-flex flex-wrap align-items-center justify-content-md-end gap-2">
-                        <a href="{{ route('laporan.show', $session) }}" target="_blank" class="btn btn-forest btn-sm">Buka Laporan</a>
+                        <a href="{{ route('admin.test-sessions.report', $session) }}" class="btn btn-forest btn-sm">Buka Laporan</a>
                         <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">Unduh PDF</a>
                     </div>
                 @endif
