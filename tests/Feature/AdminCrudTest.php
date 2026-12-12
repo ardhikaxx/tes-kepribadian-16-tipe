@@ -1,8 +1,12 @@
 <?php
 
 use App\Models\Article;
+use App\Models\PersonalityType;
 use App\Models\QuizQuestion;
+use App\Models\TestResult;
+use App\Models\TestSession;
 use App\Models\User;
+use App\Services\PersonalityReportService;
 use Database\Seeders\DatabaseSeeder;
 
 beforeEach(function () {
@@ -155,4 +159,60 @@ test('all admin tables paginate at 15 items per page with number-only themed pag
         ->and($this->get(route('admin.test-sessions.index'))->assertOk()->viewData('sessions')->perPage())->toBe(15)
         ->and($this->get(route('admin.pages.index'))->assertOk()->viewData('messages')->perPage())->toBe(15)
         ->and($this->get(route('admin.dashboard'))->assertOk()->viewData('latestResults')->perPage())->toBe(15);
+});
+
+test('admin can inspect completed user report inside dedicated admin layout', function () {
+    $member = User::factory()->create(['name' => 'Rafi Akbar']);
+    $session = TestSession::query()->create([
+        'user_id' => $member->id,
+        'preferred_name' => 'Rafi',
+        'gender' => 'Laki-laki',
+        'work_situation' => 'Bekerja penuh waktu',
+        'family_context' => 'Tinggal dengan keluarga',
+        'current_question_index' => 48,
+        'status' => TestSession::STATUS_COMPLETED,
+        'started_at' => now()->subMinutes(10),
+        'completed_at' => now(),
+    ]);
+
+    $type = PersonalityType::query()->where('type_code', 'ENTJ')->firstOrFail();
+    $scoringData = [
+        'axis_percentages' => [
+            'EI' => ['dominant_letter' => 'E', 'dominant_percentage' => 70, 'is_flexible' => false, 'dominant_label' => 'Ekstrovert', 'left_letter' => 'E', 'right_letter' => 'I', 'left_label' => 'Ekstrovert', 'right_label' => 'Introvert', 'left_pct' => 70, 'right_pct' => 30],
+            'SN' => ['dominant_letter' => 'N', 'dominant_percentage' => 65, 'is_flexible' => false, 'dominant_label' => 'Intuition', 'left_letter' => 'S', 'right_letter' => 'N', 'left_label' => 'Sensing', 'right_label' => 'Intuition', 'left_pct' => 35, 'right_pct' => 65],
+            'TF' => ['dominant_letter' => 'T', 'dominant_percentage' => 75, 'is_flexible' => false, 'dominant_label' => 'Thinking', 'left_letter' => 'T', 'right_letter' => 'F', 'left_label' => 'Thinking', 'right_label' => 'Feeling', 'left_pct' => 75, 'right_pct' => 25],
+            'JP' => ['dominant_letter' => 'J', 'dominant_percentage' => 72, 'is_flexible' => false, 'dominant_label' => 'Judging', 'left_letter' => 'J', 'right_letter' => 'P', 'left_label' => 'Judging', 'right_label' => 'Perceiving', 'left_pct' => 72, 'right_pct' => 28],
+        ],
+        'flexible_axes' => [],
+    ];
+    $snapshot = app(PersonalityReportService::class)->buildReportSnapshot($session, $type, $scoringData);
+
+    TestResult::query()->create([
+        'test_session_id' => $session->id,
+        'user_id' => $member->id,
+        'result_type_code' => 'ENTJ',
+        'raw_scores_json' => ['EI' => 10, 'SN' => 8, 'TF' => -12, 'JP' => 9],
+        'axis_values_json' => ['EI' => 'E', 'SN' => 'N', 'TF' => 'T', 'JP' => 'J'],
+        'axis_percentages_json' => $scoringData['axis_percentages'],
+        'flexible_axes_json' => [],
+        'generated_report_snapshot_json' => $snapshot,
+    ]);
+
+    $this->actingAs($member)
+        ->get(route('admin.test-sessions.report', $session))
+        ->assertForbidden();
+
+    $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+    $this->actingAs($admin);
+
+    $this->get(route('admin.test-sessions.show', $session))
+        ->assertOk()
+        ->assertSee('href="'.route('admin.test-sessions.report', $session).'"', false)
+        ->assertDontSee('href="'.route('laporan.show', $session).'"', false);
+
+    $this->get(route('admin.test-sessions.report', $session))
+        ->assertOk()
+        ->assertSee('admin-sidebar-floating', false)
+        ->assertSee('Inspeksi Laporan 22 Bagian')
+        ->assertSee('Rencana Aksi 30 Hari');
 });
