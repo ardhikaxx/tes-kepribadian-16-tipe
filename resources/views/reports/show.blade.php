@@ -27,10 +27,17 @@
                         <i data-lucide="image" style="width:15px;height:15px;"></i>
                         <span>Card 4:5</span>
                     </a>
-                    <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-hero-white btn-sm">
-                        <i data-lucide="download" style="width:16px;height:16px;"></i>
-                        <span>Unduh Laporan PDF</span>
-                    </a>
+                    @if($hasPaidPdfAccess)
+                        <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-hero-white btn-sm">
+                            <i data-lucide="download" style="width:16px;height:16px;"></i>
+                            <span>Unduh Laporan PDF</span>
+                        </a>
+                    @else
+                        <a href="{{ route('laporan.pembayaran.show', $session) }}" class="btn btn-hero-white btn-sm">
+                            <i data-lucide="lock" style="width:16px;height:16px;"></i>
+                            <span>Unduh Laporan PDF &middot; Rp {{ number_format($pdfPrice, 0, ',', '.') }}</span>
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>
@@ -125,10 +132,17 @@
                                 <span>Bab Sebelumnya</span>
                             </button>
 
-                            <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">
-                                <i data-lucide="download" style="width:15px;height:15px;"></i>
-                                <span>Unduh PDF 22 Halaman</span>
-                            </a>
+                            @if($hasPaidPdfAccess)
+                                <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">
+                                    <i data-lucide="download" style="width:15px;height:15px;"></i>
+                                    <span>Unduh PDF 22 Halaman</span>
+                                </a>
+                            @else
+                                <a href="{{ route('laporan.pembayaran.show', $session) }}" class="btn btn-peach btn-sm">
+                                    <i data-lucide="lock" style="width:15px;height:15px;"></i>
+                                    <span>Unduh PDF 22 Halaman &middot; Rp {{ number_format($pdfPrice, 0, ',', '.') }}</span>
+                                </a>
+                            @endif
 
                             <button type="button" id="reportNextBtn" class="btn btn-forest btn-sm">
                                 <span>Bab Berikutnya</span>
