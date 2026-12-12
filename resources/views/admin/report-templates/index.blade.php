@@ -5,10 +5,7 @@
 @section('page_title', 'Manajemen Template 22 Bagian Laporan')
 
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div class="small text-secondary">
-            Placeholder tersedia: <code>@{{preferred_name}}</code>, <code>@{{type_code}}</code>, <code>@{{nickname}}</code>, <code>@{{EI_percentage}}</code>, <code>@{{SN_percentage}}</code>, <code>@{{TF_percentage}}</code>, <code>@{{JP_percentage}}</code>, <code>@{{work_situation}}</code>, <code>@{{family_context}}</code>.
-        </div>
+    <div class="d-flex justify-content-end mb-3">
         <button type="button" class="btn btn-forest btn-sm" data-bs-toggle="modal" data-bs-target="#createTemplateModal">
             <i data-lucide="plus" style="width:16px;height:16px;"></i>
             <span>Tambah Override Tipe</span>
