@@ -52,7 +52,7 @@
                                 <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                     <a href="{{ route('admin.test-sessions.show', $s) }}" class="btn btn-outline-forest btn-sm">Inspeksi</a>
                                     @if($s->isCompleted())
-                                        <a href="{{ route('laporan.show', $s) }}" target="_blank" class="btn btn-forest btn-sm">Laporan</a>
+                                        <a href="{{ route('admin.test-sessions.report', $s) }}" class="btn btn-forest btn-sm">Laporan</a>
                                     @endif
                                 </div>
                             </td>
