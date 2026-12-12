@@ -54,6 +54,7 @@ class TestSessionManagementController extends Controller
         $testSession->load([
             'user',
             'result.personalityType',
+            'paidReportPayment',
         ]);
 
         $totalTimeMs = (int) $testSession->answers()->sum('time_spent_ms');
