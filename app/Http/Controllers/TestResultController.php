@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\TestSession;
+use App\Services\DokuPaymentService;
 use App\Services\StoryCardService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,7 +12,7 @@ use Illuminate\View\View;
 
 class TestResultController extends Controller
 {
-    public function show(Request $request, TestSession $testSession): View|RedirectResponse
+    public function show(Request $request, TestSession $testSession, DokuPaymentService $doku): View|RedirectResponse
     {
         $this->authorizeResult($request, $testSession);
 
@@ -19,7 +20,7 @@ class TestResultController extends Controller
             return redirect()->route('tes.quiz', $testSession);
         }
 
-        $testSession->loadMissing(['result.personalityType', 'user']);
+        $testSession->loadMissing(['result.personalityType', 'user', 'paidReportPayment']);
         $result = $testSession->result;
 
         if (! $result) {
@@ -37,6 +38,8 @@ class TestResultController extends Controller
             'axes' => $result->axis_percentages_json ?? [],
             'flexibleAxes' => $result->flexible_axes_json ?? [],
             'preferredName' => $snapshot['preferred_name'] ?? $testSession->preferred_name ?? $testSession->user?->name ?? 'Sahabat',
+            'hasPaidPdfAccess' => $testSession->hasPaidPdfAccess(),
+            'pdfPrice' => $doku->pdfPrice(),
         ]);
     }
 
