@@ -72,6 +72,33 @@ class TestSession extends Model
         return $this->hasOne(TestResult::class);
     }
 
+    public function payments(): HasMany
+    {
+        return $this->hasMany(ReportPayment::class);
+    }
+
+    public function paidReportPayment(): HasOne
+    {
+        return $this->hasOne(ReportPayment::class)->where('status', ReportPayment::STATUS_PAID);
+    }
+
+    public function hasPaidPdfAccess(): bool
+    {
+        if ($this->relationLoaded('paidReportPayment')) {
+            return $this->getRelation('paidReportPayment') !== null;
+        }
+
+        if ($this->relationLoaded('payments')) {
+            return $this->payments->contains(
+                fn (ReportPayment $payment): bool => $payment->isPaid()
+            );
+        }
+
+        return $this->payments()
+            ->where('status', ReportPayment::STATUS_PAID)
+            ->exists();
+    }
+
     public function isCompleted(): bool
     {
         return $this->status === self::STATUS_COMPLETED;
