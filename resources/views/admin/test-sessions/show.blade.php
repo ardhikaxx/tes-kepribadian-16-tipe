@@ -22,12 +22,12 @@
             </div>
             <div class="col-md-4 text-md-end">
                 @if($session->result)
-                    <div class="mb-2 d-flex flex-wrap justify-content-md-end gap-2">
+                    <div class="mb-2 d-flex flex-wrap align-items-center justify-content-md-end gap-2">
                         <span class="badge-editorial fs-6">{{ $session->result->result_type_code }} · {{ $session->result->personalityType?->nickname }}</span>
                         @if($session->hasPaidPdfAccess())
-                            <span class="badge rounded-pill px-3 py-2" style="background-color: var(--mint-soft); color: var(--ink);">PDF Lunas</span>
+                            <span class="badge-editorial" style="background-color: var(--mint-soft); color: var(--ink); border-color: rgba(46, 196, 182, 0.45);">PDF Lunas</span>
                         @else
-                            <span class="badge rounded-pill px-3 py-2" style="background-color: var(--sunshine-soft); color: var(--ink);">PDF Belum Dibayar</span>
+                            <span class="badge-editorial" style="background-color: var(--sunshine-soft); color: var(--ink); border-color: rgba(255, 201, 60, 0.55);">PDF Belum Dibayar</span>
                         @endif
                     </div>
                     <div class="d-inline-flex flex-wrap align-items-center justify-content-md-end gap-2">
