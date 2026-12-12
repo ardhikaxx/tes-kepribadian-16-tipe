@@ -1246,9 +1246,12 @@ a:hover {
 }
 
 .admin-sidebar-floating {
-    position: sticky;
+    position: fixed;
     top: 1rem;
+    left: 1.25rem;
+    width: 274px;
     height: calc(100vh - 2rem);
+    z-index: 1020;
     padding: 1.15rem;
     border-radius: 24px;
     border: 1.5px solid rgba(255, 255, 255, 0.08);
@@ -1440,6 +1443,12 @@ a:hover {
 
 .admin-content-body {
     padding: 0;
+}
+
+@media (min-width: 992px) {
+    .admin-main {
+        margin-left: calc(274px + 1.25rem);
+    }
 }
 
 @media (max-width: 991.98px) {
