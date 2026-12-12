@@ -1236,6 +1236,20 @@ a:hover {
     background-color: var(--bg-cream);
 }
 
+.admin-shell,
+.admin-shell *,
+.admin-shell *::before,
+.admin-shell *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.admin-shell .btn:hover,
+.admin-shell .btn:focus,
+.admin-shell .paper-card-hover:hover {
+    transform: none !important;
+}
+
 .admin-shell::before {
     content: '';
     position: fixed;
