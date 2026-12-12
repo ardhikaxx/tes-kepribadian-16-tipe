@@ -45,6 +45,11 @@ class User extends Authenticatable
         return $this->hasMany(TestResult::class);
     }
 
+    public function reportPayments(): HasMany
+    {
+        return $this->hasMany(ReportPayment::class);
+    }
+
     public function articles(): HasMany
     {
         return $this->hasMany(Article::class, 'author_id');
