@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\TestSession;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -73,6 +74,35 @@ class TestSessionManagementController extends Controller
             'answers' => $answers,
             'totalAnswers' => $totalAnswers,
             'totalTimeMs' => $totalTimeMs,
+        ]);
+    }
+
+    public function report(TestSession $testSession): View|RedirectResponse
+    {
+        $testSession->load([
+            'user',
+            'result.personalityType',
+            'paidReportPayment',
+        ]);
+
+        $result = $testSession->result;
+        if (! $testSession->isCompleted() || ! $result) {
+            return redirect()->route('admin.test-sessions.show', $testSession)
+                ->with('swal_warning', 'Sesi tes ini belum selesai atau belum memiliki hasil laporan.');
+        }
+
+        $snapshot = $result->generated_report_snapshot_json;
+
+        return view('admin.test-sessions.report', [
+            'session' => $testSession,
+            'result' => $result,
+            'type' => $result->personalityType,
+            'snapshot' => $snapshot,
+            'sections' => $snapshot['sections'] ?? [],
+            'compatibilityMatrix' => $snapshot['compatibility_matrix'] ?? [],
+            'axes' => $result->axis_percentages_json ?? [],
+            'flexibleAxes' => $result->flexible_axes_json ?? [],
+            'preferredName' => $snapshot['preferred_name'] ?? $testSession->preferred_name ?? $testSession->user?->name ?? 'Peserta',
         ]);
     }
 }
