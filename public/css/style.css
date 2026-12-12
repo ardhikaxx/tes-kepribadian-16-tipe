@@ -1236,6 +1236,18 @@ a:hover {
     background-color: var(--bg-cream);
 }
 
+.admin-shell::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.25rem;
+    background-color: var(--bg-cream);
+    z-index: 1010;
+    pointer-events: none;
+}
+
 .admin-sidebar {
     width: 274px;
     flex-shrink: 0;
@@ -1417,6 +1429,11 @@ a:hover {
 }
 
 .admin-topbar {
+    position: fixed;
+    top: 1rem;
+    left: calc(2.5rem + 274px);
+    right: 1.25rem;
+    z-index: 1015;
     background-color: var(--surface-paper);
     border: 1.5px solid var(--border-subtle);
     border-radius: 20px;
@@ -1448,6 +1465,7 @@ a:hover {
 @media (min-width: 992px) {
     .admin-main {
         margin-left: calc(274px + 1.25rem);
+        padding-top: 5.75rem;
     }
 }
 
@@ -1459,9 +1477,13 @@ a:hover {
 
     .admin-main {
         gap: 0.95rem;
+        padding-top: 5.15rem;
     }
 
     .admin-topbar {
+        top: 0.75rem;
+        left: 0.75rem;
+        right: 0.75rem;
         padding: 0.75rem 1rem;
         border-radius: 16px;
     }
