@@ -210,6 +210,11 @@ test('admin can inspect completed user report inside dedicated admin layout', fu
         ->assertSee('href="'.route('admin.test-sessions.report', $session).'"', false)
         ->assertDontSee('href="'.route('laporan.show', $session).'"', false);
 
+    $this->get(route('admin.users.show', $member))
+        ->assertOk()
+        ->assertSee('href="'.route('admin.test-sessions.report', $session).'"', false)
+        ->assertDontSee('href="'.route('laporan.show', $session).'"', false);
+
     $this->get(route('admin.test-sessions.report', $session))
         ->assertOk()
         ->assertSee('admin-sidebar-floating', false)
