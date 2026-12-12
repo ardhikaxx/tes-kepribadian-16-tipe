@@ -82,21 +82,25 @@ test('admin can manage questions, articles, settings, and compatibility', functi
     // Admin modules all return 200 OK
     foreach ([
         route('admin.users.index'),
-        route('admin.types.index'),
         route('admin.compatibility.index'),
-        route('admin.report-templates.index'),
         route('admin.test-sessions.index'),
+        route('admin.payments.index'),
         route('admin.settings.index'),
         route('admin.pages.index'),
     ] as $url) {
         $this->get($url)->assertOk();
     }
 
+    $this->get('/admin/types')->assertNotFound();
+    $this->get('/admin/report-templates')->assertNotFound();
+
     // Polished modal dialogs render cleanly on all modal-based admin pages
     $this->get(route('admin.admins.index'))
         ->assertOk()
         ->assertSee('tk-admin-modal-content', false)
-        ->assertSee('id="createAdminModal"', false);
+        ->assertSee('id="createAdminModal"', false)
+        ->assertDontSee('16 Tipe Kepribadian')
+        ->assertDontSee('Template 22 Bab');
 
     $this->get(route('admin.questions.index'))
         ->assertOk()
@@ -107,12 +111,6 @@ test('admin can manage questions, articles, settings, and compatibility', functi
         ->assertOk()
         ->assertSee('tk-admin-modal-content', false)
         ->assertSee('Edit Kecocokan INTJ', false);
-
-    $this->get(route('admin.report-templates.index'))
-        ->assertOk()
-        ->assertSee('tk-admin-modal-content', false)
-        ->assertSee('id="createTemplateModal"', false)
-        ->assertDontSee('Placeholder tersedia:');
 });
 
 test('all admin tables paginate at 15 items per page with number-only themed pagination', function () {
@@ -141,19 +139,6 @@ test('all admin tables paginate at 15 items per page with number-only themed pag
         ->assertOk();
 
     expect($compatPage2->viewData('compatibilities')->count())->toBe(1);
-
-    // 22 ALL report templates -> 15 on page 1, 7 on page 2
-    $templatesPage1 = $this->get(route('admin.report-templates.index'))
-        ->assertOk()
-        ->assertSee('tk-pagination-numbers', false);
-
-    expect($templatesPage1->viewData('templates')->count())->toBe(15)
-        ->and($templatesPage1->viewData('templates')->perPage())->toBe(15);
-
-    $templatesPage2 = $this->get(route('admin.report-templates.index', ['page' => 2]))
-        ->assertOk();
-
-    expect($templatesPage2->viewData('templates')->count())->toBe(7);
 
     // Users, admins, articles, sessions, and messages all use perPage = 15
     expect($this->get(route('admin.users.index'))->assertOk()->viewData('users')->perPage())->toBe(15)
