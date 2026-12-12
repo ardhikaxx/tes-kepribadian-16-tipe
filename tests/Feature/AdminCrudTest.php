@@ -111,7 +111,8 @@ test('admin can manage questions, articles, settings, and compatibility', functi
     $this->get(route('admin.report-templates.index'))
         ->assertOk()
         ->assertSee('tk-admin-modal-content', false)
-        ->assertSee('id="createTemplateModal"', false);
+        ->assertSee('id="createTemplateModal"', false)
+        ->assertDontSee('Placeholder tersedia:');
 });
 
 test('all admin tables paginate at 15 items per page with number-only themed pagination', function () {
