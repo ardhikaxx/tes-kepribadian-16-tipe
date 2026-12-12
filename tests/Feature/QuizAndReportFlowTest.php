@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\QuizQuestion;
+use App\Models\ReportPayment;
 use App\Models\ReportSectionTemplate;
 use App\Models\TestResult;
 use App\Models\TestSession;
@@ -139,7 +140,21 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
         ->assertSee('Cara Kerja Sistem 16 Tipe')
         ->assertDontSee('Judul Baru Setelah Selesai');
 
-    // PDF Download
+    // PDF Download requires payment before unlocking
+    $this->get(route('laporan.pdf', $session))
+        ->assertRedirect(route('laporan.pembayaran.show', $session));
+
+    ReportPayment::query()->create([
+        'user_id' => $user->id,
+        'test_session_id' => $session->id,
+        'invoice_number' => 'TKPDF-TEST-0001',
+        'amount' => 189000,
+        'currency' => 'IDR',
+        'status' => ReportPayment::STATUS_PAID,
+        'payment_channel' => 'QRIS',
+        'paid_at' => now(),
+    ]);
+
     $pdfResponse = $this->get(route('laporan.pdf', $session));
     $pdfResponse->assertOk()
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
