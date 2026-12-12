@@ -27,10 +27,17 @@
                     <i data-lucide="share-2" style="width:17px;height:17px;"></i>
                     <span>Unduh Kartu Story WA / IG</span>
                 </a>
-                <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach">
-                    <i data-lucide="download" style="width:17px;height:17px;"></i>
-                    <span>Unduh Laporan PDF</span>
-                </a>
+                @if($hasPaidPdfAccess)
+                    <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach">
+                        <i data-lucide="download" style="width:17px;height:17px;"></i>
+                        <span>Unduh Laporan PDF</span>
+                    </a>
+                @else
+                    <a href="{{ route('laporan.pembayaran.show', $session) }}" class="btn btn-peach">
+                        <i data-lucide="lock" style="width:17px;height:17px;"></i>
+                        <span>Unduh Laporan PDF &middot; Rp {{ number_format($pdfPrice, 0, ',', '.') }}</span>
+                    </a>
+                @endif
             </div>
         </div>
         <div class="tk-hero-bottom-overlay" aria-hidden="true"></div>
