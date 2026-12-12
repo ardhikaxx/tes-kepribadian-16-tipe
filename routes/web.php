@@ -149,6 +149,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth.user', 'admin'])->grou
     // Test Sessions Monitoring & Payments
     Route::get('/test-sessions', [TestSessionManagementController::class, 'index'])->name('test-sessions.index');
     Route::get('/test-sessions/{testSession}', [TestSessionManagementController::class, 'show'])->name('test-sessions.show');
+    Route::get('/test-sessions/{testSession}/report', [TestSessionManagementController::class, 'report'])->name('test-sessions.report');
     Route::get('/payments', [PaymentManagementController::class, 'index'])->name('payments.index');
 
     // Settings
