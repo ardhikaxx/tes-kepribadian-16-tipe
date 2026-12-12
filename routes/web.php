@@ -6,9 +6,7 @@ use App\Http\Controllers\Admin\ArticleManagementController;
 use App\Http\Controllers\Admin\CompatibilityManagementController;
 use App\Http\Controllers\Admin\PageContentManagementController;
 use App\Http\Controllers\Admin\PaymentManagementController;
-use App\Http\Controllers\Admin\PersonalityTypeManagementController;
 use App\Http\Controllers\Admin\QuestionManagementController;
-use App\Http\Controllers\Admin\ReportTemplateManagementController;
 use App\Http\Controllers\Admin\SettingManagementController;
 use App\Http\Controllers\Admin\TestSessionManagementController;
 use App\Http\Controllers\Admin\UserManagementController;
@@ -122,20 +120,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth.user', 'admin'])->grou
     Route::patch('/questions/{question}/toggle', [QuestionManagementController::class, 'toggleActive'])->name('questions.toggle');
     Route::delete('/questions/{question}', [QuestionManagementController::class, 'destroy'])->name('questions.destroy');
 
-    // 16 Personality Types
-    Route::get('/types', [PersonalityTypeManagementController::class, 'index'])->name('types.index');
-    Route::get('/types/{personalityType:type_code}/edit', [PersonalityTypeManagementController::class, 'edit'])->name('types.edit');
-    Route::put('/types/{personalityType:type_code}', [PersonalityTypeManagementController::class, 'update'])->name('types.update');
-
     // Compatibility Matrix 16x16
     Route::get('/compatibility', [CompatibilityManagementController::class, 'index'])->name('compatibility.index');
     Route::put('/compatibility/{compatibility}', [CompatibilityManagementController::class, 'update'])->name('compatibility.update');
-
-    // 22 Report Section Templates
-    Route::get('/report-templates', [ReportTemplateManagementController::class, 'index'])->name('report-templates.index');
-    Route::post('/report-templates', [ReportTemplateManagementController::class, 'store'])->name('report-templates.store');
-    Route::put('/report-templates/{reportTemplate}', [ReportTemplateManagementController::class, 'update'])->name('report-templates.update');
-    Route::delete('/report-templates/{reportTemplate}', [ReportTemplateManagementController::class, 'destroy'])->name('report-templates.destroy');
 
     // Articles / Journal
     Route::get('/articles', [ArticleManagementController::class, 'index'])->name('articles.index');
