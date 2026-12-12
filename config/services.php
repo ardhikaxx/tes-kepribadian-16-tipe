@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'doku' => [
+        'client_id' => env('DOKU_CLIENT_ID', ''),
+        'secret_key' => env('DOKU_SECRET_KEY', ''),
+        'is_production' => filter_var(env('DOKU_IS_PRODUCTION', false), FILTER_VALIDATE_BOOLEAN),
+        'payment_due_minutes' => (int) env('DOKU_PAYMENT_DUE_MINUTES', 60),
+        'pdf_price' => (int) env('DOKU_PDF_PRICE', 189000),
+        'ca_bundle' => env('DOKU_CA_BUNDLE'),
+    ],
+
 ];
