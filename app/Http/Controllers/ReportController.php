@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\TestSession;
+use App\Services\DokuPaymentService;
 use App\Services\ReportPdfService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,7 +12,7 @@ use Illuminate\View\View;
 
 class ReportController extends Controller
 {
-    public function show(Request $request, TestSession $testSession): View|RedirectResponse
+    public function show(Request $request, TestSession $testSession, DokuPaymentService $doku): View|RedirectResponse
     {
         $this->authorizeReport($request, $testSession);
 
@@ -19,7 +20,7 @@ class ReportController extends Controller
             return redirect()->route('tes.quiz', $testSession);
         }
 
-        $testSession->loadMissing(['result.personalityType', 'user']);
+        $testSession->loadMissing(['result.personalityType', 'user', 'paidReportPayment']);
         $result = $testSession->result;
 
         if (! $result) {
@@ -38,10 +39,12 @@ class ReportController extends Controller
             'axes' => $result->axis_percentages_json ?? [],
             'flexibleAxes' => $result->flexible_axes_json ?? [],
             'preferredName' => $snapshot['preferred_name'] ?? $testSession->preferred_name ?? $testSession->user?->name ?? 'Sahabat',
+            'hasPaidPdfAccess' => $testSession->hasPaidPdfAccess(),
+            'pdfPrice' => $doku->pdfPrice(),
         ]);
     }
 
-    public function downloadPdf(Request $request, TestSession $testSession, ReportPdfService $pdfService): Response|RedirectResponse
+    public function downloadPdf(Request $request, TestSession $testSession, ReportPdfService $pdfService, DokuPaymentService $doku): Response|RedirectResponse
     {
         $this->authorizeReport($request, $testSession);
 
@@ -49,11 +52,16 @@ class ReportController extends Controller
             return redirect()->route('tes.quiz', $testSession);
         }
 
-        $testSession->loadMissing(['result.personalityType', 'user']);
+        $testSession->loadMissing(['result.personalityType', 'user', 'paidReportPayment']);
         $result = $testSession->result;
 
         if (! $result) {
             return redirect()->route('tes.analisis', $testSession);
+        }
+
+        if (! $request->user()?->isAdmin() && ! $testSession->hasPaidPdfAccess()) {
+            return redirect()->route('laporan.pembayaran.show', $testSession)
+                ->with('swal_info', 'Silakan selesaikan pembayaran Rp '.number_format($doku->pdfPrice(), 0, ',', '.').' untuk mengunduh laporan PDF.');
         }
 
         return $pdfService->download($result)
