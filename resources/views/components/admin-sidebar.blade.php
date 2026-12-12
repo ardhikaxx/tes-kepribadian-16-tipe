@@ -19,9 +19,7 @@
             'label' => 'Asesmen & Konten',
             'items' => [
                 ['route' => 'admin.questions.index', 'active' => 'admin.questions.*', 'icon' => 'list-checks', 'label' => 'Soal Tes (48)'],
-                ['route' => 'admin.types.index', 'active' => 'admin.types.*', 'icon' => 'sparkles', 'label' => '16 Tipe Kepribadian'],
                 ['route' => 'admin.compatibility.index', 'active' => 'admin.compatibility.*', 'icon' => 'git-compare', 'label' => 'Compatibility Matrix'],
-                ['route' => 'admin.report-templates.index', 'active' => 'admin.report-templates.*', 'icon' => 'book-open', 'label' => 'Template 22 Bab'],
                 ['route' => 'admin.articles.index', 'active' => 'admin.articles.*', 'icon' => 'newspaper', 'label' => 'Artikel Jurnal'],
             ],
         ],
