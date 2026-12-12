@@ -21,7 +21,9 @@ test('admin can view dashboard and manage admins with self-protection', function
         ->assertOk()
         ->assertSee('Distribusi 16 Tipe Kepribadian')
         ->assertSee('admin-sidebar-floating', false)
-        ->assertSee('Asesmen &amp; Konten', false);
+        ->assertSee('Asesmen &amp; Konten', false)
+        ->assertDontSee('gsap-animations.js', false)
+        ->assertDontSee('gsap.min.js', false);
     $this->get(route('admin.admins.index'))->assertOk();
 
     // Cannot delete or deactivate self
