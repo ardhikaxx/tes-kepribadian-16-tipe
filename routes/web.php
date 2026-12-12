@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\ArticleManagementController;
 use App\Http\Controllers\Admin\CompatibilityManagementController;
 use App\Http\Controllers\Admin\PageContentManagementController;
+use App\Http\Controllers\Admin\PaymentManagementController;
 use App\Http\Controllers\Admin\PersonalityTypeManagementController;
 use App\Http\Controllers\Admin\QuestionManagementController;
 use App\Http\Controllers\Admin\ReportTemplateManagementController;
@@ -14,9 +15,11 @@ use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DokuWebhookController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportPaymentController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TestResultController;
 use App\Http\Controllers\TestSessionController;
@@ -82,7 +85,18 @@ Route::middleware('auth.user')->group(function (): void {
     Route::get('/hasil/{testSession}/story', [TestResultController::class, 'storyCard'])->name('hasil.story');
     Route::get('/laporan/{testSession}', [ReportController::class, 'show'])->name('laporan.show');
     Route::get('/laporan/{testSession}/pdf', [ReportController::class, 'downloadPdf'])->name('laporan.pdf');
+    Route::get('/laporan/{testSession}/pembayaran', [ReportPaymentController::class, 'show'])->name('laporan.pembayaran.show');
+    Route::post('/laporan/{testSession}/pembayaran/checkout', [ReportPaymentController::class, 'checkout'])
+        ->middleware('throttle:payment-checkout')
+        ->name('laporan.pembayaran.checkout');
+    Route::get('/laporan/{testSession}/pembayaran/selesai', [ReportPaymentController::class, 'callbackReturn'])->name('laporan.pembayaran.selesai');
+    Route::post('/laporan/{testSession}/pembayaran/cek-status', [ReportPaymentController::class, 'checkStatus'])
+        ->middleware('throttle:payment-checkout')
+        ->name('laporan.pembayaran.cek');
 });
+
+// Payment Gateway Webhook (DOKU HTTP Notification)
+Route::post('/webhooks/doku', DokuWebhookController::class)->name('webhooks.doku');
 
 // Admin Panel
 Route::prefix('admin')->name('admin.')->middleware(['auth.user', 'admin'])->group(function (): void {
@@ -132,9 +146,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth.user', 'admin'])->grou
     Route::patch('/articles/{article:id}/toggle', [ArticleManagementController::class, 'togglePublish'])->name('articles.toggle');
     Route::delete('/articles/{article:id}', [ArticleManagementController::class, 'destroy'])->name('articles.destroy');
 
-    // Test Sessions Monitoring
+    // Test Sessions Monitoring & Payments
     Route::get('/test-sessions', [TestSessionManagementController::class, 'index'])->name('test-sessions.index');
     Route::get('/test-sessions/{testSession}', [TestSessionManagementController::class, 'show'])->name('test-sessions.show');
+    Route::get('/payments', [PaymentManagementController::class, 'index'])->name('payments.index');
 
     // Settings
     Route::get('/settings', [SettingManagementController::class, 'index'])->name('settings.index');
