@@ -54,6 +54,15 @@ Route::post('/daftar', [AuthController::class, 'register'])
     ->middleware('throttle:register')
     ->name('register.store');
 
+Route::get('/lupa-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+Route::post('/lupa-password', [AuthController::class, 'verifyForgotPasswordEmail'])
+    ->middleware('throttle:forgot-password')
+    ->name('password.verify-email');
+Route::get('/reset-password', [AuthController::class, 'showResetPassword'])->name('password.reset.form');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    ->middleware('throttle:forgot-password')
+    ->name('password.update');
+
 Route::post('/keluar', [AuthController::class, 'logout'])
     ->middleware('auth.user')
     ->name('logout');
