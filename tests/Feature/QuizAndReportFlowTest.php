@@ -127,7 +127,12 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
     $this->get(route('laporan.show', $session))
         ->assertOk()
         ->assertSee('Rencana Aksi 30 Hari')
-        ->assertSee('Bekerja penuh waktu');
+        ->assertSee('Bekerja penuh waktu')
+        ->assertSee('data-report-protection="active"', false)
+        ->assertSee('tk-report-protected-zone', false)
+        ->assertSee('id="reportPrivacyShield"', false)
+        ->assertSee('id="reportPrintBlockedNotice"', false)
+        ->assertSee('report-protection.js', false);
 
     // Snapshot remains immutable even if admin modifies a template later
     ReportSectionTemplate::query()
@@ -204,4 +209,31 @@ test('restarting test does not delete previously completed test history', functi
 
     expect(TestSession::query()->where('id', $completedSession->id)->exists())->toBeTrue()
         ->and(TestSession::query()->where('id', $inProgressSession->id)->exists())->toBeFalse();
+});
+
+test('admin report inspection page does not load user anti-capture lock', function () {
+    $user = User::factory()->create(['name' => 'Rafi Pratama']);
+    $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+    $this->actingAs($user);
+    $this->get('/tes')->assertRedirect();
+    $session = TestSession::query()->where('user_id', $user->id)->firstOrFail();
+
+    $questions = QuizQuestion::query()->active()->ordered()->get();
+    foreach ($questions as $index => $q) {
+        $this->postJson(route('tes.answer', $session), [
+            'question_id' => $q->id,
+            'answer_value' => 4,
+            'time_spent_ms' => 500,
+            'question_index' => $index,
+        ])->assertOk();
+    }
+
+    $this->postJson(route('tes.analisis.proses', $session))->assertOk();
+
+    $this->actingAs($admin)
+        ->get(route('admin.test-sessions.report', $session))
+        ->assertOk()
+        ->assertDontSee('data-report-protection="active"', false)
+        ->assertDontSee('report-protection.js', false);
 });
