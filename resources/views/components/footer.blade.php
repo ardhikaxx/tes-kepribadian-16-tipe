@@ -44,9 +44,8 @@
                 </ul>
             </div>
         </div>
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 small text-secondary">
+        <div class="d-flex flex-column flex-md-row justify-content-center justify-content-md-start align-items-center gap-2 pt-3 small text-secondary">
             <span>&copy; {{ date('Y') }} <span class="tk-brand-font" style="font-size: 1.05em;">{{ $siteName }}</span> &times; <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" class="text-secondary fw-semibold">P2JAPSI</a>.</span>
-            <span>Disusun dengan pendekatan editorial berbahasa Indonesia.</span>
         </div>
     </div>
 </footer>
