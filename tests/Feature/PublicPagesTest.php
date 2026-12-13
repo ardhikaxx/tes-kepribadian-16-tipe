@@ -39,7 +39,8 @@ test('all public editorial pages render cleanly', function () {
         ->assertSee('Rencana Aksi 30 Hari')
         ->assertDontSee('PDF Gratis')
         ->assertDontSee('100% Gratis')
-        ->assertDontSee('100% gratis selamanya');
+        ->assertDontSee('100% gratis selamanya')
+        ->assertDontSee('Disusun dengan pendekatan editorial berbahasa Indonesia.');
     $this->get('/16-tipe-kepribadian')->assertOk()->assertSee('Coba Pertanyaan Pertama');
     $this->get('/tipe/INTJ')->assertOk()->assertSee('Perancang Strategis');
     $this->get('/tipe/enfp')->assertOk()->assertSee('Pemantik Inspirasi');
