@@ -2972,3 +2972,160 @@ html.tk-is-entering .tk-curtain-crest {
         font-size: 0.84rem;
     }
 }
+
+/* ==========================================================================
+   22-Section Report Anti-Copy, Anti-Select, Anti-Screenshot & Anti-Sharescreen
+   ========================================================================== */
+.tk-report-protected-zone,
+.tk-report-protected-zone * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-user-drag: none !important;
+}
+
+.tk-report-protected-zone img {
+    pointer-events: none;
+}
+
+.tk-report-reader-surface {
+    position: relative;
+    overflow: hidden;
+}
+
+.tk-report-watermark-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: space-around;
+    gap: 4.5rem 2rem;
+    padding: 2rem 1rem;
+    opacity: 0.045;
+}
+
+.tk-report-watermark-item {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-align: center;
+    transform: rotate(-24deg);
+    white-space: nowrap;
+}
+
+.tk-report-reader-content {
+    position: relative;
+    z-index: 2;
+}
+
+body.tk-report-obscured .tk-report-protected-zone {
+    filter: blur(24px) !important;
+    opacity: 0.03 !important;
+    pointer-events: none !important;
+    transition: none !important;
+}
+
+.tk-report-privacy-shield {
+    position: fixed;
+    inset: 0;
+    z-index: 1045;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: rgba(31, 27, 58, 0.94);
+    backdrop-filter: blur(10px);
+}
+
+body.tk-report-obscured .tk-report-privacy-shield {
+    display: flex;
+}
+
+.tk-report-privacy-card {
+    max-width: 460px;
+    width: 100%;
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 24px 50px rgba(31, 27, 58, 0.25);
+}
+
+.tk-report-privacy-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.tk-swal-delay-box {
+    margin-top: 0.9rem;
+    padding: 0.78rem 0.95rem;
+    border-radius: 12px;
+    background-color: var(--violet-soft);
+    border: 1px solid rgba(108, 76, 241, 0.25);
+    color: var(--violet-dark);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.tk-swal-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.4rem;
+    padding: 0.28rem 0.85rem;
+    border-radius: 999px;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.tk-swal-report-progress {
+    background-color: var(--violet) !important;
+}
+
+.tk-report-print-notice {
+    display: none;
+}
+
+@media print {
+    body.tk-report-protected header,
+    body.tk-report-protected footer,
+    body.tk-report-protected .tk-report-protected-zone,
+    body.tk-report-protected .tk-report-privacy-shield,
+    body.tk-report-protected .tk-back-to-top,
+    body.tk-report-protected .tk-page-curtain,
+    body.tk-report-protected .tk-page-progress,
+    body.tk-report-protected .tk-cursor-dot,
+    body.tk-report-protected .tk-cursor-ring,
+    body.tk-report-protected .swal2-container {
+        display: none !important;
+    }
+
+    body.tk-report-protected #reportPrintBlockedNotice {
+        display: flex !important;
+        min-height: 90vh;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        color: #1F1B3A;
+    }
+}
