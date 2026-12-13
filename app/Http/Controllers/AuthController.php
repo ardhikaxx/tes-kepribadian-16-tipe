@@ -2,24 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Auth\ForgotPasswordEmailRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
+use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
 {
+    private const PASSWORD_RESET_SESSION_KEY = 'password_reset_verified';
+
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return Auth::user()->isAdmin()
-                ? redirect()->route('admin.dashboard')
-                : redirect()->route('dashboard');
+            return $this->redirectAuthenticatedUser();
         }
 
         return view('auth.login');
@@ -83,9 +86,7 @@ class AuthController extends Controller
     public function showRegister(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return Auth::user()->isAdmin()
-                ? redirect()->route('admin.dashboard')
-                : redirect()->route('dashboard');
+            return $this->redirectAuthenticatedUser();
         }
 
         return view('auth.register');
@@ -113,6 +114,109 @@ class AuthController extends Controller
             ->with('swal_success', "Akun berhasil dibuat! Selamat datang di TipeKamu, {$user->name}.");
     }
 
+    public function showForgotPassword(): View|RedirectResponse
+    {
+        if (Auth::check()) {
+            return $this->redirectAuthenticatedUser();
+        }
+
+        return view('auth.forgot-password');
+    }
+
+    public function verifyForgotPasswordEmail(ForgotPasswordEmailRequest $request): RedirectResponse
+    {
+        if (Auth::check()) {
+            return $this->redirectAuthenticatedUser();
+        }
+
+        $email = $request->validated('email');
+        $user = User::query()->where('email', $email)->first();
+
+        if (! $user) {
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors([
+                    'email' => 'Email tidak terdaftar dalam sistem kami.',
+                ])
+                ->with('swal_error', 'Email tidak ditemukan dalam sistem kami. Pastikan alamat email yang Anda masukkan sudah benar.');
+        }
+
+        if (! $user->isActive()) {
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors([
+                    'email' => 'Akun dengan email ini sedang dinonaktifkan.',
+                ])
+                ->with('swal_error', 'Akun Anda sedang dinonaktifkan dan tidak dapat mengatur ulang kata sandi.');
+        }
+
+        $request->session()->put(self::PASSWORD_RESET_SESSION_KEY, [
+            'user_id' => $user->id,
+            'email' => $user->email,
+            'token' => Str::random(64),
+            'expires_at' => now()->addMinutes(15)->timestamp,
+        ]);
+
+        AuditLog::record('auth.password_reset_verified', 'User', (string) $user->id, 'Verifikasi email lupa kata sandi berhasil.', $user->id);
+
+        return redirect()->route('password.reset.form')
+            ->with('swal_success', 'Email terverifikasi! Silakan buat kata sandi baru Anda.');
+    }
+
+    public function showResetPassword(Request $request): View|RedirectResponse
+    {
+        if (Auth::check()) {
+            return $this->redirectAuthenticatedUser();
+        }
+
+        $context = $this->resolveVerifiedResetContext($request);
+        if (! $context) {
+            $request->session()->forget(self::PASSWORD_RESET_SESSION_KEY);
+
+            return redirect()->route('password.request')
+                ->with('swal_warning', 'Sesi verifikasi lupa kata sandi tidak ditemukan atau telah berakhir. Silakan masukkan email Anda kembali.');
+        }
+
+        return view('auth.reset-password', [
+            'email' => $context['user']->email,
+            'resetToken' => $context['token'],
+        ]);
+    }
+
+    public function resetPassword(ResetPasswordRequest $request): RedirectResponse
+    {
+        if (Auth::check()) {
+            return $this->redirectAuthenticatedUser();
+        }
+
+        $context = $this->resolveVerifiedResetContext($request);
+        if (! $context) {
+            $request->session()->forget(self::PASSWORD_RESET_SESSION_KEY);
+
+            return redirect()->route('password.request')
+                ->with('swal_warning', 'Sesi verifikasi lupa kata sandi telah berakhir. Silakan verifikasi email Anda kembali.');
+        }
+
+        if (! hash_equals($context['token'], (string) $request->validated('reset_token'))) {
+            $request->session()->forget(self::PASSWORD_RESET_SESSION_KEY);
+
+            return redirect()->route('password.request')
+                ->with('swal_error', 'Token verifikasi tidak valid. Silakan ulangi proses lupa kata sandi.');
+        }
+
+        $user = $context['user'];
+        $user->update([
+            'password' => Hash::make((string) $request->validated('password')),
+        ]);
+
+        $request->session()->forget(self::PASSWORD_RESET_SESSION_KEY);
+
+        AuditLog::record('auth.password_reset', 'User', (string) $user->id, 'Kata sandi akun berhasil diubah melalui fitur lupa kata sandi.', $user->id);
+
+        return redirect()->route('login')
+            ->with('swal_success', 'Kata sandi berhasil diperbarui! Silakan masuk menggunakan kata sandi baru Anda.');
+    }
+
     public function logout(Request $request): RedirectResponse
     {
         $userId = Auth::id();
@@ -126,5 +230,41 @@ class AuthController extends Controller
 
         return redirect()->route('home')
             ->with('swal_info', 'Anda telah keluar dari akun.');
+    }
+
+    private function redirectAuthenticatedUser(): RedirectResponse
+    {
+        return Auth::user()?->isAdmin()
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('dashboard');
+    }
+
+    /**
+     * @return array{user: User, token: string}|null
+     */
+    private function resolveVerifiedResetContext(Request $request): ?array
+    {
+        $payload = $request->session()->get(self::PASSWORD_RESET_SESSION_KEY);
+        if (! is_array($payload)) {
+            return null;
+        }
+
+        $userId = $payload['user_id'] ?? null;
+        $token = $payload['token'] ?? null;
+        $expiresAt = (int) ($payload['expires_at'] ?? 0);
+
+        if (! $userId || ! is_string($token) || $token === '' || $expiresAt < now()->timestamp) {
+            return null;
+        }
+
+        $user = User::query()->find($userId);
+        if (! $user || ! $user->isActive()) {
+            return null;
+        }
+
+        return [
+            'user' => $user,
+            'token' => $token,
+        ];
     }
 }
