@@ -23,7 +23,10 @@
                             </div>
 
                             <div class="mb-1">
-                                <label for="password" class="form-label small fw-semibold">Kata Sandi</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="password" class="form-label small fw-semibold mb-0">Kata Sandi</label>
+                                    <a href="{{ route('password.request') }}" class="small fw-semibold">Lupa kata sandi?</a>
+                                </div>
                                 <x-password-input id="password" name="password" placeholder="Masukkan kata sandi" :invalid="$errors->has('password')" required />
                                 @error('password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                             </div>
