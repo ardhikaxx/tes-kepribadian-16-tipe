@@ -4,10 +4,10 @@
     @php
         $seoSiteName = $siteSettings['site_name'] ?? 'TipeKamu';
         $seoTagline = $siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian';
-        $seoTitle = trim((string) $__env->yieldContent('title', $seoSiteName . ' — ' . $seoTagline));
-        $seoDescription = trim((string) $__env->yieldContent('meta_description', $siteSettings['hero_subtitle'] ?? 'Platform asesmen kepribadian 16 tipe dengan laporan lengkap 22 bagian.'));
+        $seoTitle = html_entity_decode(trim((string) $__env->yieldContent('title', $seoSiteName . ' — ' . $seoTagline)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $seoDescription = html_entity_decode(trim((string) $__env->yieldContent('meta_description', $siteSettings['hero_subtitle'] ?? 'Platform asesmen kepribadian 16 tipe dengan laporan lengkap 30 bagian.')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $seoBaseKeywords = 'tes kepribadian, tes kepribadian online, tes kepribadian gratis, tes kepribadian 16 tipe, tes mbti indonesia, cek kepribadian, karakter 16 tipe, tipekamu, analisis kepribadian, p2japsi';
-        $seoPageKeywords = trim((string) $__env->yieldContent('meta_keywords'));
+        $seoPageKeywords = html_entity_decode(trim((string) $__env->yieldContent('meta_keywords')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $seoKeywords = $seoPageKeywords !== '' ? $seoPageKeywords . ', ' . $seoBaseKeywords : $seoBaseKeywords;
         $seoCanonical = trim((string) $__env->yieldContent('canonical', url()->current()));
         $seoRobots = trim((string) $__env->yieldContent('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
