@@ -69,37 +69,40 @@ Route::post('/keluar', [AuthController::class, 'logout'])
 
 // Authenticated User Flow
 Route::middleware('auth.user')->group(function (): void {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::middleware('participant')->group(function (): void {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/tes', [TestSessionController::class, 'start'])->name('tes.start');
-    Route::post('/tes/mulai-ulang', [TestSessionController::class, 'restart'])->name('tes.restart');
+        Route::get('/tes', [TestSessionController::class, 'start'])->name('tes.start');
+        Route::post('/tes/mulai-ulang', [TestSessionController::class, 'restart'])->name('tes.restart');
 
-    Route::get('/tes/kuis/{testSession}', [QuizController::class, 'show'])->name('tes.quiz');
-    Route::post('/tes/kuis/{testSession}/jawab', [QuizController::class, 'storeAnswer'])
-        ->middleware('throttle:quiz-answer')
-        ->name('tes.answer');
-    Route::get('/tes/kuis/{testSession}/checkpoint/{step}', [QuizController::class, 'checkpoint'])
-        ->whereNumber('step')
-        ->name('tes.checkpoint');
+        Route::get('/tes/kuis/{testSession}', [QuizController::class, 'show'])->name('tes.quiz');
+        Route::post('/tes/kuis/{testSession}/jawab', [QuizController::class, 'storeAnswer'])
+            ->middleware('throttle:quiz-answer')
+            ->name('tes.answer');
+        Route::get('/tes/kuis/{testSession}/checkpoint/{step}', [QuizController::class, 'checkpoint'])
+            ->whereNumber('step')
+            ->name('tes.checkpoint');
 
-    Route::get('/tes/konteks/{testSession}', [QuizController::class, 'contextForm'])->name('tes.konteks');
-    Route::post('/tes/konteks/{testSession}', [QuizController::class, 'saveContext'])->name('tes.konteks.store');
+        Route::get('/tes/konteks/{testSession}', [QuizController::class, 'contextForm'])->name('tes.konteks');
+        Route::post('/tes/konteks/{testSession}', [QuizController::class, 'saveContext'])->name('tes.konteks.store');
 
-    Route::get('/tes/analisis/{testSession}', [QuizController::class, 'analyze'])->name('tes.analisis');
-    Route::post('/tes/analisis/{testSession}/proses', [QuizController::class, 'processAnalysis'])->name('tes.analisis.proses');
+        Route::get('/tes/analisis/{testSession}', [QuizController::class, 'analyze'])->name('tes.analisis');
+        Route::post('/tes/analisis/{testSession}/proses', [QuizController::class, 'processAnalysis'])->name('tes.analisis.proses');
+
+        Route::get('/laporan/{testSession}/pembayaran', [ReportPaymentController::class, 'show'])->name('laporan.pembayaran.show');
+        Route::post('/laporan/{testSession}/pembayaran/checkout', [ReportPaymentController::class, 'checkout'])
+            ->middleware('throttle:payment-checkout')
+            ->name('laporan.pembayaran.checkout');
+        Route::get('/laporan/{testSession}/pembayaran/selesai', [ReportPaymentController::class, 'callbackReturn'])->name('laporan.pembayaran.selesai');
+        Route::post('/laporan/{testSession}/pembayaran/cek-status', [ReportPaymentController::class, 'checkStatus'])
+            ->middleware('throttle:payment-checkout')
+            ->name('laporan.pembayaran.cek');
+    });
 
     Route::get('/hasil/{testSession}', [TestResultController::class, 'show'])->name('hasil.show');
     Route::get('/hasil/{testSession}/story', [TestResultController::class, 'storyCard'])->name('hasil.story');
     Route::get('/laporan/{testSession}', [ReportController::class, 'show'])->name('laporan.show');
     Route::get('/laporan/{testSession}/pdf', [ReportController::class, 'downloadPdf'])->name('laporan.pdf');
-    Route::get('/laporan/{testSession}/pembayaran', [ReportPaymentController::class, 'show'])->name('laporan.pembayaran.show');
-    Route::post('/laporan/{testSession}/pembayaran/checkout', [ReportPaymentController::class, 'checkout'])
-        ->middleware('throttle:payment-checkout')
-        ->name('laporan.pembayaran.checkout');
-    Route::get('/laporan/{testSession}/pembayaran/selesai', [ReportPaymentController::class, 'callbackReturn'])->name('laporan.pembayaran.selesai');
-    Route::post('/laporan/{testSession}/pembayaran/cek-status', [ReportPaymentController::class, 'checkStatus'])
-        ->middleware('throttle:payment-checkout')
-        ->name('laporan.pembayaran.cek');
 });
 
 // Payment Gateway Webhook (DOKU HTTP Notification)
