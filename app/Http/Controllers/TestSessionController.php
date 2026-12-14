@@ -68,21 +68,29 @@ class TestSessionController extends Controller
         ]);
 
         $preview = $request->session()->pull('first_question_preview');
-        if (is_array($preview) && isset($preview['question_id'], $preview['answer_value'])) {
+        if (is_array($preview) && isset($preview['question_id']) && (isset($preview['answer_choice']) || isset($preview['answer_value']))) {
             $question = QuizQuestion::query()
                 ->active()
                 ->where('id', (int) $preview['question_id'])
                 ->first();
 
-            $val = (int) $preview['answer_value'];
-            if ($question && $val >= 1 && $val <= 5) {
+            $choice = strtoupper(trim((string) ($preview['answer_choice'] ?? '')));
+            if ($choice !== 'A' && $choice !== 'B') {
+                $val = (int) ($preview['answer_value'] ?? 0);
+                if ($val === 1 || $val === 2) {
+                    $choice = $val === 1 ? 'A' : 'B';
+                }
+            }
+
+            if ($question && ($choice === 'A' || $choice === 'B')) {
                 TestAnswer::query()->updateOrCreate(
                     [
                         'test_session_id' => $session->id,
                         'question_id' => $question->id,
                     ],
                     [
-                        'answer_value' => $val,
+                        'answer_value' => $choice === 'A' ? 1 : 2,
+                        'answer_choice' => $choice,
                         'time_spent_ms' => 0,
                     ]
                 );
