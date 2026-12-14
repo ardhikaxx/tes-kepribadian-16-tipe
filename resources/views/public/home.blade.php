@@ -1,15 +1,15 @@
 @extends('layouts.app')
 
 @section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — Tes Kepribadian Online Gratis 16 Tipe | ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
-@section('meta_description', $siteSettings['hero_subtitle'] ?? 'Tes kepribadian online gratis 16 tipe (MBTI Indonesia) berbasis psikologi preferensi empat dimensi. Jawab 48 pernyataan dalam 8–10 menit dan unduh laporan PDF 22 bagian.')
-@section('meta_keywords', 'tes kepribadian gratis, tes kepribadian online, tes 16 tipe kepribadian, tes mbti indonesia, tes mbti gratis, cek karakter diri, atlas 16 tipe, laporan kepribadian 22 bagian')
+@section('meta_description', $siteSettings['hero_subtitle'] ?? 'Tes kepribadian online gratis 16 tipe (MBTI Indonesia) berbasis psikologi preferensi empat dimensi. Jawab 60 pasang pernyataan dalam 8–12 menit dan unduh laporan PDF 30 bagian.')
+@section('meta_keywords', 'tes kepribadian gratis, tes kepribadian online, tes 16 tipe kepribadian, tes mbti indonesia, tes mbti gratis, cek karakter diri, atlas 16 tipe, laporan kepribadian 30 bagian')
 @section('canonical', route('home'))
 
 @php
     $homeFaqs = [
         [
             'Apakah tes kepribadian ini bisa langsung diikuti secara gratis?',
-            'Ya, kamu dapat mendaftar dalam 30 detik dan mengerjakan 48 pernyataan tes kepribadian secara 100% gratis untuk melihat profil tipe, spektrum empat dimensi, serta kartu hasilmu.',
+            'Ya, kamu dapat mendaftar dalam 30 detik dan mengerjakan 60 pasang pernyataan tes kepribadian secara 100% gratis untuk melihat profil tipe, persentase empat dimensi, serta kartu hasilmu.',
         ],
         [
             'Apakah tes kepribadian TipeKamu sama dengan tes MBTI?',
@@ -17,15 +17,15 @@
         ],
         [
             'Berapa lama waktu yang dibutuhkan untuk menyelesaikan tes?',
-            'Rata-rata peserta membutuhkan waktu sekitar 8 hingga 10 menit untuk menjawab 48 pernyataan reflektif dan mengisi konteks opsional.',
+            'Rata-rata peserta membutuhkan waktu sekitar 8 hingga 12 menit untuk menjawab 60 pasang pernyataan reflektif dan mengisi konteks opsional.',
         ],
         [
-            'Apa saja isi laporan 22 bagian dan dokumen PDF yang saya dapatkan?',
-            'Laporan 22 bagian mengulas kekuatan inti, titik buta, dinamika karier dan gaya kerja, hubungan dan komunikasi, Compatibility Matrix 16 tipe, hingga rencana aksi 30 hari yang tersusun rapi dalam dokumen PDF pribadi.',
+            'Apa saja isi laporan 30 bagian dan dokumen PDF yang saya dapatkan?',
+            'Laporan 30 bagian mengulas cara kerja pikiran (4 alat pikir), kekuatan inti, titik buta & pagar pengaman, dinamika karier dan gaya kerja, hubungan dan dinamika 16 tipe, hingga rencana aksi 30 hari dalam dokumen PDF pribadi.',
         ],
         [
             'Apakah hasil tes dipengaruhi oleh gender atau pekerjaan saya?',
-            'Tidak. Kode tipe kepribadian 4 huruf dihitung murni dari jawaban Anda pada 48 pernyataan menggunakan algoritma deterministik. Informasi pekerjaan dan keluarga hanya memperkaya contoh rekomendasi di laporan.',
+            'Tidak. Kode tipe kepribadian 4 huruf dihitung murni dari jawaban Anda pada 60 pasang pernyataan menggunakan rumus proporsi empat kelompok (15 pasang per kelompok). Informasi konteks hanya memperkaya tampilan laporan.',
         ],
         [
             'Bagaimana jika saya harus berhenti di tengah jalan?',
@@ -47,7 +47,7 @@
                     'operatingSystem' => 'All',
                     'inLanguage' => 'id-ID',
                     'publisher' => ['@id' => url('/') . '#organization'],
-                    'description' => $siteSettings['hero_subtitle'] ?? 'Tes kepribadian 16 tipe berbahasa Indonesia dengan 48 pernyataan reflektif.',
+                    'description' => $siteSettings['hero_subtitle'] ?? 'Tes kepribadian 16 tipe berbahasa Indonesia dengan 60 pasang pernyataan reflektif.',
                 ],
                 [
                     '@type' => 'FAQPage',
@@ -76,43 +76,43 @@
         <!-- Full-Bleed Periphery Character Cards (Desktop: 12 organically scattered cards along outer edges) -->
         <div class="tk-hero-periphery d-none d-lg-block" aria-label="Karakter 16 Tipe Kepribadian">
             <!-- Left Wing (6 organically staggered cards) -->
-            <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-char-l1" aria-label="INTJ — The Architect">
-                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-char-l1" aria-label="INTJ — Perancang Strategis">
+                <img src="{{ $typeImg('intj') }}" alt="INTJ Perancang Strategis" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-char-l2 d-none d-xl-block" aria-label="INTP — The Logician">
-                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-char-l2 d-none d-xl-block" aria-label="INTP — Pemikir Analitis">
+                <img src="{{ $typeImg('intp') }}" alt="INTP Pemikir Analitis" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-char-l3" aria-label="INFJ — The Advocate">
-                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-char-l3" aria-label="INFJ — Penasihat Hening">
+                <img src="{{ $typeImg('infj') }}" alt="INFJ Penasihat Hening" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'INFP') }}" class="tk-hero-char-card tk-char-l4 d-none d-xl-block" aria-label="INFP — The Mediator">
-                <img src="{{ $typeImg('infp') }}" alt="INFP The Mediator" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'INFP') }}" class="tk-hero-char-card tk-char-l4 d-none d-xl-block" aria-label="INFP — Idealis Puitis">
+                <img src="{{ $typeImg('infp') }}" alt="INFP Idealis Puitis" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-char-l5" aria-label="ISFJ — The Defender">
-                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-char-l5" aria-label="ISFJ — Pelindung Setia">
+                <img src="{{ $typeImg('isfj') }}" alt="ISFJ Pelindung Setia" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-char-l6" aria-label="ESTP — The Entrepreneur">
-                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-char-l6" aria-label="ESTP — Eksekutor Lincah">
+                <img src="{{ $typeImg('estp') }}" alt="ESTP Eksekutor Lincah" width="688" height="757" decoding="async" loading="eager">
             </a>
 
             <!-- Right Wing (6 organically staggered cards) -->
-            <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-char-r1" aria-label="ENTP — The Debater">
-                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-char-r1" aria-label="ENTP — Penjelajah Gagasan">
+                <img src="{{ $typeImg('entp') }}" alt="ENTP Penjelajah Gagasan" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ENTJ') }}" class="tk-hero-char-card tk-char-r2 d-none d-xl-block" aria-label="ENTJ — The Commander">
-                <img src="{{ $typeImg('entj') }}" alt="ENTJ The Commander" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ENTJ') }}" class="tk-hero-char-card tk-char-r2 d-none d-xl-block" aria-label="ENTJ — Komandan Visioner">
+                <img src="{{ $typeImg('entj') }}" alt="ENTJ Komandan Visioner" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-char-r3" aria-label="ENFP — The Campaigner">
-                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-char-r3" aria-label="ENFP — Pemantik Inspirasi">
+                <img src="{{ $typeImg('enfp') }}" alt="ENFP Pemantik Inspirasi" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-char-r4 d-none d-xl-block" aria-label="ENFJ — The Protagonist">
-                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-char-r4 d-none d-xl-block" aria-label="ENFJ — Penggerak Hangat">
+                <img src="{{ $typeImg('enfj') }}" alt="ENFJ Penggerak Hangat" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-char-r5" aria-label="ESTJ — The Executive">
-                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-char-r5" aria-label="ESTJ — Pengelola Tegas">
+                <img src="{{ $typeImg('estj') }}" alt="ESTJ Pengelola Tegas" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-char-r6" aria-label="ESFP — The Entertainer">
-                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-char-r6" aria-label="ESFP — Pembawa Semarak">
+                <img src="{{ $typeImg('esfp') }}" alt="ESFP Pembawa Semarak" width="688" height="757" decoding="async" loading="eager">
             </a>
 
             <!-- Subtle Flat Solid Confetti Accents along outer edges -->
@@ -125,37 +125,37 @@
         <!-- Mobile & Tablet Full-Hero Periphery Character Cards (10 organically scattered cards framing entire Hero) -->
         <div class="tk-hero-mobile-periphery d-lg-none" aria-label="Karakter 16 Tipe Kepribadian">
             <!-- Left Wing (5 staggered cards top-to-bottom) -->
-            <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-mchar-l1" aria-label="INTJ — The Architect">
-                <img src="{{ $typeImg('intj') }}" alt="INTJ The Architect" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'INTJ') }}" class="tk-hero-char-card tk-mchar-l1" aria-label="INTJ — Perancang Strategis">
+                <img src="{{ $typeImg('intj') }}" alt="INTJ Perancang Strategis" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-mchar-l2" aria-label="INFJ — The Advocate">
-                <img src="{{ $typeImg('infj') }}" alt="INFJ The Advocate" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'INFJ') }}" class="tk-hero-char-card tk-mchar-l2" aria-label="INFJ — Penasihat Hening">
+                <img src="{{ $typeImg('infj') }}" alt="INFJ Penasihat Hening" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-mchar-l3" aria-label="ISFJ — The Defender">
-                <img src="{{ $typeImg('isfj') }}" alt="ISFJ The Defender" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ISFJ') }}" class="tk-hero-char-card tk-mchar-l3" aria-label="ISFJ — Pelindung Setia">
+                <img src="{{ $typeImg('isfj') }}" alt="ISFJ Pelindung Setia" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-mchar-l4" aria-label="INTP — The Logician">
-                <img src="{{ $typeImg('intp') }}" alt="INTP The Logician" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'INTP') }}" class="tk-hero-char-card tk-mchar-l4" aria-label="INTP — Pemikir Analitis">
+                <img src="{{ $typeImg('intp') }}" alt="INTP Pemikir Analitis" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-mchar-l5" aria-label="ESTP — The Entrepreneur">
-                <img src="{{ $typeImg('estp') }}" alt="ESTP The Entrepreneur" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ESTP') }}" class="tk-hero-char-card tk-mchar-l5" aria-label="ESTP — Eksekutor Lincah">
+                <img src="{{ $typeImg('estp') }}" alt="ESTP Eksekutor Lincah" width="688" height="757" decoding="async" loading="eager">
             </a>
 
             <!-- Right Wing (5 staggered cards top-to-bottom) -->
-            <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-mchar-r1" aria-label="ENTP — The Debater">
-                <img src="{{ $typeImg('entp') }}" alt="ENTP The Debater" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ENTP') }}" class="tk-hero-char-card tk-mchar-r1" aria-label="ENTP — Penjelajah Gagasan">
+                <img src="{{ $typeImg('entp') }}" alt="ENTP Penjelajah Gagasan" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-mchar-r2" aria-label="ENFJ — The Protagonist">
-                <img src="{{ $typeImg('enfj') }}" alt="ENFJ The Protagonist" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ENFJ') }}" class="tk-hero-char-card tk-mchar-r2" aria-label="ENFJ — Penggerak Hangat">
+                <img src="{{ $typeImg('enfj') }}" alt="ENFJ Penggerak Hangat" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-mchar-r3" aria-label="ENFP — The Campaigner">
-                <img src="{{ $typeImg('enfp') }}" alt="ENFP The Campaigner" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ENFP') }}" class="tk-hero-char-card tk-mchar-r3" aria-label="ENFP — Pemantik Inspirasi">
+                <img src="{{ $typeImg('enfp') }}" alt="ENFP Pemantik Inspirasi" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-mchar-r4" aria-label="ESTJ — The Executive">
-                <img src="{{ $typeImg('estj') }}" alt="ESTJ The Executive" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ESTJ') }}" class="tk-hero-char-card tk-mchar-r4" aria-label="ESTJ — Pengelola Tegas">
+                <img src="{{ $typeImg('estj') }}" alt="ESTJ Pengelola Tegas" width="688" height="757" decoding="async" loading="eager">
             </a>
-            <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-mchar-r5" aria-label="ESFP — The Entertainer">
-                <img src="{{ $typeImg('esfp') }}" alt="ESFP The Entertainer" width="1120" height="680" decoding="async" loading="eager">
+            <a href="{{ route('type.show', 'ESFP') }}" class="tk-hero-char-card tk-mchar-r5" aria-label="ESFP — Pembawa Semarak">
+                <img src="{{ $typeImg('esfp') }}" alt="ESFP Pembawa Semarak" width="688" height="757" decoding="async" loading="eager">
             </a>
 
             <!-- Mobile Flat Solid Confetti Accents -->
@@ -238,8 +238,8 @@
             <div class="row align-items-end mb-4 g-3">
                 <div class="col-lg-8">
                     <span class="badge-editorial mb-2">Isi Laporan Lengkap</span>
-                    <h2 class="h1 mb-2">Gambaran 22 Bagian Laporan Pribadimu</h2>
-                    <p class="text-secondary mb-0">Semua 22 bab tersusun ke dalam 4 tema utama agar mudah dipahami. Klik bab mana saja jika ingin mengintip isinya.</p>
+                    <h2 class="h1 mb-2">Gambaran 30 Bagian Laporan Pribadimu</h2>
+                    <p class="text-secondary mb-0">Semua 30 bagian tersusun ke dalam 4 kelompok besar agar mudah dipahami. Klik bagian mana saja jika ingin mengintip isinya.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     <a href="{{ route('tes.start') }}" class="btn btn-outline-forest btn-sm">
@@ -252,41 +252,41 @@
             @php
                 $reportGroups = [
                     [
-                        'range' => 'Bab 01 – 05',
+                        'range' => 'Bagian 01 – 09',
                         'min' => 1,
-                        'max' => 5,
-                        'title' => 'Kenali Pola & Kekuatanmu',
-                        'summary' => 'Ringkasan profil 4 huruf, peta spektrum dimensi, kekuatan bawaan, dan titik buta.',
+                        'max' => 9,
+                        'title' => 'Mengenal Diri, Kekuatan & Tantangan',
+                        'summary' => 'Ringkasan tipe, peta 4 dimensi, 4 alat pikir, kekuatan alami, titik buta + pagar pengaman, dan pola stres.',
                         'icon' => 'compass',
                         'bg' => '#EDE8FE',
                         'color' => '#3B2A8C',
                     ],
                     [
-                        'range' => 'Bab 06 – 11',
-                        'min' => 6,
-                        'max' => 11,
-                        'title' => 'Karier, Komunikasi & Kecocokan',
-                        'summary' => 'Cara berpikir, gaya kerja ideal, arah karier, relasi dekat, serta matriks kecocokan 16 tipe.',
+                        'range' => 'Bagian 10 – 13',
+                        'min' => 10,
+                        'max' => 13,
+                        'title' => 'Kerja, Karier & Belajar',
+                        'summary' => 'Gaya kerja ideal, arah karier yang selaras, cara belajar tercepat, serta pemicu semangat dan penguras energi.',
                         'icon' => 'briefcase',
                         'bg' => '#D9F5F2',
                         'color' => '#0B5A53',
                     ],
                     [
-                        'range' => 'Bab 12 – 17',
-                        'min' => 12,
-                        'max' => 17,
-                        'title' => 'Keluarga, Stres & Pertumbuhan',
-                        'summary' => 'Dinamika keluarga, tanda kelelahan saat tertekan, cara belajar, hingga mengelola konflik.',
+                        'range' => 'Bagian 14 – 22',
+                        'min' => 14,
+                        'max' => 22,
+                        'title' => 'Relasi & Dinamika 16 Tipe',
+                        'summary' => 'Gaya komunikasi, persahabatan, pasangan, orang tua, dinamika dengan 16 tipe, hingga kartu cara dekat.',
                         'icon' => 'heart-handshake',
                         'bg' => '#FFF1CC',
                         'color' => '#7A5600',
                     ],
                     [
-                        'range' => 'Bab 18 – 22',
-                        'min' => 18,
-                        'max' => 22,
-                        'title' => 'Panduan Nyata & Aksi 30 Hari',
-                        'summary' => 'Saran khusus pekerjaan dan keluargamu, eksperimen mingguan, dan rencana aksi 30 hari.',
+                        'range' => 'Bagian 23 – 30',
+                        'min' => 23,
+                        'max' => 30,
+                        'title' => 'Bertumbuh & Rencana 30 Hari',
+                        'summary' => 'Mitos vs fakta, latihan penyeimbang, eksperimen 7 hari, pertanyaan refleksi, target 3–6 bulan, dan rencana 30 hari.',
                         'icon' => 'calendar-check',
                         'bg' => '#FFE6DE',
                         'color' => '#8C2E14',
@@ -328,6 +328,7 @@
                     '{{work_tailored_advice}}' => 'Saran penyesuaian ritme harian, cara mengatur prioritas, dan komunikasi tim disusun khusus sesuai kondisimu.',
                     '{{family_tailored_advice}}' => 'Panduan menjaga batas energi pribadi sambil tetap hadir hangat bagi orang terdekat.',
                     '{{weekly_experiment}}' => 'Latihan refleksi 7 hari yang ringan dan konkret untuk menguji kekuatan alamimu.',
+                    '{{dimension_grid}}' => 'Peta 4 preferensi (E/I, S/N, T/F, J/P) beserta persentase dan penjelasan masing-masing kutub.',
                 ];
             @endphp
 
@@ -399,8 +400,8 @@
                         <i data-lucide="file-check-2" style="width:20px;height:20px;"></i>
                     </span>
                     <div>
-                        <div class="fw-bold" style="color: var(--ink);">22 Bab Utuh &amp; Dokumen PDF Pribadi</div>
-                        <div class="small text-secondary">Otomatis dipersonalisasi sesuai skor empat dimensi, konteks pekerjaan, dan keluargamu dalam format siap simpan.</div>
+                        <div class="fw-bold" style="color: var(--ink);">30 Bagian Utuh &amp; Dokumen PDF Pribadi</div>
+                        <div class="small text-secondary">Otomatis disesuaikan dengan tipe hasilmu, persentase 4 dimensi, serta profil Pemilik Laporan dalam format PDF siap simpan.</div>
                     </div>
                 </div>
                 <a href="{{ route('tes.start') }}" class="btn btn-peach flex-shrink-0">
@@ -445,9 +446,9 @@
                             <div class="tk-stack-num" style="color: var(--mint-dark);">02</div>
                         </div>
                         <div class="col-md-7">
-                            <span class="badge-editorial bg-white mb-2" style="color: var(--mint-dark);">LANGKAH 02 · 8–10 MENIT</span>
-                            <h3 class="h2 mb-2">Jawab 48 Pernyataan</h3>
-                            <p class="text-secondary mb-0">Satu pernyataan per layar dengan skala 5 titik dan tiga checkpoint reflektif setiap 12 pertanyaan agar tetap fokus tanpa kelelahan.</p>
+                            <span class="badge-editorial bg-white mb-2" style="color: var(--mint-dark);">LANGKAH 02 · 8–12 MENIT</span>
+                            <h3 class="h2 mb-2">Jawab 60 Pasang Pernyataan</h3>
+                            <p class="text-secondary mb-0">Pilih opsi A atau B per nomor dalam 4 kelompok (15 soal per dimensi) dengan tiga checkpoint reflektif agar tetap fokus tanpa kelelahan.</p>
                         </div>
                         <div class="col-md-3 text-md-end">
                             <div class="tk-stack-icon-box" style="background-color: var(--mint); color: var(--ink);">
@@ -464,8 +465,8 @@
                         </div>
                         <div class="col-md-7">
                             <span class="badge-editorial bg-white mb-2" style="color: var(--sunshine-dark);">LANGKAH 03 · LAPORAN LENGKAP</span>
-                            <h3 class="h2 mb-2">Baca &amp; Unduh 22 Bagian</h3>
-                            <p class="text-secondary mb-0">Pahami spektrum empat dimensimu, Compatibility Matrix 16 tipe, serta akses laporan lengkap 22 halaman dan dokumen PDF pribadimu.</p>
+                            <h3 class="h2 mb-2">Baca &amp; Unduh 30 Bagian</h3>
+                            <p class="text-secondary mb-0">Pahami proporsi empat dimensimu, urutan alat pikir, dinamika dengan 16 tipe, serta akses laporan lengkap 30 bagian dan dokumen PDF pribadimu.</p>
                         </div>
                         <div class="col-md-3 text-md-end">
                             <div class="tk-stack-icon-box" style="background-color: var(--sunshine); color: var(--ink);">
@@ -522,7 +523,7 @@
                                     <span class="fw-bold font-editorial fs-4" style="color: var(--violet);">{{ $sampleType->type_code }}</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-3 mb-3">
-                                    <img src="{{ $sampleType->illustration_url }}" alt="Ilustrasi kepribadian {{ $sampleType->type_code }} ({{ $sampleType->nickname }})" width="1120" height="680" loading="lazy" decoding="async" style="width: 138px; height: auto;" class="rounded-3 shadow-sm flex-shrink-0">
+                                    <img src="{{ $sampleType->illustration_url }}" alt="Ilustrasi kepribadian {{ $sampleType->type_code }} ({{ $sampleType->nickname }})" width="688" height="757" loading="lazy" decoding="async" style="width: 112px; height: auto;" class="rounded-3 flex-shrink-0">
                                     <div>
                                         <h3 class="h4 mb-1">{{ $sampleType->nickname }}</h3>
                                         <div class="small text-secondary mb-1">Keluarga {{ $sampleType->family_name }}</div>
