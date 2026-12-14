@@ -35,7 +35,7 @@
     $adminInitial = strtoupper(mb_substr(trim((string) ($currentUser?->name ?? 'A')), 0, 1));
 @endphp
 
-<div class="d-flex flex-column w-100 h-100 min-h-0">
+<div class="admin-sidebar-inner">
     <a href="{{ route('admin.dashboard') }}" class="admin-brand-header text-decoration-none text-white mb-3">
         <span class="admin-brand-logo-wrap">
             <img src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="28" height="28" style="display:block;">
@@ -46,7 +46,7 @@
         </div>
     </a>
 
-    <nav class="admin-sidebar-scroll flex-grow-1" aria-label="Navigasi Administrator">
+    <nav class="admin-sidebar-scroll" aria-label="Navigasi Administrator">
         @foreach($navGroups as $group)
             <div class="admin-nav-group">
                 <div class="admin-nav-group-label">{{ $group['label'] }}</div>
@@ -61,6 +61,16 @@
                 @endforeach
             </div>
         @endforeach
+
+        <div class="admin-nav-group d-md-none">
+            <div class="admin-nav-group-label">Akses Cepat</div>
+            <a href="{{ route('home') }}" class="admin-nav-link" target="_blank" rel="noopener noreferrer">
+                <span class="admin-nav-icon-wrap" aria-hidden="true">
+                    <i data-lucide="external-link" style="width:16px;height:16px;"></i>
+                </span>
+                <span class="text-truncate">Lihat Situs Publik</span>
+            </a>
+        </div>
     </nav>
 
     <div class="admin-sidebar-profile mt-3">
