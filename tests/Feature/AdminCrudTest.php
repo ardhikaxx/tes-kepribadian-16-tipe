@@ -21,6 +21,12 @@ test('admin can view dashboard and manage admins with self-protection', function
         ->assertOk()
         ->assertSee('Distribusi 16 Tipe Kepribadian')
         ->assertSee('admin-sidebar-floating', false)
+        ->assertSee('admin-sidebar-mobile', false)
+        ->assertSee('admin-sidebar-inner', false)
+        ->assertSee('admin-topbar-leading', false)
+        ->assertSee('admin-topbar-toggle', false)
+        ->assertSee('admin-topbar-logout-btn', false)
+        ->assertSee('Lihat Situs Publik')
         ->assertSee('Asesmen &amp; Konten', false)
         ->assertDontSee('gsap-animations.js', false)
         ->assertDontSee('gsap.min.js', false);
@@ -140,12 +146,14 @@ test('all admin tables paginate at 15 items per page with number-only themed pag
 
     expect($compatPage2->viewData('compatibilities')->count())->toBe(1);
 
-    // Users, admins, articles, sessions, and messages all use perPage = 15
-    expect($this->get(route('admin.users.index'))->assertOk()->viewData('users')->perPage())->toBe(15)
-        ->and($this->get(route('admin.admins.index'))->assertOk()->viewData('admins')->perPage())->toBe(15)
-        ->and($this->get(route('admin.articles.index'))->assertOk()->viewData('articles')->perPage())->toBe(15)
-        ->and($this->get(route('admin.test-sessions.index'))->assertOk()->viewData('sessions')->perPage())->toBe(15)
+    // Users, admins, articles, sessions, payments, and messages all use perPage = 15 & mobile card tables
+    expect($this->get(route('admin.users.index'))->assertOk()->assertSee('tk-responsive-table', false)->viewData('users')->perPage())->toBe(15)
+        ->and($this->get(route('admin.admins.index'))->assertOk()->assertSee('tk-responsive-table', false)->viewData('admins')->perPage())->toBe(15)
+        ->and($this->get(route('admin.articles.index'))->assertOk()->assertSee('tk-responsive-table', false)->viewData('articles')->perPage())->toBe(15)
+        ->and($this->get(route('admin.test-sessions.index'))->assertOk()->assertSee('tk-responsive-table', false)->viewData('sessions')->perPage())->toBe(15)
+        ->and($this->get(route('admin.payments.index'))->assertOk()->assertSee('tk-responsive-table', false)->viewData('payments')->perPage())->toBe(15)
         ->and($this->get(route('admin.pages.index'))->assertOk()->viewData('messages')->perPage())->toBe(15)
+        ->and($this->get(route('admin.settings.index'))->assertOk()->assertSee('tk-responsive-table', false))
         ->and($this->get(route('admin.dashboard'))->assertOk()->viewData('latestResults')->perPage())->toBe(15);
 });
 
