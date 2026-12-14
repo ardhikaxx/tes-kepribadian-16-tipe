@@ -38,8 +38,8 @@
                     'image' => [
                         '@type' => 'ImageObject',
                         'url' => $type->illustration_url,
-                        'width' => 1120,
-                        'height' => 680,
+                        'width' => 688,
+                        'height' => 757,
                     ],
                     'url' => route('type.show', $type->type_code),
                     'inLanguage' => 'id-ID',
@@ -117,7 +117,7 @@
 
             <div class="row align-items-center g-4 mt-1">
                 <div class="col-md-5 text-center">
-                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi kepribadian {{ $type->type_code }} ({{ $type->nickname }}) keluarga {{ $type->family_name }}" width="1120" height="680" fetchpriority="high" class="img-fluid rounded-4 shadow" style="max-width: 340px; width: 100%; height: auto;" decoding="async">
+                    <img src="{{ $type->illustration_url }}" alt="Ilustrasi kepribadian {{ $type->type_code }} ({{ $type->nickname }}) keluarga {{ $type->family_name }}" width="688" height="757" fetchpriority="high" class="img-fluid rounded-4 shadow-sm" style="max-width: 260px; width: 100%; height: auto;" decoding="async">
                 </div>
                 <div class="col-md-7">
                     <h1 class="tk-subhero-title mb-2">
@@ -128,7 +128,7 @@
 
                     <div class="d-flex flex-wrap gap-2">
                         <a href="{{ route('tes.start') }}" class="btn btn-hero-white">
-                            <span>Ikuti Tes 48 Pernyataan Gratis</span>
+                            <span>Ikuti Tes 60 Pasang Pernyataan Gratis</span>
                             <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
                         </a>
                         <a href="{{ route('atlas') }}" class="btn btn-outline-forest">Lihat Tipe Lain</a>
