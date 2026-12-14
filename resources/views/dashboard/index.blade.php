@@ -97,7 +97,7 @@
 
                 @if($results->isEmpty())
                     <div class="soft-surface p-5 text-center">
-                        <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo TipeKamu" width="56" height="56" class="mb-3">
+                        <img src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}" alt="Logo TipeKamu" width="56" height="56" class="mb-3">
                         <h3 class="h5 mb-1">Belum ada hasil tes selesai</h3>
                         <p class="small text-secondary mb-3">Selesaikan 60 pasang pernyataan untuk membuka profil kepribadian, laporan 30 bagian, dan dokumen PDF pribadimu.</p>
                         <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">Mulai Tes Pertama</a>
@@ -134,7 +134,7 @@
                                             <i data-lucide="book-open" style="width:15px;height:15px;"></i>
                                             <span>Laporan 22 Bagian</span>
                                         </a>
-                                        @php $storyVer = filemtime(app_path('Services/StoryCardService.php')); @endphp
+                                        @php $storyVer = \App\Support\PublicAsset::mtime(app_path('Services/StoryCardService.php')); @endphp
                                         <a href="{{ route('hasil.story', ['testSession' => $session, 'format' => '9x16', 'v' => $storyVer]) }}" class="btn btn-outline-forest btn-sm" title="Unduh Kartu Story 9:16 untuk WhatsApp & Instagram Story">
                                             <i data-lucide="smartphone" style="width:15px;height:15px;"></i>
                                             <span>Card 9:16</span>
