@@ -10,7 +10,7 @@
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
                     <h1 class="tk-subhero-title mb-1">Halo, <span class="tk-highlight-inline">{{ $user->name }}</span></h1>
-                    <p class="text-secondary mb-0">Kelola sesi tes yang sedang berjalan serta arsip laporan lengkap 22 bagianmu.</p>
+                    <p class="text-secondary mb-0">Kelola sesi tes yang sedang berjalan serta arsip laporan lengkap 30 bagianmu.</p>
                 </div>
                 <a href="{{ route('tes.start') }}" class="btn btn-hero-white flex-shrink-0">
                     <i data-lucide="plus-circle" style="width:17px;height:17px;"></i>
@@ -53,7 +53,7 @@
                             <i data-lucide="book-open" style="width:20px;height:20px;"></i>
                         </span>
                         <div>
-                            <div class="small text-secondary">Laporan 22 Bagian &amp; PDF</div>
+                            <div class="small text-secondary">Laporan 30 Bagian &amp; PDF</div>
                             <div class="h5 mb-0 fw-bold">Tersedia di Arsip</div>
                         </div>
                     </div>
@@ -99,7 +99,7 @@
                     <div class="soft-surface p-5 text-center">
                         <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo TipeKamu" width="56" height="56" class="mb-3">
                         <h3 class="h5 mb-1">Belum ada hasil tes selesai</h3>
-                        <p class="small text-secondary mb-3">Selesaikan 48 pernyataan untuk membuka profil kepribadian, laporan 22 bagian, dan dokumen PDF pribadimu.</p>
+                        <p class="small text-secondary mb-3">Selesaikan 60 pasang pernyataan untuk membuka profil kepribadian, laporan 30 bagian, dan dokumen PDF pribadimu.</p>
                         <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">Mulai Tes Pertama</a>
                     </div>
                 @else
