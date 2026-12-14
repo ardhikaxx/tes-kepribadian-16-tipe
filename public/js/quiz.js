@@ -1,4 +1,4 @@
-/* Interactive 48-Question Quiz Engine */
+/* Interactive 60-Pair (A/B) Quiz Engine integrated with TipekamuMBTI */
 document.addEventListener('DOMContentLoaded', function () {
     const app = document.getElementById('quizApp');
     if (!app) {
@@ -20,32 +20,76 @@ document.addEventListener('DOMContentLoaded', function () {
         currentIndex = Math.max(0, questions.length - 1);
     }
 
-    // Sync local backup cleanly with database as primary source of truth
     const answers = Object.assign({}, existingAnswers);
     try {
         localStorage.setItem(storageKey, JSON.stringify({
             answers: answers,
             updatedAt: Date.now()
         }));
-    } catch (e) {
-        // Ignore storage quota errors
-    }
+    } catch (e) {}
 
     const stageEl = document.getElementById('quizStage');
     const numberEl = document.getElementById('quizQuestionNumber');
+    const groupBadgeEl = document.getElementById('quizGroupBadge');
     const percentEl = document.getElementById('quizProgressPercent');
     const progressBarEl = document.getElementById('quizProgressBar');
-    const statementEl = document.getElementById('quizStatementText');
+    const textAEl = app.querySelector('[data-choice-text="A"]');
+    const textBEl = app.querySelector('[data-choice-text="B"]');
     const prevBtn = document.getElementById('quizPrevBtn');
     const nextBtn = document.getElementById('quizNextBtn');
-    const optionButtons = app.querySelectorAll('.likert-option-btn');
+    const optionButtons = app.querySelectorAll('.ab-choice-card');
     const savingIndicator = document.getElementById('quizSavingStatus');
+
+    const groupLabels = {
+        EI: 'Kelompok 1 · Arah Energi (E / I)',
+        SN: 'Kelompok 2 · Menyerap Informasi (S / N)',
+        TF: 'Kelompok 3 · Mengambil Keputusan (T / F)',
+        JP: 'Kelompok 4 · Mengatur Hidup (J / P)'
+    };
 
     let questionShownAt = Date.now();
     let isSubmitting = false;
 
     function countAnswered() {
         return Object.keys(answers).length;
+    }
+
+    function buildOrderedAnswersArray() {
+        return questions.map(function (q) {
+            const val = answers[String(q.id)];
+            return (val === 'A' || val === 'B') ? val : null;
+        });
+    }
+
+    function validateBeforeFinish(fallbackRedirectUrl) {
+        if (typeof TipekamuMBTI !== 'undefined' && questions.length === 60) {
+            try {
+                TipekamuMBTI.dariJawaban(buildOrderedAnswersArray());
+                window.location.href = fallbackRedirectUrl;
+                return;
+            } catch (err) {
+                const firstMissing = questions.findIndex(function (q) {
+                    const v = answers[String(q.id)];
+                    return v !== 'A' && v !== 'B';
+                });
+                if (firstMissing !== -1) {
+                    currentIndex = firstMissing;
+                    renderQuestion();
+                }
+                if (window.Swal) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Jawaban Belum Lengkap',
+                        text: err.message || 'Lengkapi seluruh 60 soal sebelum melihat hasil.',
+                        confirmButtonColor: '#6C4CF1',
+                        background: '#FFFFFF',
+                        color: '#1F1B3A'
+                    });
+                }
+                return;
+            }
+        }
+        window.location.href = fallbackRedirectUrl;
     }
 
     function renderQuestion() {
@@ -58,15 +102,26 @@ document.addEventListener('DOMContentLoaded', function () {
         const answered = countAnswered();
         const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
 
-        numberEl.textContent = 'Pernyataan ' + (currentIndex + 1) + ' dari ' + total;
+        numberEl.textContent = 'Soal ' + (currentIndex + 1) + ' dari ' + total;
+        if (groupBadgeEl) {
+            groupBadgeEl.textContent = groupLabels[question.dimension_code] || question.dimension_code;
+        }
         percentEl.textContent = pct + '% selesai (' + answered + '/' + total + ')';
         progressBarEl.style.width = pct + '%';
-        statementEl.textContent = question.statement_text;
 
-        const savedVal = answers[String(question.id)];
+        if (textAEl) {
+            textAEl.textContent = question.statement_a || question.statement_text || '';
+        }
+        if (textBEl) {
+            textBEl.textContent = question.statement_b || '';
+        }
+
+        const savedChoice = answers[String(question.id)];
         optionButtons.forEach(function (btn) {
-            const val = parseInt(btn.getAttribute('data-value'), 10);
-            btn.classList.toggle('is-selected', savedVal !== undefined && Number(savedVal) === val);
+            const choice = btn.getAttribute('data-choice');
+            const selected = savedChoice !== undefined && String(savedChoice).toUpperCase() === choice;
+            btn.classList.toggle('is-selected', selected);
+            btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
             btn.disabled = isSubmitting;
         });
 
@@ -74,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
             prevBtn.disabled = currentIndex === 0 || isSubmitting;
         }
         if (nextBtn) {
-            const hasAnswerForCurrent = savedVal !== undefined;
+            const hasAnswerForCurrent = savedChoice === 'A' || savedChoice === 'B';
             nextBtn.disabled = !hasAnswerForCurrent || isSubmitting;
             nextBtn.textContent = currentIndex === total - 1 ? 'Lanjut ke Personalisasi' : 'Berikutnya';
         }
@@ -82,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
         questionShownAt = Date.now();
     }
 
-    async function submitAnswer(answerValue) {
+    async function submitAnswer(choice) {
         if (isSubmitting) {
             return;
         }
@@ -94,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         isSubmitting = true;
         const timeSpentMs = Math.max(0, Date.now() - questionShownAt);
-        optionButtons.forEach(b => { b.disabled = true; });
+        optionButtons.forEach(function (b) { b.disabled = true; });
         if (savingIndicator) {
             savingIndicator.classList.remove('d-none');
         }
@@ -109,7 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 body: JSON.stringify({
                     question_id: question.id,
-                    answer_value: answerValue,
+                    answer_choice: choice,
                     time_spent_ms: timeSpentMs,
                     question_index: currentIndex
                 })
@@ -124,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 throw new Error(data.message || 'Gagal menyimpan jawaban.');
             }
 
-            answers[String(question.id)] = answerValue;
+            answers[String(question.id)] = choice;
             try {
                 localStorage.setItem(storageKey, JSON.stringify({
                     answers: answers,
@@ -132,13 +187,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 }));
             } catch (e) {}
 
-            // Update selected state visually immediately
             optionButtons.forEach(function (btn) {
-                const val = parseInt(btn.getAttribute('data-value'), 10);
-                btn.classList.toggle('is-selected', val === answerValue);
+                const btnChoice = btn.getAttribute('data-choice');
+                btn.classList.toggle('is-selected', btnChoice === choice);
             });
 
-            // Smooth ~150ms transition before moving forward
             stageEl.classList.add('is-transitioning');
             setTimeout(function () {
                 isSubmitting = false;
@@ -146,13 +199,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     savingIndicator.classList.add('d-none');
                 }
 
-                if (data.checkpoint_url && [11, 23, 35].includes(currentIndex)) {
+                if (data.checkpoint_url && [14, 29, 44].includes(currentIndex)) {
                     window.location.href = data.checkpoint_url;
                     return;
                 }
 
                 if (data.completed_questions && data.redirect_url) {
-                    window.location.href = data.redirect_url;
+                    validateBeforeFinish(data.redirect_url);
                     return;
                 }
 
@@ -165,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 150);
         } catch (err) {
             isSubmitting = false;
-            optionButtons.forEach(b => { b.disabled = false; });
+            optionButtons.forEach(function (b) { b.disabled = false; });
             if (savingIndicator) {
                 savingIndicator.classList.add('d-none');
             }
@@ -185,9 +238,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     optionButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            const val = parseInt(btn.getAttribute('data-value'), 10);
-            if (!isNaN(val)) {
-                submitAnswer(val);
+            const choice = btn.getAttribute('data-choice');
+            if (choice === 'A' || choice === 'B') {
+                submitAnswer(choice);
             }
         });
     });
@@ -208,11 +261,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (nextBtn) {
         nextBtn.addEventListener('click', function () {
             const q = questions[currentIndex];
-            if (!q || answers[String(q.id)] === undefined || isSubmitting) {
+            const val = q ? answers[String(q.id)] : null;
+            if (!q || (val !== 'A' && val !== 'B') || isSubmitting) {
                 return;
             }
             if (currentIndex === questions.length - 1) {
-                window.location.href = app.dataset.contextUrl;
+                validateBeforeFinish(app.dataset.contextUrl);
                 return;
             }
             stageEl.classList.add('is-transitioning');
