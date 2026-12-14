@@ -59,13 +59,13 @@
                             </div>
                             <h2 class="h1 text-white mb-3">{{ $siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian' }}</h2>
                             <p class="mb-4" style="color: #EDE8FE;">
-                                Lanjutkan sesi tes kepribadianmu, baca ulang laporan lengkap 22 bagian, atau unduh arsip PDF pribadimu kapan saja.
+                                Lanjutkan sesi tes kepribadianmu, baca ulang laporan lengkap 30 bagian, atau unduh arsip PDF pribadimu kapan saja.
                             </p>
                         </div>
 
                         <div class="d-flex flex-wrap gap-2">
-                            <span class="tk-auth-feature-pill"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> 48 Pernyataan Reflektif</span>
-                            <span class="tk-auth-feature-pill"><i data-lucide="book-open" style="width:14px;height:14px;"></i> 22 Bab Lengkap</span>
+                            <span class="tk-auth-feature-pill"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> 60 Pernyataan Reflektif</span>
+                            <span class="tk-auth-feature-pill"><i data-lucide="book-open" style="width:14px;height:14px;"></i> 30 Bagian Lengkap</span>
                             <span class="tk-auth-feature-pill"><i data-lucide="file-down" style="width:14px;height:14px;"></i> PDF Siap Unduh</span>
                         </div>
                     </div>
