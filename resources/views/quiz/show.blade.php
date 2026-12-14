@@ -72,6 +72,6 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/tipekamu-mbti.js') }}"></script>
-    <script src="{{ asset('js/quiz.js') }}?v={{ filemtime(public_path('js/quiz.js')) }}"></script>
+    <script src="{{ \App\Support\PublicAsset::url('js/tipekamu-mbti.js') }}"></script>
+    <script src="{{ \App\Support\PublicAsset::url('js/quiz.js') }}"></script>
 @endpush
