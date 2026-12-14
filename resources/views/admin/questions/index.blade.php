@@ -47,10 +47,9 @@
                 <thead class="small text-secondary">
                     <tr>
                         <th style="width:70px;">Urut</th>
-                        <th style="width:100px;">Kode</th>
-                        <th style="width:90px;">Dimensi</th>
-                        <th>Pernyataan</th>
-                        <th style="width:100px;">Skoring</th>
+                        <th style="width:90px;">Kode</th>
+                        <th style="width:85px;">Dimensi</th>
+                        <th>Pasangan Pernyataan (A / B)</th>
                         <th style="width:90px;">Status</th>
                         <th class="text-end" style="width:200px;">Aksi</th>
                     </tr>
@@ -61,12 +60,12 @@
                             <td class="fw-bold">{{ $q->sort_order }}</td>
                             <td class="small font-monospace">{{ $q->question_code }}</td>
                             <td><span class="badge-editorial">{{ $q->dimension_code }}</span></td>
-                            <td class="small">{{ $q->statement_text }}</td>
                             <td class="small">
-                                @if($q->is_reversed)
-                                    <span class="badge rounded-pill" style="background-color:var(--sunshine-soft);color:var(--sunshine-dark);">Reversed</span>
+                                @if($q->statement_a && $q->statement_b)
+                                    <div><strong>A ({{ $q->option_a_letter ?? 'A' }}):</strong> {{ $q->statement_a }}</div>
+                                    <div class="text-secondary"><strong>B ({{ $q->option_b_letter ?? 'B' }}):</strong> {{ $q->statement_b }}</div>
                                 @else
-                                    <span class="badge rounded-pill bg-light text-dark border">Normal</span>
+                                    {{ $q->statement_text }}
                                 @endif
                             </td>
                             <td>
@@ -133,33 +132,24 @@
                 </div>
             </div>
 
-            <div>
-                <label class="form-label small fw-semibold">Teks Pernyataan</label>
-                <textarea name="statement_text" rows="3" minlength="10" maxlength="1000" class="form-control form-control-editorial" required>{{ $q->statement_text }}</textarea>
-                <div class="form-text small text-secondary">Minimal 10 karakter; gunakan kalimat reflektif yang netral dan mudah dipahami.</div>
-            </div>
-
             <div class="row g-3">
                 <div class="col-md-6">
-                    <div class="tk-modal-option-card h-100">
-                        <div class="form-check form-switch mb-0">
-                            <input type="hidden" name="is_reversed" value="0">
-                            <input class="form-check-input" type="checkbox" role="switch" name="is_reversed" value="1" id="rev{{ $q->id }}" {{ $q->is_reversed ? 'checked' : '' }}>
-                            <label class="form-check-label small fw-semibold" for="rev{{ $q->id }}">Reverse-scored (6 − jawaban)</label>
-                        </div>
-                        <div class="small text-secondary mt-1">Aktifkan jika pernyataan mengarah ke kutub berlawanan pada dimensi.</div>
-                    </div>
+                    <label class="form-label small fw-semibold">Pernyataan A (E / S / T / J)</label>
+                    <textarea name="statement_a" rows="3" minlength="4" maxlength="1000" class="form-control form-control-editorial" required>{{ $q->statement_a ?: $q->statement_text }}</textarea>
                 </div>
                 <div class="col-md-6">
-                    <div class="tk-modal-option-card h-100">
-                        <div class="form-check form-switch mb-0">
-                            <input type="hidden" name="is_active" value="0">
-                            <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" id="act{{ $q->id }}" {{ $q->is_active ? 'checked' : '' }}>
-                            <label class="form-check-label small fw-semibold" for="act{{ $q->id }}">Soal Aktif di Kuis</label>
-                        </div>
-                        <div class="small text-secondary mt-1">Hanya soal aktif yang ditampilkan kepada peserta tes baru.</div>
-                    </div>
+                    <label class="form-label small fw-semibold">Pernyataan B (I / N / F / P)</label>
+                    <textarea name="statement_b" rows="3" minlength="4" maxlength="1000" class="form-control form-control-editorial" required>{{ $q->statement_b ?: $q->statement_text }}</textarea>
                 </div>
+            </div>
+
+            <div class="tk-modal-option-card">
+                <div class="form-check form-switch mb-0">
+                    <input type="hidden" name="is_active" value="0">
+                    <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" id="act{{ $q->id }}" {{ $q->is_active ? 'checked' : '' }}>
+                    <label class="form-check-label small fw-semibold" for="act{{ $q->id }}">Soal Aktif di Kuis</label>
+                </div>
+                <div class="small text-secondary mt-1">Hanya soal aktif yang ditampilkan kepada peserta tes baru.</div>
             </div>
         </x-admin-modal>
     @endforeach
@@ -193,37 +183,28 @@
             </div>
             <div class="col-md-4">
                 <label class="form-label small fw-semibold">Urutan Tampil</label>
-                <input type="number" name="sort_order" value="49" min="1" max="999" class="form-control form-control-editorial" required>
+                <input type="number" name="sort_order" value="61" min="1" max="999" class="form-control form-control-editorial" required>
             </div>
-        </div>
-
-        <div>
-            <label class="form-label small fw-semibold">Teks Pernyataan</label>
-            <textarea name="statement_text" rows="3" minlength="10" maxlength="1000" class="form-control form-control-editorial" placeholder="Contoh: Saya merasa berenergi setelah berdiskusi ide dengan banyak orang." required></textarea>
-            <div class="form-text small text-secondary">Minimal 10 karakter; skala pilihan peserta adalah 1 (Sangat Tidak Setuju) hingga 5 (Sangat Setuju).</div>
         </div>
 
         <div class="row g-3">
             <div class="col-md-6">
-                <div class="tk-modal-option-card h-100">
-                    <div class="form-check form-switch mb-0">
-                        <input type="hidden" name="is_reversed" value="0">
-                        <input class="form-check-input" type="checkbox" role="switch" name="is_reversed" value="1" id="newRev">
-                        <label class="form-check-label small fw-semibold" for="newRev">Reverse-scored (6 − jawaban)</label>
-                    </div>
-                    <div class="small text-secondary mt-1">Gunakan untuk pernyataan dengan arah makna kebalikan dari kutub utama.</div>
-                </div>
+                <label class="form-label small fw-semibold">Pernyataan A (E / S / T / J)</label>
+                <textarea name="statement_a" rows="3" minlength="4" maxlength="1000" class="form-control form-control-editorial" placeholder="Contoh: Saya suka berkelompok" required></textarea>
             </div>
             <div class="col-md-6">
-                <div class="tk-modal-option-card h-100">
-                    <div class="form-check form-switch mb-0">
-                        <input type="hidden" name="is_active" value="0">
-                        <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" id="newAct" checked>
-                        <label class="form-check-label small fw-semibold" for="newAct">Aktifkan Soal Sekarang</label>
-                    </div>
-                    <div class="small text-secondary mt-1">Jika aktif, soal langsung masuk ke alur kuis sesuai nomor urutnya.</div>
-                </div>
+                <label class="form-label small fw-semibold">Pernyataan B (I / N / F / P)</label>
+                <textarea name="statement_b" rows="3" minlength="4" maxlength="1000" class="form-control form-control-editorial" placeholder="Contoh: Saya suka menyendiri" required></textarea>
             </div>
+        </div>
+
+        <div class="tk-modal-option-card">
+            <div class="form-check form-switch mb-0">
+                <input type="hidden" name="is_active" value="0">
+                <input class="form-check-input" type="checkbox" role="switch" name="is_active" value="1" id="newAct" checked>
+                <label class="form-check-label small fw-semibold" for="newAct">Aktifkan Soal Sekarang</label>
+            </div>
+            <div class="small text-secondary mt-1">Jika aktif, soal langsung masuk ke alur kuis sesuai nomor urutnya.</div>
         </div>
     </x-admin-modal>
 @endsection
