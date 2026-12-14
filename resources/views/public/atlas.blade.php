@@ -78,28 +78,39 @@
                 @if($firstQuestion)
                     <div class="col-lg-5">
                         <div class="paper-card p-4">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="badge-editorial">Coba Pertanyaan Pertama</span>
-                                <span class="small fw-bold" style="color: var(--violet);">1 / 60</span>
-                            </div>
-                            <p class="small text-secondary mb-3">Pilih salah satu pernyataan yang paling sesuai dengan dirimu:</p>
+                            @if(auth()->user()?->isAdmin())
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="badge-editorial">Mode Administrator</span>
+                                </div>
+                                <p class="small text-secondary mb-3">Akun administrator tidak dapat mengikuti tes kepribadian. Gunakan akun peserta jika ingin mencoba alur kuis.</p>
+                                <a href="{{ route('admin.dashboard') }}" class="btn btn-forest w-100">
+                                    <span>Buka Panel Admin</span>
+                                    <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i>
+                                </a>
+                            @else
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <span class="badge-editorial">Coba Pertanyaan Pertama</span>
+                                    <span class="small fw-bold" style="color: var(--violet);">1 / 60</span>
+                                </div>
+                                <p class="small text-secondary mb-3">Pilih salah satu pernyataan yang paling sesuai dengan dirimu:</p>
 
-                            <form method="POST" action="{{ route('atlas.preview') }}" id="atlasFirstQuestionForm">
-                                @csrf
-                                <input type="hidden" name="question_id" value="{{ $firstQuestion->id }}">
-                                <x-ab-choice
-                                    mode="form"
-                                    name="answer_choice"
-                                    :selected="$selectedPreviewChoice"
-                                    :statementA="$firstQuestion->statement_a ?: $firstQuestion->statement_text"
-                                    :statementB="$firstQuestion->statement_b ?: ''"
-                                    :compact="true"
-                                />
-                                <button type="submit" class="btn btn-forest w-100 mt-3">
-                                    <span>Simpan &amp; Lanjutkan Tes Gratis</span>
-                                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                                </button>
-                            </form>
+                                <form method="POST" action="{{ route('atlas.preview') }}" id="atlasFirstQuestionForm">
+                                    @csrf
+                                    <input type="hidden" name="question_id" value="{{ $firstQuestion->id }}">
+                                    <x-ab-choice
+                                        mode="form"
+                                        name="answer_choice"
+                                        :selected="$selectedPreviewChoice"
+                                        :statementA="$firstQuestion->statement_a ?: $firstQuestion->statement_text"
+                                        :statementB="$firstQuestion->statement_b ?: ''"
+                                        :compact="true"
+                                    />
+                                    <button type="submit" class="btn btn-forest w-100 mt-3">
+                                        <span>Simpan &amp; Lanjutkan Tes Gratis</span>
+                                        <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     </div>
                 @endif
@@ -153,10 +164,17 @@
                         <p class="small text-secondary mb-3">
                             Setiap kode 4 huruf (seperti <strong>INTJ</strong> atau <strong>ENFP</strong>) dibentuk dari kombinasi preferensi Anda pada empat spektrum psikologis berikut. Tidak ada huruf yang lebih baik—semuanya mencerminkan cara alami Anda mengisi energi dan mengambil keputusan.
                         </p>
-                        <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">
-                            <span>Cek Tipe Kepribadianmu</span>
-                            <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
-                        </a>
+                        @if(auth()->user()?->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-forest btn-sm">
+                                <span>Buka Panel Admin</span>
+                                <i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i>
+                            </a>
+                        @else
+                            <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">
+                                <span>Cek Tipe Kepribadianmu</span>
+                                <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+                            </a>
+                        @endif
                     </div>
                     <div class="col-lg-7">
                         <div class="row g-3">
