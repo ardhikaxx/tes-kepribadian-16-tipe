@@ -132,7 +132,7 @@
                                         </a>
                                         <a href="{{ route('laporan.show', $session) }}" class="btn btn-forest btn-sm">
                                             <i data-lucide="book-open" style="width:15px;height:15px;"></i>
-                                            <span>Laporan 22 Bagian</span>
+                                            <span>Laporan 30 Bagian</span>
                                         </a>
                                         @php $storyVer = \App\Support\PublicAsset::mtime(app_path('Services/StoryCardService.php')); @endphp
                                         <a href="{{ route('hasil.story', ['testSession' => $session, 'format' => '9x16', 'v' => $storyVer]) }}" class="btn btn-outline-forest btn-sm" title="Unduh Kartu Story 9:16 untuk WhatsApp & Instagram Story">
