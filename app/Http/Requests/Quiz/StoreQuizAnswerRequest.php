@@ -30,9 +30,20 @@ class StoreQuizAnswerRequest extends FormRequest
                 'integer',
                 Rule::exists('quiz_questions', 'id')->where('is_active', true),
             ],
-            'answer_value' => ['required', 'integer', 'between:1,5'],
+            'answer_choice' => ['required_without:answer_value', 'nullable', 'string', 'in:A,B,a,b'],
+            'answer_value' => ['nullable', 'integer', 'between:1,2'],
             'time_spent_ms' => ['nullable', 'integer', 'min:0', 'max:3600000'],
             'question_index' => ['nullable', 'integer', 'min:0', 'max:200'],
         ];
+    }
+
+    public function resolvedChoice(): string
+    {
+        $rawChoice = strtoupper(trim((string) $this->input('answer_choice', '')));
+        if ($rawChoice === 'A' || $rawChoice === 'B') {
+            return $rawChoice;
+        }
+
+        return (int) $this->input('answer_value', 1) === 2 ? 'B' : 'A';
     }
 }
