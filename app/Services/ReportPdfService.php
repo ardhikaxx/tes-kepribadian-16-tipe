@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\SiteSetting;
 use App\Models\TestResult;
+use App\Support\PublicAsset;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -116,11 +117,15 @@ class ReportPdfService
         $candidates = [];
 
         if (! empty($path)) {
-            $candidates[] = public_path(ltrim($path, '/'));
+            if ($resolved = PublicAsset::path($path)) {
+                $candidates[] = $resolved;
+            }
             $candidates[] = storage_path('app/public/'.ltrim($path, '/'));
         }
 
-        $candidates[] = public_path('images/types/'.strtolower($typeCode).'.webp');
+        if ($fallback = PublicAsset::path('images/types/'.strtolower($typeCode).'.webp')) {
+            $candidates[] = $fallback;
+        }
 
         foreach ($candidates as $filePath) {
             if (is_file($filePath) && is_readable($filePath)) {
@@ -162,8 +167,8 @@ class ReportPdfService
 
     private function resolveHeaderLogoLockupDataUri(): ?string
     {
-        $templatePath = public_path('images/story-template.webp');
-        if (! is_file($templatePath) || ! function_exists('imagecreatefromwebp')) {
+        $templatePath = PublicAsset::path('images/story-template.webp');
+        if ($templatePath === null || ! function_exists('imagecreatefromwebp')) {
             return null;
         }
 
