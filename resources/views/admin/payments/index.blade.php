@@ -2,7 +2,9 @@
 
 @section('title', 'Pembayaran PDF (DOKU)')
 @section('breadcrumb', 'Admin / Pembayaran PDF')
+@section('breadcrumb_mobile', 'Admin / Transaksi')
 @section('page_title', 'Transaksi Pembayaran PDF (DOKU)')
+@section('page_title_mobile', 'Pembayaran PDF')
 
 @section('content')
     <div class="row g-3 mb-3">
