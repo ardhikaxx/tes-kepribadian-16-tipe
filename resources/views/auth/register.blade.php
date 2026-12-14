@@ -70,7 +70,7 @@
                     <div class="tk-auth-showcase">
                         <div>
                             <div class="d-inline-flex align-items-center gap-2 bg-white rounded-pill px-3 py-2 mb-4">
-                                <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="26" height="26" style="display:block;">
+                                <img src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="26" height="26" style="display:block;">
                                 <span class="tk-brand-font" style="color: var(--ink); font-size: 1.15rem; line-height: 1;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</span>
                             </div>
                             <h2 class="h2 text-white mb-3">Mulai Perjalanan Mengenal Dirimu.</h2>
