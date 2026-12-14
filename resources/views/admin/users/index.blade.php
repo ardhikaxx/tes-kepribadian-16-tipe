@@ -3,6 +3,7 @@
 @section('title', 'Manajemen Pengguna')
 @section('breadcrumb', 'Admin / Pengguna')
 @section('page_title', 'Daftar Pengguna Terdaftar')
+@section('page_title_mobile', 'Pengguna')
 
 @section('content')
     <div class="paper-card p-3 p-md-4 mb-3">
