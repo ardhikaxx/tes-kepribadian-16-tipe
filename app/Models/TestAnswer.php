@@ -11,8 +11,18 @@ class TestAnswer extends Model
         'test_session_id',
         'question_id',
         'answer_value',
+        'answer_choice',
         'time_spent_ms',
     ];
+
+    public function resolvedChoice(): string
+    {
+        if (in_array($this->answer_choice, ['A', 'B'], true)) {
+            return $this->answer_choice;
+        }
+
+        return (int) $this->answer_value === 2 ? 'B' : 'A';
+    }
 
     /**
      * @return array<string, string>
