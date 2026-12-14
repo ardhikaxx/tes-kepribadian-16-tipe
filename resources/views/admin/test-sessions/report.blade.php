@@ -2,7 +2,9 @@
 
 @section('title', 'Inspeksi Laporan ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('breadcrumb', 'Admin / Sesi Tes / Detail / Laporan 30 Bagian')
+@section('breadcrumb_mobile', 'Admin / Laporan')
 @section('page_title', 'Inspeksi Laporan 30 Bagian')
+@section('page_title_mobile', 'Laporan Hasil')
 
 @section('content')
     <div class="paper-card p-4 mb-4">
