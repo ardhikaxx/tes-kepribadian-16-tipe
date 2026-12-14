@@ -14,29 +14,29 @@ beforeEach(function () {
     $this->seed(DatabaseSeeder::class);
 });
 
-test('seeded database has exact 48 questions (12 per dimension), 16 types, 256 compatibility pairs, and 22 base report sections', function () {
-    expect(QuizQuestion::query()->active()->count())->toBe(48);
+test('seeded database has exact 60 questions (15 per dimension), 16 types, 256 compatibility pairs, and 30 base report sections', function () {
+    expect(QuizQuestion::query()->active()->count())->toBe(60);
 
     foreach (['EI', 'SN', 'TF', 'JP'] as $code) {
-        expect(QuizQuestion::query()->active()->where('dimension_code', $code)->count())->toBe(12);
+        expect(QuizQuestion::query()->active()->where('dimension_code', $code)->count())->toBe(15);
     }
 
     expect(PersonalityType::query()->count())->toBe(16);
     expect(PersonalityCompatibility::query()->count())->toBe(256);
-    expect(ReportSectionTemplate::query()->where('personality_type_code', 'ALL')->count())->toBe(22);
+    expect(ReportSectionTemplate::query()->where('personality_type_code', 'ALL')->count())->toBe(30);
 });
 
 test('all public editorial pages render cleanly', function () {
     $this->get('/')
         ->assertOk()
         ->assertSee('Kenali Pola Dirimu')
-        ->assertSee('Gambaran 22 Bagian Laporan Pribadimu')
-        ->assertSee('Kenali Pola &amp; Kekuatanmu', false)
-        ->assertSee('Karier, Komunikasi &amp; Kecocokan', false)
-        ->assertSee('Keluarga, Stres &amp; Pertumbuhan', false)
-        ->assertSee('Panduan Nyata &amp; Aksi 30 Hari', false)
-        ->assertSee('Tipe dan Ringkasan Utamamu')
-        ->assertSee('Rencana Aksi 30 Hari')
+        ->assertSee('Gambaran 30 Bagian Laporan Pribadimu')
+        ->assertSee('Mengenal Diri, Kekuatan &amp; Tantangan', false)
+        ->assertSee('Kerja, Karier &amp; Belajar', false)
+        ->assertSee('Relasi &amp; Dinamika 16 Tipe', false)
+        ->assertSee('Bertumbuh &amp; Rencana 30 Hari', false)
+        ->assertSee('Ringkasan tipemu')
+        ->assertSee('Rencana 30 hari')
         ->assertDontSee('PDF Gratis')
         ->assertDontSee('100% Gratis')
         ->assertDontSee('100% gratis selamanya')
