@@ -38,7 +38,7 @@
 <div class="d-flex flex-column w-100 h-100 min-h-0">
     <a href="{{ route('admin.dashboard') }}" class="admin-brand-header text-decoration-none text-white mb-3">
         <span class="admin-brand-logo-wrap">
-            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="28" height="28" style="display:block;">
+            <img src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}" width="28" height="28" style="display:block;">
         </span>
         <div class="min-w-0 flex-grow-1">
             <div class="tk-brand-font text-white" style="line-height:1.1; font-size: 1.32rem;">{{ $siteSettings['site_name'] ?? 'TipeKamu' }}</div>
