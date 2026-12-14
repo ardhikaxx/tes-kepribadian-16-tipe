@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Laporan 22 Bagian: ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('title', 'Laporan 30 Bagian: ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('robots', 'noindex, nofollow')
 
 @section('content')
@@ -10,12 +10,12 @@
             <div class="editorial-container position-relative" style="z-index: 2;">
                 <div class="row align-items-center g-3">
                     <div class="col-lg-8 d-flex align-items-center gap-3">
-                        <img src="{{ $type->illustration_url }}" alt="{{ $type->type_code }}" class="rounded-3 shadow-sm flex-shrink-0" style="width: 130px; height: auto;" data-no-float draggable="false">
+                        <img src="{{ $type->illustration_url }}" alt="{{ $type->type_code }}" width="688" height="757" class="rounded-3 flex-shrink-0" style="width: 108px; height: auto;" data-no-float draggable="false">
                         <div>
                             <h1 class="h2 mb-1">{{ $preferredName }} — <span class="tk-highlight-inline" style="font-size: 0.9em;">{{ $result->result_type_code }}</span></h1>
                             <div class="fw-semibold" style="color: var(--violet-dark);">{{ $type->nickname }} &middot; {{ $type->family_name }}</div>
                             <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
-                                <span class="small text-secondary">Arsip Laporan Lengkap 22 Bagian</span>
+                                <span class="small text-secondary">Arsip Laporan Lengkap 30 Bagian</span>
                                 <span class="badge rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1" style="background-color: var(--violet-soft); color: var(--violet-dark); font-size: 0.72rem; font-weight: 700;">
                                     <i data-lucide="shield-check" style="width:12px;height:12px;"></i>
                                     <span>Mode Baca Terlindungi</span>
@@ -56,7 +56,7 @@
 
                 <!-- Mobile Dropdown / Scrollable Pills -->
                 <div class="d-lg-none mb-3">
-                    <label for="reportMobileSelect" class="form-label small fw-semibold text-secondary mb-1">Pilih Bab Laporan (22 Bagian)</label>
+                    <label for="reportMobileSelect" class="form-label small fw-semibold text-secondary mb-1">Pilih Bab Laporan (30 Bagian)</label>
                     <select id="reportMobileSelect" class="form-select form-select-editorial mb-2">
                         @foreach($sections as $sec)
                             <option value="{{ $sec['section_number'] }}">
@@ -70,7 +70,7 @@
                     <!-- Desktop Sidebar TOC -->
                     <aside class="col-lg-4 d-none d-lg-block">
                         <div class="paper-card p-3 report-sidebar">
-                            <div class="small fw-bold text-secondary px-2 mb-2">DAFTAR ISI (22 BAGIAN)</div>
+                            <div class="small fw-bold text-secondary px-2 mb-2">DAFTAR ISI (30 BAGIAN)</div>
                             <div class="d-flex flex-column gap-1">
                                 @foreach($sections as $sec)
                                     <button type="button" class="report-nav-item" data-jump-section="{{ $sec['section_number'] }}">
@@ -102,22 +102,17 @@
 
                                 @foreach($sections as $sec)
                                     <article data-report-section="{{ $sec['section_number'] }}" class="{{ $sec['section_number'] === 1 ? '' : 'd-none' }}">
-                                        <div class="small fw-bold text-secondary mb-1">BAGIAN {{ str_pad((string)$sec['section_number'], 2, '0', STR_PAD_LEFT) }}</div>
+                                        <div class="small fw-bold text-secondary mb-1">
+                                            @if(!empty($sec['bab_number']))
+                                                BAB {{ $sec['bab_number'] }}: {{ strtoupper((string) ($sec['bab_title'] ?? '')) }} &middot;
+                                            @endif
+                                            BAGIAN {{ str_pad((string)$sec['section_number'], 2, '0', STR_PAD_LEFT) }}
+                                        </div>
                                         <h2 class="h2 mb-4">{{ $sec['section_title'] }}</h2>
-
-                                        @if($sec['section_number'] === 3)
-                                            <div class="soft-surface p-3 p-md-4 mb-4">
-                                                <x-spectrum-bars :axes="$axes" />
-                                            </div>
-                                        @endif
 
                                         <div class="editorial-prose">
                                             {!! $sec['content_html'] !!}
                                         </div>
-
-                                        @if($sec['section_number'] === 11)
-                                            <x-report-compatibility-table :matrix="$compatibilityMatrix" />
-                                        @endif
 
                                         @if(!empty($sec['work_context_note']) || !empty($sec['family_context_note']))
                                             <div class="row g-3 mt-4 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
@@ -152,12 +147,12 @@
                                     @if($hasPaidPdfAccess)
                                         <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">
                                             <i data-lucide="download" style="width:15px;height:15px;"></i>
-                                            <span>Unduh PDF 22 Halaman</span>
+                                            <span>Unduh PDF 30 Bagian</span>
                                         </a>
                                     @else
                                         <a href="{{ route('laporan.pembayaran.show', $session) }}" class="btn btn-peach btn-sm">
                                             <i data-lucide="lock" style="width:15px;height:15px;"></i>
-                                            <span>Unduh PDF 22 Halaman &middot; Rp {{ number_format($pdfPrice, 0, ',', '.') }}</span>
+                                            <span>Unduh PDF 30 Bagian &middot; Rp {{ number_format($pdfPrice, 0, ',', '.') }}</span>
                                         </a>
                                     @endif
 
@@ -182,7 +177,7 @@
             </div>
             <h2 id="reportShieldTitle" class="h4 mb-2">Tampilan Laporan Disembunyikan</h2>
             <p id="reportShieldMessage" class="small text-secondary mb-0">
-                Halaman laporan 22 bagian dilindungi dari tangkapan layar, berbagi layar, pemblokan, dan penyalinan teks.
+                Halaman laporan 30 bagian dilindungi dari tangkapan layar, berbagi layar, pemblokan, dan penyalinan teks.
             </p>
             <div id="reportShieldTimerBox" class="tk-swal-delay-box d-none">
                 <div>Mohon tunggu sebelum melanjutkan membaca:</div>
