@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\QuizQuestion;
 use App\Models\TestSession;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,9 +42,11 @@ class TestSessionManagementController extends Controller
         }
 
         $sessions = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(15)->withQueryString();
+        $totalQuestions = QuizQuestion::query()->active()->count();
 
         return view('admin.test-sessions.index', [
             'sessions' => $sessions,
+            'totalQuestions' => $totalQuestions > 0 ? $totalQuestions : 60,
             'status' => $status,
             'type' => $type,
             'search' => $search,
