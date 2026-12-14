@@ -147,12 +147,12 @@
                             <div class="soft-surface p-4 h-100 d-flex flex-column justify-content-between gap-3">
                                 <div class="tk-about-bridge-logos">
                                     <div class="d-inline-flex align-items-center gap-2">
-                                        <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo TipeKamu" width="32" height="32">
+                                        <img src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}" alt="Logo TipeKamu" width="32" height="32">
                                         <span class="tk-brand-font" style="font-size: 1.3rem; color: var(--ink);">TipeKamu</span>
                                     </div>
                                     <span class="tk-about-bridge-x" aria-hidden="true">&times;</span>
                                     <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" aria-label="Website Resmi P2JAPSI">
-                                        <img src="{{ asset('images/p2japsi/p2japsi-logo.webp') }}?v={{ filemtime(public_path('images/p2japsi/p2japsi-logo.webp')) }}" alt="Logo P2JAPSI – Layanan Jasa Psikologi" class="tk-about-p2japsi-logo" width="640" height="295">
+                                        <img src="{{ \App\Support\PublicAsset::url('images/p2japsi/p2japsi-logo.webp') }}" alt="Logo P2JAPSI – Layanan Jasa Psikologi" class="tk-about-p2japsi-logo" width="640" height="295">
                                     </a>
                                 </div>
 
@@ -204,7 +204,7 @@
                                         <circle cx="350" cy="340" r="14" fill="#FFC93C"/>
                                     </svg>
                                     <img
-                                        src="{{ asset('images/p2japsi/sitti-rahmah-marsidi.webp') }}?v={{ filemtime(public_path('images/p2japsi/sitti-rahmah-marsidi.webp')) }}"
+                                        src="{{ \App\Support\PublicAsset::url('images/p2japsi/sitti-rahmah-marsidi.webp') }}"
                                         alt="Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog — Founder P2JAPSI dan TipeKamu"
                                         class="tk-about-founder-img"
                                         width="405"
@@ -231,7 +231,7 @@
 
                                     <div class="tk-founder-mini-intro">
                                         <div class="tk-founder-mini-avatar" aria-hidden="true">
-                                            <img src="{{ asset('images/p2japsi/sitti-rahmah-marsidi.webp') }}?v={{ filemtime(public_path('images/p2japsi/sitti-rahmah-marsidi.webp')) }}" alt="">
+                                            <img src="{{ \App\Support\PublicAsset::url('images/p2japsi/sitti-rahmah-marsidi.webp') }}" alt="">
                                         </div>
                                         <p class="small text-secondary mb-0">
                                             Nama lengkap saya <strong class="text-dark">Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog</strong> — Founder P2JAPSI dan penggagas TipeKamu dengan semangat <em>#melayani dengan hati dan empati</em>.
