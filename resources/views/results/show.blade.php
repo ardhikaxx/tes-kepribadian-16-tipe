@@ -8,20 +8,25 @@
     <section class="tk-subhero tk-subhero-{{ $type->family_slug }}">
         <div class="focused-container text-center position-relative" style="z-index: 2;">
             <div class="my-3">
-                <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" class="img-fluid rounded-4 shadow" style="max-width: 330px; width: 100%; height: auto;">
+                <img src="{{ $type->illustration_url }}" alt="Ilustrasi {{ $type->type_code }}" width="688" height="757" class="img-fluid rounded-4 shadow-sm" style="max-width: 230px; width: 100%; height: auto;">
             </div>
 
             <h1 class="tk-subhero-title mt-3 mb-2">
                 <span class="tk-highlight-inline">{{ $type->type_code }}</span> {{ $type->nickname }}
             </h1>
-            <div class="small text-secondary mb-2">Keluarga {{ $type->family_name }} &middot; Hasil Asesmen Pribadi untuk <strong>{{ $preferredName }}</strong></div>
+            <div class="small text-secondary mb-2">
+                Keluarga {{ $type->family_name }} &middot; Pemilik Laporan: <strong>{{ $preferredName }}</strong>
+                @if(!empty($type->cognitive_stack))
+                    &middot; Urutan alat pikir: <strong>{{ $type->cognitive_stack }}</strong>
+                @endif
+            </div>
             <p class="text-secondary mb-4" style="max-width: 580px; margin: 0 auto;">{{ $type->short_summary }}</p>
 
             <!-- Primary CTAs -->
             <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-3">
                 <a href="{{ route('laporan.show', $session) }}" class="btn btn-hero-white">
                     <i data-lucide="book-open" style="width:17px;height:17px;"></i>
-                    <span>Baca Laporan Lengkap 22 Bagian</span>
+                    <span>Baca Laporan Lengkap 30 Bagian</span>
                 </a>
                 <a href="{{ route('hasil.story', ['testSession' => $session, 'v' => filemtime(app_path('Services/StoryCardService.php'))]) }}" class="btn btn-forest">
                     <i data-lucide="share-2" style="width:17px;height:17px;"></i>
