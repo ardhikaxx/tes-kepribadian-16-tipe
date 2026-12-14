@@ -18,9 +18,13 @@
                 <p class="fw-bold mb-3" style="color: var(--ink);">Jelajahi</p>
                 <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
                     <li><a href="{{ route('atlas') }}" class="text-secondary">Atlas 16 Tipe</a></li>
-                    <li><a href="{{ route('blog.index') }}" class="text-secondary">Jurnal &amp; Artikel</a></li>
+                    <li><a href="{{ route('blog.index') }}" class="text-secondary">Artikel</a></li>
                     <li><a href="{{ route('page.tentang') }}" class="text-secondary">Tentang Kami</a></li>
-                    <li><a href="{{ route('tes.start') }}" class="text-secondary">Mulai Tes</a></li>
+                    @if(auth()->user()?->isAdmin())
+                        <li><a href="{{ route('admin.dashboard') }}" class="text-secondary">Panel Admin</a></li>
+                    @else
+                        <li><a href="{{ route('tes.start') }}" class="text-secondary">Mulai Tes</a></li>
+                    @endif
                 </ul>
             </div>
             <div class="col-6 col-lg-3">
