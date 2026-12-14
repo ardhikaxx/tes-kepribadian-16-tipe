@@ -9,6 +9,9 @@ class ReportSectionTemplate extends Model
     protected $fillable = [
         'section_number',
         'section_title',
+        'bab_number',
+        'bab_title',
+        'bab_subtitle',
         'personality_type_code',
         'content_body',
         'work_context_note',
@@ -22,6 +25,7 @@ class ReportSectionTemplate extends Model
     {
         return [
             'section_number' => 'integer',
+            'bab_number' => 'integer',
         ];
     }
 }
