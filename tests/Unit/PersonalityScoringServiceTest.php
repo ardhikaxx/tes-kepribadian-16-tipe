@@ -1,118 +1,88 @@
 <?php
 
-use App\Models\PersonalityDimension;
 use App\Services\PersonalityScoringService;
-use Illuminate\Support\Collection;
 
-function makeDimension(string $code, string $low, string $lowLabel, string $high, string $highLabel, string $tieBreak, int $threshold = 15): PersonalityDimension
-{
-    return new PersonalityDimension([
-        'code' => $code,
-        'name' => $code,
-        'low_letter' => $low,
-        'low_label' => $lowLabel,
-        'high_letter' => $high,
-        'high_label' => $highLabel,
-        'tie_break_letter' => $tieBreak,
-        'midpoint_threshold' => $threshold,
-        'sort_order' => 1,
-    ]);
-}
-
-function makeAnswers(array $pairs): Collection
-{
-    return collect($pairs)->map(fn (array $item) => (object) [
-        'answer_value' => $item[0],
-        'is_reversed' => $item[1],
-    ]);
-}
-
-test('effective score calculates normal and reversed items accurately', function () {
+test('dariSkor matches exact TipekamuMBTI example and percentage rounding', function () {
     $service = new PersonalityScoringService;
 
-    expect($service->calculateEffectiveScore(1, false))->toBe(1)
-        ->and($service->calculateEffectiveScore(5, false))->toBe(5)
-        ->and($service->calculateEffectiveScore(1, true))->toBe(5)
-        ->and($service->calculateEffectiveScore(2, true))->toBe(4)
-        ->and($service->calculateEffectiveScore(3, true))->toBe(3)
-        ->and($service->calculateEffectiveScore(4, true))->toBe(2)
-        ->and($service->calculateEffectiveScore(5, true))->toBe(1);
+    // Example 1 from TipekamuMBTI docblock
+    $result = $service->scoreFromLetterCounts([
+        'E' => 10, 'I' => 5,
+        'S' => 6, 'N' => 9,
+        'T' => 8, 'F' => 7,
+        'J' => 11, 'P' => 4,
+    ]);
+
+    expect($result['type_code'])->toBe('ENTJ')
+        ->and($result['tipe'])->toBe('ENTJ')
+        ->and($result['skor'])->toBe([
+            'E' => 10, 'I' => 5,
+            'S' => 6, 'N' => 9,
+            'T' => 8, 'F' => 7,
+            'J' => 11, 'P' => 4,
+        ])
+        ->and($result['persentase'])->toBe([
+            'E' => 67, 'I' => 33,
+            'S' => 40, 'N' => 60,
+            'T' => 53, 'F' => 47,
+            'J' => 73, 'P' => 27,
+        ])
+        ->and($result['flexible_axes'])->toBe(['TF']); // 8 vs 7 is 53% vs 47% (diff <= 1)
 });
 
-test('scoring handles minimum, maximum, and exact midpoint with tie-breaker across all 4 dimensions', function () {
+test('dariJawaban matches exact TipekamuMBTI 60-answer array example', function () {
     $service = new PersonalityScoringService;
 
-    $ei = makeDimension('EI', 'I', 'Introvert', 'E', 'Ekstrovert', 'E');
-    $sn = makeDimension('SN', 'S', 'Sensing', 'N', 'Intuition', 'S');
-    $tf = makeDimension('TF', 'T', 'Thinking', 'F', 'Feeling', 'T');
-    $jp = makeDimension('JP', 'P', 'Perceiving', 'J', 'Judging', 'J');
+    // Example 2 from TipekamuMBTI docblock:
+    // Group 1: 10 A, 5 B -> E(10) I(5)
+    // Group 2: 6 A, 9 B  -> S(6) N(9)
+    // Group 3: 8 A, 7 B  -> T(8) F(7)
+    // Group 4: 11 A, 4 B -> J(11) P(4)
+    $answers = str_split(
+        'AAAAAAAAAABBBBB'.
+        'AAAAAABBBBBBBBB'.
+        'AAAAAAAABBBBBBB'.
+        'AAAAAAAAAAABBBB'
+    );
 
-    // Minimum raw = 12 -> h = -100, dominant 100% low letter
-    $minAnswers = makeAnswers(array_merge(
-        array_fill(0, 6, [1, false]),
-        array_fill(0, 6, [5, true])
-    ));
-    $minEi = $service->scoreDimension($ei, $minAnswers);
-    $minJp = $service->scoreDimension($jp, $minAnswers);
+    $result = $service->scoreFromAnswersArray($answers);
 
-    expect($minEi['raw_score'])->toBe(12)
-        ->and($minEi['axis_value'])->toBe(-100)
-        ->and($minEi['dominant_letter'])->toBe('I')
-        ->and($minEi['dominant_percentage'])->toBe(100)
-        ->and($minEi['other_percentage'])->toBe(0)
-        ->and($minEi['is_flexible'])->toBeFalse()
-        ->and($minJp['dominant_letter'])->toBe('P');
-
-    // Maximum raw = 60 -> h = +100, dominant 100% high letter
-    $maxAnswers = makeAnswers(array_merge(
-        array_fill(0, 6, [5, false]),
-        array_fill(0, 6, [1, true])
-    ));
-    $maxSn = $service->scoreDimension($sn, $maxAnswers);
-    $maxJp = $service->scoreDimension($jp, $maxAnswers);
-
-    expect($maxSn['raw_score'])->toBe(60)
-        ->and($maxSn['axis_value'])->toBe(100)
-        ->and($maxSn['dominant_letter'])->toBe('N')
-        ->and($maxSn['dominant_percentage'])->toBe(100)
-        ->and($maxSn['other_percentage'])->toBe(0)
-        ->and($maxJp['dominant_letter'])->toBe('J');
-
-    // Exact midpoint raw = 36 -> h = 0 -> uses tie-breaker (E, S, T, J) and 50/50%
-    $midAnswers = makeAnswers(array_fill(0, 12, [3, false]));
-    expect($service->scoreDimension($ei, $midAnswers)['dominant_letter'])->toBe('E')
-        ->and($service->scoreDimension($sn, $midAnswers)['dominant_letter'])->toBe('S')
-        ->and($service->scoreDimension($tf, $midAnswers)['dominant_letter'])->toBe('T')
-        ->and($service->scoreDimension($jp, $midAnswers)['dominant_letter'])->toBe('J')
-        ->and($service->scoreDimension($sn, $midAnswers)['dominant_percentage'])->toBe(50)
-        ->and($service->scoreDimension($sn, $midAnswers)['other_percentage'])->toBe(50)
-        ->and($service->scoreDimension($sn, $midAnswers)['is_flexible'])->toBeTrue();
+    expect($result['type_code'])->toBe('ENTJ')
+        ->and($result['skor']['E'])->toBe(10)
+        ->and($result['persentase']['E'])->toBe(67)
+        ->and($result['persentase']['I'])->toBe(33);
 });
 
-test('flexible zone threshold boundary and percentage sum invariant hold', function () {
+test('scoring handles 100% A (ESTJ) and 100% B (INFP) extremes', function () {
     $service = new PersonalityScoringService;
-    $tf = makeDimension('TF', 'T', 'Thinking', 'F', 'Feeling', 'T', 15);
 
-    // raw = 39 -> h = round(((39-36)/24)*100) = round(12.5) = 13 <= 15 (flexible)
-    $answersFlex = makeAnswers(array_merge(
-        array_fill(0, 9, [3, false]),
-        array_fill(0, 3, [4, false])
-    ));
-    $resFlex = $service->scoreDimension($tf, $answersFlex);
-    expect($resFlex['raw_score'])->toBe(39)
-        ->and($resFlex['axis_value'])->toBe(13)
-        ->and($resFlex['is_flexible'])->toBeTrue()
-        ->and($resFlex['dominant_letter'])->toBe('F')
-        ->and($resFlex['dominant_percentage'] + $resFlex['other_percentage'])->toBe(100);
+    $allA = array_fill(0, 60, 'A');
+    $estj = $service->scoreFromAnswersArray($allA);
+    expect($estj['type_code'])->toBe('ESTJ')
+        ->and($estj['persentase'])->toBe(['E' => 100, 'I' => 0, 'S' => 100, 'N' => 0, 'T' => 100, 'F' => 0, 'J' => 100, 'P' => 0])
+        ->and($estj['flexible_axes'])->toBe([]);
 
-    // raw = 40 -> h = round(((40-36)/24)*100) = round(16.67) = 17 > 15 (not flexible)
-    $answersFirm = makeAnswers(array_merge(
-        array_fill(0, 8, [3, false]),
-        array_fill(0, 4, [4, false])
-    ));
-    $resFirm = $service->scoreDimension($tf, $answersFirm);
-    expect($resFirm['raw_score'])->toBe(40)
-        ->and($resFirm['axis_value'])->toBe(17)
-        ->and($resFirm['is_flexible'])->toBeFalse()
-        ->and($resFirm['dominant_percentage'] + $resFirm['other_percentage'])->toBe(100);
+    $allB = array_fill(0, 60, 'B');
+    $infp = $service->scoreFromAnswersArray($allB);
+    expect($infp['type_code'])->toBe('INFP')
+        ->and($infp['persentase'])->toBe(['E' => 0, 'I' => 100, 'S' => 0, 'N' => 100, 'T' => 0, 'F' => 100, 'J' => 0, 'P' => 100]);
+});
+
+test('scoring throws clear validation exceptions for incomplete or invalid answers and scores', function () {
+    $service = new PersonalityScoringService;
+
+    expect(fn () => $service->scoreFromAnswersArray(array_fill(0, 59, 'A')))
+        ->toThrow(RangeException::class, 'Lengkapi seluruh 60 soal');
+
+    $bad = array_fill(0, 60, 'A');
+    $bad[19] = null; // Group 2, soal 5
+    expect(fn () => $service->scoreFromAnswersArray($bad))
+        ->toThrow(InvalidArgumentException::class, 'Pilih A atau B pada kelompok 2, soal 5.');
+
+    expect(fn () => $service->scoreFromLetterCounts([
+        'E' => 10, 'I' => 4,
+        'S' => 6, 'N' => 9,
+        'T' => 8, 'F' => 7,
+        'J' => 11, 'P' => 4,
+    ]))->toThrow(RangeException::class, 'Skor E dan I harus berupa bilangan bulat 0–15 dengan total 15.');
 });
