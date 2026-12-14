@@ -89,9 +89,9 @@
             </div>
         </div>
 
-        <div class="paper-card p-4">
+        <div class="paper-card p-3 p-md-4">
             <h2 class="h5 mb-3">Parameter Algoritma Skoring per Dimensi</h2>
-            <div class="table-responsive">
+            <div class="table-responsive tk-responsive-table">
                 <table class="table align-middle mb-0">
                     <thead class="small text-secondary">
                         <tr>
@@ -104,12 +104,12 @@
                     <tbody>
                         @foreach($dimensions as $dim)
                             <tr>
-                                <td class="fw-bold">{{ $dim->code }} · {{ $dim->name }}</td>
-                                <td class="small text-secondary">{{ $dim->low_letter }} ({{ $dim->low_label }}) / {{ $dim->high_letter }} ({{ $dim->high_label }})</td>
-                                <td>
+                                <td data-label="Dimensi" class="tk-cell-full tk-order-1 fw-bold">{{ $dim->code }} · {{ $dim->name }}</td>
+                                <td data-label="Kutub Negatif / Positif" class="tk-cell-boxed tk-order-2 small text-secondary">{{ $dim->low_letter }} ({{ $dim->low_label }}) / {{ $dim->high_letter }} ({{ $dim->high_label }})</td>
+                                <td data-label="Midpoint (0–50)" class="tk-cell-span-3 tk-order-3">
                                     <input type="number" min="0" max="50" name="dimensions[{{ $dim->code }}][midpoint_threshold]" value="{{ $dim->midpoint_threshold }}" class="form-control form-control-editorial" required>
                                 </td>
-                                <td>
+                                <td data-label="Tie-Breaker" class="tk-cell-span-3 tk-order-4">
                                     <select name="dimensions[{{ $dim->code }}][tie_break_letter]" class="form-select form-select-editorial" required>
                                         <option value="{{ $dim->high_letter }}" {{ $dim->tie_break_letter === $dim->high_letter ? 'selected' : '' }}>{{ $dim->high_letter }} ({{ $dim->high_label }})</option>
                                         <option value="{{ $dim->low_letter }}" {{ $dim->tie_break_letter === $dim->low_letter ? 'selected' : '' }}>{{ $dim->low_letter }} ({{ $dim->low_label }})</option>
