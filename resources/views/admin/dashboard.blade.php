@@ -78,8 +78,8 @@
     </div>
 
     <!-- Latest Results Table -->
-    <div class="paper-card p-4">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="paper-card p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 class="h5 mb-0">Hasil Tes Terbaru</h2>
             <a href="{{ route('admin.test-sessions.index') }}" class="btn btn-outline-forest btn-sm">Semua Sesi Tes</a>
         </div>
@@ -87,7 +87,7 @@
         @if($latestResults->isEmpty())
             <p class="text-secondary small mb-0">Belum ada hasil tes yang diselesaikan.</p>
         @else
-            <div class="table-responsive">
+            <div class="table-responsive tk-responsive-table">
                 <table class="table align-middle mb-0">
                     <thead class="small text-secondary">
                         <tr>
@@ -100,17 +100,19 @@
                     <tbody>
                         @foreach($latestResults as $res)
                             <tr>
-                                <td>
+                                <td data-label="Peserta" class="tk-cell-span-4 tk-order-1">
                                     <div class="fw-semibold">{{ $res->user?->name ?? '-' }}</div>
                                     <div class="small text-secondary">{{ $res->user?->email ?? '' }}</div>
                                 </td>
-                                <td>
+                                <td data-label="Hasil Tipe" class="tk-cell-span-2 tk-cell-end tk-order-2">
                                     <span class="badge-editorial">{{ $res->result_type_code }} · {{ $res->personalityType?->nickname }}</span>
                                 </td>
-                                <td class="small text-secondary">{{ ($res->testSession?->completed_at ?? $res->created_at)?->translatedFormat('d M Y, H:i') }}</td>
-                                <td class="text-end">
+                                <td data-label="Selesai" class="tk-cell-inline tk-order-3 small text-secondary">{{ ($res->testSession?->completed_at ?? $res->created_at)?->translatedFormat('d M Y, H:i') }}</td>
+                                <td data-label="Aksi" class="text-end tk-cell-actions tk-order-4">
                                     @if($res->testSession)
-                                        <a href="{{ route('admin.test-sessions.show', $res->testSession) }}" class="btn btn-outline-forest btn-sm">Detail</a>
+                                        <div class="d-inline-flex flex-wrap align-items-center justify-content-end gap-2">
+                                            <a href="{{ route('admin.test-sessions.show', $res->testSession) }}" class="btn btn-outline-forest btn-sm">Detail</a>
+                                        </div>
                                     @endif
                                 </td>
                             </tr>
