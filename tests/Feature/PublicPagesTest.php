@@ -8,6 +8,7 @@ use App\Models\QuizQuestion;
 use App\Models\ReportSectionTemplate;
 use App\Models\SiteSetting;
 use App\Models\User;
+use App\Support\PublicAsset;
 use Database\Seeders\DatabaseSeeder;
 
 beforeEach(function () {
@@ -178,4 +179,27 @@ test('search engine verification meta tags and blog pagination canonicals render
         ->assertOk()
         ->assertSee('<link rel="canonical" href="'.route('blog.index', ['page' => 2]).'">', false)
         ->assertSee('<link rel="prev" href="'.route('blog.index').'">', false);
+});
+
+test('public asset helper resolves document root fallback and never crashes when file is absent', function () {
+    $originalPublic = public_path();
+    $tempEmptyPublic = storage_path('framework/testing/empty-public');
+    if (! is_dir($tempEmptyPublic)) {
+        mkdir($tempEmptyPublic, 0755, true);
+    }
+
+    app()->usePublicPath($tempEmptyPublic);
+    $_SERVER['DOCUMENT_ROOT'] = $originalPublic;
+
+    try {
+        expect(PublicAsset::path('images/types/intj.webp'))
+            ->toBe($originalPublic.DIRECTORY_SEPARATOR.'images'.DIRECTORY_SEPARATOR.'types'.DIRECTORY_SEPARATOR.'intj.webp');
+        expect(PublicAsset::url('images/does-not-exist.webp'))
+            ->toBe(asset('images/does-not-exist.webp'));
+
+        $this->get('/')->assertOk();
+    } finally {
+        app()->usePublicPath($originalPublic);
+        @rmdir($tempEmptyPublic);
+    }
 });
