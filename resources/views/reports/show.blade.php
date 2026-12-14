@@ -24,7 +24,7 @@
                         </div>
                     </div>
                     <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
-                        @php $storyVer = filemtime(app_path('Services/StoryCardService.php')); @endphp
+                        @php $storyVer = \App\Support\PublicAsset::mtime(app_path('Services/StoryCardService.php')); @endphp
                         <a href="{{ route('hasil.show', $session) }}" class="btn btn-outline-forest btn-sm">Ringkasan Hasil</a>
                         <a href="{{ route('hasil.story', ['testSession' => $session, 'format' => '9x16', 'v' => $storyVer]) }}" class="btn btn-forest btn-sm" title="Unduh Kartu Story 9:16">
                             <i data-lucide="smartphone" style="width:15px;height:15px;"></i>
@@ -177,6 +177,6 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/report.js') }}"></script>
-    <script src="{{ asset('js/report-protection.js') }}?v={{ filemtime(public_path('js/report-protection.js')) }}"></script>
+    <script src="{{ \App\Support\PublicAsset::url('js/report.js') }}"></script>
+    <script src="{{ \App\Support\PublicAsset::url('js/report-protection.js') }}"></script>
 @endpush
