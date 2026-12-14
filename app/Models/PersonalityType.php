@@ -13,9 +13,12 @@ class PersonalityType extends Model
         'family_name',
         'family_order',
         'short_summary',
+        'three_words',
+        'cognitive_stack',
         'illustration_path',
         'strengths_json',
         'blindspots_json',
+        'top_matches_json',
         'weekly_experiment',
         'editorial_content',
     ];
@@ -29,6 +32,7 @@ class PersonalityType extends Model
             'family_order' => 'integer',
             'strengths_json' => 'array',
             'blindspots_json' => 'array',
+            'top_matches_json' => 'array',
         ];
     }
 
