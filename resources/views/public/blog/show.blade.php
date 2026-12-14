@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', $article->title . ' — Jurnal ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('title', $article->title . ' — Artikel ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', $article->excerpt)
-@section('meta_keywords', strtolower($article->category) . ', artikel kepribadian, jurnal tipekamu, ' . strtolower($article->title))
+@section('meta_keywords', strtolower($article->category) . ', artikel kepribadian, artikel tipekamu, ' . strtolower($article->title))
 @section('canonical', route('blog.show', $article->slug))
 @section('og_type', 'article')
 @if($article->cover_url)
@@ -58,7 +58,7 @@
                     '@type' => 'BreadcrumbList',
                     'itemListElement' => [
                         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
-                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Jurnal', 'item' => route('blog.index')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Artikel', 'item' => route('blog.index')],
                         ['@type' => 'ListItem', 'position' => 3, 'name' => $article->title, 'item' => route('blog.show', $article->slug)],
                     ],
                 ],
@@ -74,7 +74,7 @@
         <div class="focused-container position-relative" style="z-index: 2;">
             <x-breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
-                ['label' => 'Jurnal', 'url' => route('blog.index')],
+                ['label' => 'Artikel', 'url' => route('blog.index')],
                 ['label' => $article->category],
             ]" />
 
@@ -111,9 +111,13 @@
                 <div class="p-4 rounded-4 mt-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3" style="background-color: var(--violet); color: #FFFFFF;">
                     <div>
                         <div class="fw-bold mb-1">Ingin tahu tipe kepribadianmu?</div>
-                        <div class="small" style="color: #EDE8FE;">Ikuti tes 48 pernyataan untuk mengetahui tipe kepribadian dan laporan lengkap 22 bagianmu.</div>
+                        <div class="small" style="color: #EDE8FE;">Ikuti tes 60 pasang pernyataan reflektif untuk mengetahui tipe kepribadian dan laporan lengkap 30 bagianmu.</div>
                     </div>
-                    <a href="{{ route('tes.start') }}" class="btn btn-peach btn-sm flex-shrink-0">Mulai Tes Gratis</a>
+                    @if(auth()->user()?->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="btn btn-peach btn-sm flex-shrink-0">Buka Panel Admin</a>
+                    @else
+                        <a href="{{ route('tes.start') }}" class="btn btn-peach btn-sm flex-shrink-0">Mulai Tes Gratis</a>
+                    @endif
                 </div>
             </article>
 
