@@ -5,7 +5,7 @@
     <div class="editorial-container">
         <nav class="tk-navbar-capsule">
             <a href="{{ route('home') }}" class="brand-mark tk-brand-mark text-decoration-none">
-                <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="32" height="32">
+                <img src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="32" height="32">
                 <span class="tk-brand-wordmark">
                     @if(strtolower($siteName) === 'tipekamu')
                         <span class="tk-word-dark">Tipe</span><span class="tk-word-violet">Kamu.</span>
@@ -64,7 +64,7 @@
 <div class="offcanvas offcanvas-end mobile-drawer" tabindex="-1" id="mobileNavDrawer">
     <div class="offcanvas-header border-bottom">
         <span class="brand-mark fs-5">
-            <img src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="30" height="30">
+            <img src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}" alt="Logo {{ $siteName }}" class="brand-logo-img" width="30" height="30">
             <span class="tk-brand-font" style="font-size: 1.45rem;">{{ $siteName }}</span>
         </span>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
