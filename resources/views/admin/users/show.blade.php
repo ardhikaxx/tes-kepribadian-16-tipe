@@ -2,7 +2,9 @@
 
 @section('title', 'Detail Pengguna: ' . $user->name)
 @section('breadcrumb', 'Admin / Pengguna / Detail')
+@section('breadcrumb_mobile', 'Admin / Detail')
 @section('page_title', $user->name)
+@section('page_title_mobile', \Illuminate\Support\Str::limit($user->name, 22))
 
 @section('content')
     <div class="paper-card p-4 mb-4">
