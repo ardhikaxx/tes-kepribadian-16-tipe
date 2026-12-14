@@ -2,7 +2,9 @@
 
 @section('title', 'Detail Sesi Tes')
 @section('breadcrumb', 'Admin / Sesi Tes / Detail')
+@section('breadcrumb_mobile', 'Admin / Sesi')
 @section('page_title', 'Inspeksi Sesi Tes')
+@section('page_title_mobile', 'Detail Sesi')
 
 @section('content')
     <div class="paper-card p-4 mb-4">
