@@ -6,100 +6,151 @@ use App\Models\PersonalityDimension;
 use App\Models\QuizQuestion;
 use App\Models\TestSession;
 use Illuminate\Support\Collection;
+use InvalidArgumentException;
+use RangeException;
 
 class PersonalityScoringService
 {
+    public const QUESTIONS_PER_GROUP = 15;
+
     /**
-     * Calculate full scoring payload from a completed or in-progress TestSession.
+     * 4 groups of 15 pairs matching TipekamuMBTI:
+     * A = first letter (E, S, T, J), B = second letter (I, N, F, P).
+     *
+     * @var array<string, array{0: string, 1: string}>
+     */
+    public const PAIRS = [
+        'EI' => ['E', 'I'], // Kelompok 1, nomor 1-15
+        'SN' => ['S', 'N'], // Kelompok 2, nomor 16-30
+        'TF' => ['T', 'F'], // Kelompok 3, nomor 31-45
+        'JP' => ['J', 'P'], // Kelompok 4, nomor 46-60
+    ];
+
+    /**
+     * Calculate full scoring payload from a completed or in-progress TestSession
+     * using the 60-item A/B TipekamuMBTI formula.
      *
      * @return array{
      *     type_code: string,
+     *     tipe: string,
+     *     skor: array<string, int>,
+     *     persentase: array<string, int>,
      *     raw_scores: array<string, int>,
      *     axis_values: array<string, int>,
-     *     axis_percentages: array<string, array{
-     *         dimension_code: string,
-     *         dimension_name: string,
-     *         low_letter: string,
-     *         low_label: string,
-     *         high_letter: string,
-     *         high_label: string,
-     *         dominant_letter: string,
-     *         dominant_label: string,
-     *         other_letter: string,
-     *         other_label: string,
-     *         dominant_percentage: int,
-     *         other_percentage: int,
-     *         left_letter: string,
-     *         left_label: string,
-     *         left_percentage: int,
-     *         right_letter: string,
-     *         right_label: string,
-     *         right_percentage: int,
-     *         raw_score: int,
-     *         axis_value: int,
-     *         midpoint_threshold: int,
-     *         is_flexible: bool,
-     *         question_count: int
-     *     }>,
+     *     axis_percentages: array<string, array<string, mixed>>,
      *     flexible_axes: array<int, string>
      * }
      */
     public function scoreSession(TestSession $session): array
     {
+        $questions = QuizQuestion::query()
+            ->active()
+            ->ordered()
+            ->get(['id', 'dimension_code', 'option_a_letter', 'option_b_letter', 'sort_order']);
+
+        $answersByQuestion = $session->answers()
+            ->get(['question_id', 'answer_value', 'answer_choice'])
+            ->keyBy('question_id');
+
+        $orderedChoices = [];
+        foreach ($questions as $question) {
+            $ans = $answersByQuestion->get($question->id);
+            $orderedChoices[] = $ans ? $ans->resolvedChoice() : null;
+        }
+
+        if (count($orderedChoices) === self::QUESTIONS_PER_GROUP * count(self::PAIRS)) {
+            return $this->scoreFromAnswersArray($orderedChoices);
+        }
+
+        // Dynamic fallback if an admin changed active question counts outside 60
         $dimensions = PersonalityDimension::query()
             ->orderBy('sort_order')
             ->get()
             ->keyBy('code');
 
-        $answers = $session->answers()
-            ->with('question')
-            ->get();
-
-        $answersByDimension = $answers->groupBy(fn ($answer) => $answer->question?->dimension_code ?? '');
-
-        return $this->computeFromGroupedAnswers($dimensions, $answersByDimension);
-    }
-
-    /**
-     * Score from raw dimension-grouped items (pure calculation entry point for unit tests & checkpoints).
-     *
-     * @param  Collection<string, PersonalityDimension>  $dimensions
-     * @param  Collection<string, Collection<int, mixed>>  $answersByDimension
-     * @return array<string, mixed>
-     */
-    public function computeFromGroupedAnswers(Collection $dimensions, Collection $answersByDimension): array
-    {
-        $rawScores = [];
-        $axisValues = [];
-        $axisPercentages = [];
-        $flexibleAxes = [];
-        $letters = [];
-
-        foreach ($dimensions as $code => $dimension) {
-            $group = $answersByDimension->get($code, collect());
-            $scored = $this->scoreDimension($dimension, $group);
-
-            $rawScores[$code] = $scored['raw_score'];
-            $axisValues[$code] = $scored['axis_value'];
-            $axisPercentages[$code] = $scored;
-            $letters[] = $scored['dominant_letter'];
-
-            if ($scored['is_flexible']) {
-                $flexibleAxes[] = $code;
-            }
+        $counts = [];
+        foreach (self::PAIRS as $code => [$a, $b]) {
+            $counts[$a] = 0;
+            $counts[$b] = 0;
         }
 
-        return [
-            'type_code' => implode('', $letters),
-            'raw_scores' => $rawScores,
-            'axis_values' => $axisValues,
-            'axis_percentages' => $axisPercentages,
-            'flexible_axes' => $flexibleAxes,
-        ];
+        foreach ($questions as $question) {
+            $ans = $answersByQuestion->get($question->id);
+            if (! $ans) {
+                continue;
+            }
+            $pair = self::PAIRS[$question->dimension_code] ?? null;
+            if ($pair === null) {
+                continue;
+            }
+            $choice = $ans->resolvedChoice();
+            $letterA = $question->option_a_letter ?: $pair[0];
+            $letterB = $question->option_b_letter ?: $pair[1];
+            $chosenLetter = $choice === 'A' ? $letterA : $letterB;
+            $counts[$chosenLetter] = ($counts[$chosenLetter] ?? 0) + 1;
+        }
+
+        return $this->buildPayloadFromCounts($counts, $dimensions, enforceExactTotal: false);
     }
 
     /**
-     * Compute partial dimension scores for Checkpoints 1, 2, and 3 using the exact same scoring algorithm.
+     * Exact PHP equivalent of TipekamuMBTI.dariJawaban(jawaban).
+     *
+     * @param  array<int, string|null>  $answers
+     * @return array<string, mixed>
+     */
+    public function scoreFromAnswersArray(array $answers): array
+    {
+        $expectedTotal = self::QUESTIONS_PER_GROUP * count(self::PAIRS);
+        if (count($answers) !== $expectedTotal) {
+            throw new RangeException("Lengkapi seluruh {$expectedTotal} soal sebelum melihat hasil.");
+        }
+
+        $values = array_values($answers);
+        $skor = [];
+        $groupIndex = 0;
+
+        foreach (self::PAIRS as [$a, $b]) {
+            $skor[$a] = 0;
+            $skor[$b] = 0;
+
+            for ($i = 0; $i < self::QUESTIONS_PER_GROUP; $i++) {
+                $choice = $values[$groupIndex * self::QUESTIONS_PER_GROUP + $i] ?? null;
+                if ($choice !== 'A' && $choice !== 'B') {
+                    $groupNum = $groupIndex + 1;
+                    $itemNum = $i + 1;
+                    throw new InvalidArgumentException("Pilih A atau B pada kelompok {$groupNum}, soal {$itemNum}.");
+                }
+
+                $skor[$choice === 'A' ? $a : $b]++;
+            }
+
+            $groupIndex++;
+        }
+
+        return $this->scoreFromLetterCounts($skor);
+    }
+
+    /**
+     * Exact PHP equivalent of TipekamuMBTI.dariSkor(data).
+     *
+     * @param  array<string, int>  $data
+     * @param  Collection<string, PersonalityDimension>|null  $dimensions
+     * @return array<string, mixed>
+     */
+    public function scoreFromLetterCounts(array $data, ?Collection $dimensions = null): array
+    {
+        if ($dimensions === null) {
+            $dimensions = function_exists('app') && app()->bound('db')
+                ? PersonalityDimension::query()->orderBy('sort_order')->get()->keyBy('code')
+                : collect();
+        }
+
+        return $this->buildPayloadFromCounts($data, $dimensions, enforceExactTotal: true);
+    }
+
+    /**
+     * Compute partial dimension scores for Checkpoints 1 (15), 2 (30), and 3 (45).
      *
      * @return array{
      *     answered_count: int,
@@ -115,28 +166,46 @@ class PersonalityScoringService
             ->get()
             ->keyBy('code');
 
-        $activeCounts = QuizQuestion::query()
+        $questions = QuizQuestion::query()
             ->active()
-            ->selectRaw('dimension_code, COUNT(*) as total')
-            ->groupBy('dimension_code')
-            ->pluck('total', 'dimension_code');
+            ->ordered()
+            ->get(['id', 'dimension_code', 'option_a_letter', 'option_b_letter']);
 
-        $answers = $session->answers()
-            ->with('question')
-            ->get();
+        $answersByQuestion = $session->answers()
+            ->get(['question_id', 'answer_value', 'answer_choice'])
+            ->keyBy('question_id');
 
-        $answersByDimension = $answers->groupBy(fn ($answer) => $answer->question?->dimension_code ?? '');
+        $questionsByDim = $questions->groupBy('dimension_code');
 
         $scoredDimensions = [];
         $completedCodes = [];
         $partialLetters = [];
 
-        foreach ($dimensions as $code => $dimension) {
-            $group = $answersByDimension->get($code, collect());
-            $expected = (int) ($activeCounts[$code] ?? 12);
+        foreach (self::PAIRS as $code => [$a, $b]) {
+            $groupQuestions = $questionsByDim->get($code, collect());
+            $expected = $groupQuestions->count();
+            $answeredInGroup = 0;
+            $countA = 0;
+            $countB = 0;
 
-            if ($group->count() >= $expected && $expected > 0) {
-                $scored = $this->scoreDimension($dimension, $group);
+            foreach ($groupQuestions as $q) {
+                $ans = $answersByQuestion->get($q->id);
+                if (! $ans) {
+                    continue;
+                }
+                $answeredInGroup++;
+                $choice = $ans->resolvedChoice();
+                $letterA = $q->option_a_letter ?: $a;
+                $letterB = $q->option_b_letter ?: $b;
+                if (($choice === 'A' ? $letterA : $letterB) === $a) {
+                    $countA++;
+                } else {
+                    $countB++;
+                }
+            }
+
+            if ($expected > 0 && $answeredInGroup >= $expected) {
+                $scored = $this->scoreSingleGroup($code, $a, $b, $countA, $countB, $dimensions->get($code));
                 $scoredDimensions[$code] = $scored;
                 $completedCodes[] = $code;
                 $partialLetters[] = $scored['dominant_letter'];
@@ -146,7 +215,7 @@ class PersonalityScoringService
         }
 
         return [
-            'answered_count' => $answers->count(),
+            'answered_count' => $answersByQuestion->count(),
             'dimensions' => $scoredDimensions,
             'partial_code' => implode('', $partialLetters),
             'completed_dimension_codes' => $completedCodes,
@@ -154,118 +223,145 @@ class PersonalityScoringService
     }
 
     /**
-     * Score a single personality dimension using exact deterministic math:
-     * effective_score = is_reversed ? (6 - answer_value) : answer_value
-     * raw_score = sum(effective_score) -> [12..60], midpoint 36
-     * h = round(((raw_score - 36) / 24) * 100) -> [-100..+100]
-     * dominant_percentage = round((100 + abs(h)) / 2)
-     *
-     * @param  Collection<int, mixed>  $answers
+     * @param  array<string, mixed>  $data
+     * @param  Collection<string, PersonalityDimension>  $dimensions
      * @return array<string, mixed>
      */
-    public function scoreDimension(PersonalityDimension $dimension, Collection $answers): array
+    private function buildPayloadFromCounts(array $data, Collection $dimensions, bool $enforceExactTotal): array
     {
-        $rawScore = 0;
-        $count = 0;
+        $skor = [];
+        $persentase = [];
+        $axisValues = [];
+        $axisPercentages = [];
+        $flexibleAxes = [];
+        $tipe = '';
 
-        foreach ($answers as $answer) {
-            $value = (int) ($answer->answer_value ?? $answer['answer_value'] ?? 3);
-            $value = max(1, min(5, $value));
-            $isReversed = (bool) ($answer->question?->is_reversed ?? $answer->is_reversed ?? $answer['is_reversed'] ?? false);
+        foreach (self::PAIRS as $code => [$a, $b]) {
+            $x = $data[$a] ?? null;
+            $y = $data[$b] ?? null;
 
-            $rawScore += $this->calculateEffectiveScore($value, $isReversed);
-            $count++;
+            if ($enforceExactTotal) {
+                if (! is_int($x) || ! is_int($y) || $x < 0 || $y < 0 || ($x + $y) !== self::QUESTIONS_PER_GROUP) {
+                    throw new RangeException(
+                        "Skor {$a} dan {$b} harus berupa bilangan bulat 0–".self::QUESTIONS_PER_GROUP.' dengan total '.self::QUESTIONS_PER_GROUP.'.'
+                    );
+                }
+            } else {
+                $x = max(0, (int) $x);
+                $y = max(0, (int) $y);
+            }
+
+            $scored = $this->scoreSingleGroup($code, $a, $b, $x, $y, $dimensions->get($code));
+
+            $skor[$a] = $x;
+            $skor[$b] = $y;
+            $persentase[$a] = $scored['left_percentage'];
+            $persentase[$b] = $scored['right_percentage'];
+            $axisValues[$code] = $scored['axis_value'];
+            $axisPercentages[$code] = $scored;
+            $tipe .= $scored['dominant_letter'];
+
+            if ($scored['is_flexible']) {
+                $flexibleAxes[] = $code;
+            }
         }
-
-        if ($count === 0) {
-            $count = 12;
-            $rawScore = 36;
-        }
-
-        // Standard 12-item formula: ((raw - 36) / 24) * 100, generalized for dynamic question counts
-        $midpoint = $count * 3;
-        $halfRange = $count * 2;
-        $h = (int) round((($rawScore - $midpoint) / $halfRange) * 100);
-        $h = max(-100, min(100, $h));
-
-        $dominantLetter = $this->resolveDominantLetter($dimension, $h);
-        $dominantIsHigh = $dominantLetter === $dimension->high_letter;
-
-        $dominantLabel = $dominantIsHigh ? $dimension->high_label : $dimension->low_label;
-        $otherLetter = $dominantIsHigh ? $dimension->low_letter : $dimension->high_letter;
-        $otherLabel = $dominantIsHigh ? $dimension->low_label : $dimension->high_label;
-
-        $dominantPercentage = (int) round((100 + abs($h)) / 2);
-        $otherPercentage = 100 - $dominantPercentage;
-
-        // Spectrum display ordering: E-I, S-N, T-F, J-P
-        [$leftLetter, $leftLabel, $rightLetter, $rightLabel] = $this->canonicalPoleOrder($dimension);
-        $leftPercentage = ($dominantLetter === $leftLetter) ? $dominantPercentage : $otherPercentage;
-        $rightPercentage = 100 - $leftPercentage;
-
-        $threshold = (int) $dimension->midpoint_threshold;
-        $isFlexible = abs($h) <= $threshold;
 
         return [
-            'dimension_code' => $dimension->code,
-            'dimension_name' => $dimension->name,
-            'low_letter' => $dimension->low_letter,
-            'low_label' => $dimension->low_label,
-            'high_letter' => $dimension->high_letter,
-            'high_label' => $dimension->high_label,
+            'type_code' => $tipe,
+            'tipe' => $tipe,
+            'skor' => $skor,
+            'persentase' => $persentase,
+            'raw_scores' => $skor,
+            'axis_values' => $axisValues,
+            'axis_percentages' => $axisPercentages,
+            'flexible_axes' => $flexibleAxes,
+        ];
+    }
+
+    /**
+     * Score one E/I, S/N, T/F, or J/P group with exact TipekamuMBTI math:
+     * persentase[a] = Math.round((x / 15) * 100)
+     * persentase[b] = 100 - persentase[a]
+     * dominant = x > y ? a : b
+     *
+     * @return array<string, mixed>
+     */
+    private function scoreSingleGroup(
+        string $code,
+        string $letterA,
+        string $letterB,
+        int $countA,
+        int $countB,
+        ?PersonalityDimension $dimension,
+    ): array {
+        $total = $countA + $countB;
+        if ($total <= 0) {
+            $pctA = 50;
+            $pctB = 50;
+            $dominantLetter = $letterA;
+        } else {
+            $pctA = (int) round(($countA / $total) * 100);
+            $pctB = 100 - $pctA;
+            $dominantLetter = $countA > $countB ? $letterA : $letterB;
+        }
+
+        [$leftLabel, $rightLabel, $defaultName] = $this->canonicalLabels($code);
+        $dominantIsA = $dominantLetter === $letterA;
+
+        $dominantLabel = $dominantIsA ? $leftLabel : $rightLabel;
+        $otherLetter = $dominantIsA ? $letterB : $letterA;
+        $otherLabel = $dominantIsA ? $rightLabel : $leftLabel;
+        $dominantPercentage = $dominantIsA ? $pctA : $pctB;
+        $otherPercentage = 100 - $dominantPercentage;
+
+        // Signed axis value in [-100..+100], positive toward B or A (distance from center)
+        $axisValue = $total > 0
+            ? (int) round((($countA - $countB) / $total) * 100)
+            : 0;
+
+        // With 15 items, an 8-7 split (53% vs 47%) is closest to the midpoint
+        $isFlexible = $total > 0 && abs($countA - $countB) <= 1;
+
+        return [
+            'dimension_code' => $code,
+            'dimension_name' => $dimension?->name ?? $defaultName,
+            'low_letter' => $letterB,
+            'low_label' => $rightLabel,
+            'high_letter' => $letterA,
+            'high_label' => $leftLabel,
             'dominant_letter' => $dominantLetter,
             'dominant_label' => $dominantLabel,
             'other_letter' => $otherLetter,
             'other_label' => $otherLabel,
             'dominant_percentage' => $dominantPercentage,
             'other_percentage' => $otherPercentage,
-            'left_letter' => $leftLetter,
+            'left_letter' => $letterA,
             'left_label' => $leftLabel,
-            'left_percentage' => $leftPercentage,
-            'right_letter' => $rightLetter,
+            'left_score' => $countA,
+            'left_percentage' => $pctA,
+            'right_letter' => $letterB,
             'right_label' => $rightLabel,
-            'right_percentage' => $rightPercentage,
-            'raw_score' => $rawScore,
-            'axis_value' => $h,
-            'midpoint_threshold' => $threshold,
+            'right_score' => $countB,
+            'right_percentage' => $pctB,
+            'raw_score' => $countA,
+            'axis_value' => $axisValue,
+            'midpoint_threshold' => 1,
             'is_flexible' => $isFlexible,
-            'question_count' => $count,
+            'question_count' => $total,
         ];
     }
 
-    public function calculateEffectiveScore(int $answerValue, bool $isReversed): int
-    {
-        $clamped = max(1, min(5, $answerValue));
-
-        return $isReversed ? (6 - $clamped) : $clamped;
-    }
-
-    public function resolveDominantLetter(PersonalityDimension $dimension, int $axisValue): string
-    {
-        if ($axisValue > 0) {
-            return $dimension->high_letter;
-        }
-
-        if ($axisValue < 0) {
-            return $dimension->low_letter;
-        }
-
-        return $dimension->tie_break_letter ?: $dimension->high_letter;
-    }
-
     /**
-     * Canonical left/right pole labels matching standard 16-type notation (E-I, S-N, T-F, J-P).
-     *
-     * @return array{0: string, 1: string, 2: string, 3: string}
+     * @return array{0: string, 1: string, 2: string}
      */
-    private function canonicalPoleOrder(PersonalityDimension $dimension): array
+    private function canonicalLabels(string $code): array
     {
-        return match ($dimension->code) {
-            'EI' => ['E', 'Ekstrovert', 'I', 'Introvert'],
-            'SN' => ['S', 'Sensing', 'N', 'Intuition'],
-            'TF' => ['T', 'Thinking', 'F', 'Feeling'],
-            'JP' => ['J', 'Judging', 'P', 'Perceiving'],
-            default => [$dimension->high_letter, $dimension->high_label, $dimension->low_letter, $dimension->low_label],
+        return match ($code) {
+            'EI' => ['Ekstrovert', 'Introvert', 'Arah Energi & Interaksi Sosial'],
+            'SN' => ['Sensing', 'Intuition', 'Cara Menyerap Informasi'],
+            'TF' => ['Thinking', 'Feeling', 'Cara Mengambil Keputusan'],
+            'JP' => ['Judging', 'Perceiving', 'Cara Mengatur Hidup'],
+            default => ['A', 'B', $code],
         };
     }
 }
