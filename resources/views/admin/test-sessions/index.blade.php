@@ -3,6 +3,7 @@
 @section('title', 'Monitoring Sesi & Hasil Tes')
 @section('breadcrumb', 'Admin / Sesi Tes')
 @section('page_title', 'Monitoring Sesi & Hasil Tes')
+@section('page_title_mobile', 'Sesi Tes')
 
 @section('content')
     <div class="paper-card p-3 mb-3">
@@ -53,7 +54,7 @@
                                     <span class="badge rounded-pill {{ $s->isCompleted() ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark' }}">
                                         {{ $s->status }}
                                     </span>
-                                    <span class="text-secondary ms-1">{{ $s->answers_count }}/48</span>
+                                    <span class="text-secondary ms-1">{{ $s->answers_count }}/{{ $totalQuestions ?? 60 }}</span>
                                 </div>
                             </td>
                             <td data-label="Hasil" class="tk-cell-span-2 tk-cell-end tk-order-2">
