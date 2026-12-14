@@ -58,8 +58,8 @@ test('admin can manage questions, articles, settings, and compatibility', functi
     $this->post(route('admin.questions.store'), [
         'question_code' => 'EI99',
         'dimension_code' => 'EI',
-        'statement_text' => 'Saya merasa bersemangat ketika berdiskusi dalam kelompok baru.',
-        'is_reversed' => '0',
+        'statement_a' => 'Saya merasa bersemangat ketika berdiskusi dalam kelompok baru.',
+        'statement_b' => 'Saya lebih tenang saat merenung sendiri.',
         'sort_order' => 99,
         'is_active' => '1',
     ])->assertRedirect(route('admin.questions.index'));
@@ -206,6 +206,6 @@ test('admin can inspect completed user report inside dedicated admin layout', fu
     $this->get(route('admin.test-sessions.report', $session))
         ->assertOk()
         ->assertSee('admin-sidebar-floating', false)
-        ->assertSee('Inspeksi Laporan 22 Bagian')
-        ->assertSee('Rencana Aksi 30 Hari');
+        ->assertSee('Inspeksi Laporan 30 Bagian')
+        ->assertSee('Rencana 30 hari');
 });
