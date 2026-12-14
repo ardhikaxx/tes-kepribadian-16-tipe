@@ -17,7 +17,7 @@ test('first question preview on atlas is carried over into test session after re
 
     $this->post('/coba-pertanyaan-pertama', [
         'question_id' => $firstQ->id,
-        'answer_value' => 5,
+        'answer_choice' => 'B',
     ])->assertRedirect(route('register'));
 
     $this->post('/daftar', [
@@ -31,11 +31,13 @@ test('first question preview on atlas is carried over into test session after re
     $this->get('/tes')->assertRedirect();
 
     $session = TestSession::query()->where('user_id', auth()->id())->firstOrFail();
+    $savedAnswer = $session->answers()->first();
+
     expect($session->answers()->count())->toBe(1)
-        ->and($session->answers()->first()->answer_value)->toBe(5);
+        ->and($savedAnswer?->resolvedChoice())->toBe('B');
 });
 
-test('full 48-question quiz flow computes score, builds immutable 22-section snapshot, and downloads PDF', function () {
+test('full 60-pair quiz flow computes TipekamuMBTI score, builds immutable 30-section snapshot, and downloads PDF', function () {
     $user = User::factory()->create(['name' => 'Alya Rahman']);
     $this->actingAs($user);
 
@@ -44,48 +46,48 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
     $session = TestSession::query()->where('user_id', $user->id)->firstOrFail();
 
     $questions = QuizQuestion::query()->active()->ordered()->get();
-    expect($questions)->toHaveCount(48);
+    expect($questions)->toHaveCount(60);
 
-    // Answer all 48 questions such that EI -> I, SN -> N, TF -> T, JP -> J (INTJ)
+    // Answer 60 questions -> EI: 5 A / 10 B (I 67%), SN: 6 A / 9 B (N 60%), TF: 10 A / 5 B (T 67%), JP: 11 A / 4 B (J 73%) => INTJ
+    $groupCounters = ['EI' => 0, 'SN' => 0, 'TF' => 0, 'JP' => 0];
+    $targetA = ['EI' => 5, 'SN' => 6, 'TF' => 10, 'JP' => 11];
+
     foreach ($questions as $index => $q) {
-        $desiredVal = match ($q->dimension_code) {
-            'EI' => $q->is_reversed ? 5 : 1, // -> I
-            'SN' => $q->is_reversed ? 1 : 5, // -> N
-            'TF' => $q->is_reversed ? 5 : 1, // -> T
-            'JP' => $q->is_reversed ? 1 : 5, // -> J
-        };
+        $dim = $q->dimension_code;
+        $groupCounters[$dim]++;
+        $choice = $groupCounters[$dim] <= $targetA[$dim] ? 'A' : 'B';
 
         $res = $this->postJson(route('tes.answer', $session), [
             'question_id' => $q->id,
-            'answer_value' => $desiredVal,
+            'answer_choice' => $choice,
             'time_spent_ms' => 1200,
             'question_index' => $index,
         ]);
 
         $res->assertOk()->assertJson(['ok' => true]);
 
-        if ($index === 11) {
-            $res->assertJson(['checkpoint_step' => 12]);
-        } elseif ($index === 23) {
-            $res->assertJson(['checkpoint_step' => 24]);
-        } elseif ($index === 35) {
-            $res->assertJson(['checkpoint_step' => 36]);
+        if ($index === 14) {
+            $res->assertJson(['checkpoint_step' => 15]);
+        } elseif ($index === 29) {
+            $res->assertJson(['checkpoint_step' => 30]);
+        } elseif ($index === 44) {
+            $res->assertJson(['checkpoint_step' => 45]);
         }
     }
 
     // Checkpoints are reachable
-    $this->get(route('tes.checkpoint', [$session, 12]))->assertOk()->assertSee('Checkpoint 1');
-    $this->get(route('tes.checkpoint', [$session, 24]))->assertOk()->assertSee('Checkpoint 2');
-    $this->get(route('tes.checkpoint', [$session, 36]))->assertOk()->assertSee('Checkpoint 3');
+    $this->get(route('tes.checkpoint', [$session, 15]))->assertOk()->assertSee('Checkpoint 1');
+    $this->get(route('tes.checkpoint', [$session, 30]))->assertOk()->assertSee('Checkpoint 2');
+    $this->get(route('tes.checkpoint', [$session, 45]))->assertOk()->assertSee('Checkpoint 3');
 
-    // Test upsert: update question 1 answer and verify count remains 48
+    // Test upsert: update question 1 answer and verify count remains 60
     $this->postJson(route('tes.answer', $session), [
         'question_id' => $questions->first()->id,
-        'answer_value' => $questions->first()->is_reversed ? 5 : 1,
+        'answer_choice' => 'A',
         'time_spent_ms' => 900,
         'question_index' => 0,
     ])->assertOk();
-    expect($session->answers()->count())->toBe(48);
+    expect($session->answers()->count())->toBe(60);
 
     // Context personalization does NOT change result type
     $this->post(route('tes.konteks.store', $session), [
@@ -107,27 +109,39 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
 
     expect($session->status)->toBe(TestSession::STATUS_COMPLETED)
         ->and($result->result_type_code)->toBe('INTJ')
-        ->and(count($result->generated_report_snapshot_json['sections']))->toBe(22)
-        ->and(count($result->generated_report_snapshot_json['compatibility_matrix']))->toBe(16);
+        ->and($result->raw_scores_json)->toBe([
+            'E' => 5, 'I' => 10,
+            'S' => 6, 'N' => 9,
+            'T' => 10, 'F' => 5,
+            'J' => 11, 'P' => 4,
+        ])
+        ->and($result->axis_percentages_json['EI']['dominant_percentage'])->toBe(67)
+        ->and($result->axis_percentages_json['SN']['dominant_percentage'])->toBe(60)
+        ->and($result->axis_percentages_json['TF']['dominant_percentage'])->toBe(67)
+        ->and($result->axis_percentages_json['JP']['dominant_percentage'])->toBe(73)
+        ->and(count($result->generated_report_snapshot_json['sections']))->toBe(30)
+        ->and($result->generated_report_snapshot_json['type']['cognitive_stack'])->toBe('Ni – Te – Fi – Se');
 
     // Completed session cannot be mutated via answer endpoint
     $this->postJson(route('tes.answer', $session), [
         'question_id' => $questions->first()->id,
-        'answer_value' => 3,
+        'answer_choice' => 'B',
     ])->assertForbidden();
 
-    // Results & 22-section Report pages
+    // Results & 30-section Report pages
     $this->get(route('hasil.show', $session))
         ->assertOk()
         ->assertSee('INTJ')
-        ->assertSee('Baca Laporan Lengkap 22 Bagian')
+        ->assertSee('Pemilik Laporan:')
+        ->assertSee('Baca Laporan Lengkap 30 Bagian')
         ->assertSee('Unduh Laporan PDF')
         ->assertDontSee('PDF Gratis');
 
     $this->get(route('laporan.show', $session))
         ->assertOk()
-        ->assertSee('Rencana Aksi 30 Hari')
-        ->assertSee('Bekerja penuh waktu')
+        ->assertSee('Rencana 30 hari')
+        ->assertSee('Cara kerja pikiranmu')
+        ->assertSee('67%')
         ->assertSee('data-report-protection="active"', false)
         ->assertSee('tk-report-protected-zone', false)
         ->assertSee('id="reportPrivacyShield"', false)
@@ -137,12 +151,12 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
     // Snapshot remains immutable even if admin modifies a template later
     ReportSectionTemplate::query()
         ->where('section_number', 2)
-        ->where('personality_type_code', 'ALL')
+        ->where('personality_type_code', 'INTJ')
         ->update(['section_title' => 'Judul Baru Setelah Selesai']);
 
     $this->get(route('laporan.show', $session))
         ->assertOk()
-        ->assertSee('Cara Kerja Sistem 16 Tipe')
+        ->assertSee('Cara membaca laporan ini')
         ->assertDontSee('Judul Baru Setelah Selesai');
 
     // PDF Download requires payment before unlocking
@@ -159,6 +173,31 @@ test('full 48-question quiz flow computes score, builds immutable 22-section sna
         'payment_channel' => 'QRIS',
         'paid_at' => now(),
     ]);
+
+    // Verify rendered PDF view contains "PEMILIK LAPORAN" (not "DATA PESERTA") & filled owner details + percentages
+    $pdfHtml = view('pdf.report', [
+        'result' => $result,
+        'session' => $session,
+        'type' => $result->personalityType,
+        'snapshot' => $result->generated_report_snapshot_json,
+        'axes' => $result->axis_percentages_json,
+        'dimensionCards' => $result->generated_report_snapshot_json['dimension_cards'],
+        'flexibleAxes' => $result->flexible_axes_json,
+        'illustrationDataUri' => null,
+        'headerLogoLockupDataUri' => null,
+        'topMatches' => ['ENFP', 'ENTP'],
+        'topStrengths' => ['Berpikir jangka panjang', 'Mandiri secara pemikiran', 'Merancang sistem yang efisien'],
+        'threeWords' => 'visioner, mandiri, tajam',
+        'cognitiveStack' => 'Ni – Te – Fi – Se',
+        'siteName' => 'TipeKamu',
+        'disclaimer' => 'Asesmen TipeKamu bersifat edukatif.',
+    ])->render();
+
+    expect($pdfHtml)->toContain('PEMILIK LAPORAN')
+        ->not->toContain('DATA PESERTA')
+        ->and($pdfHtml)->toContain('Alya')
+        ->and($pdfHtml)->toContain('Ni – Te – Fi – Se')
+        ->and($pdfHtml)->toContain('Introvert (I) 67%');
 
     $pdfResponse = $this->get(route('laporan.pdf', $session));
     $pdfResponse->assertOk()
@@ -183,7 +222,7 @@ test('user cannot access another users quiz, result, report, or pdf via uuid (ID
     $this->get(route('tes.quiz', $session))->assertForbidden();
     $this->postJson(route('tes.answer', $session), [
         'question_id' => $firstQ->id,
-        'answer_value' => 4,
+        'answer_choice' => 'A',
     ])->assertForbidden();
     $this->get(route('hasil.show', $session))->assertForbidden();
     $this->get(route('laporan.show', $session))->assertForbidden();
@@ -223,7 +262,7 @@ test('admin report inspection page does not load user anti-capture lock', functi
     foreach ($questions as $index => $q) {
         $this->postJson(route('tes.answer', $session), [
             'question_id' => $q->id,
-            'answer_value' => 4,
+            'answer_choice' => 'A',
             'time_spent_ms' => 500,
             'question_index' => $index,
         ])->assertOk();
