@@ -42,8 +42,22 @@
                         <i data-lucide="menu" style="width:19px;height:19px;"></i>
                     </button>
                     <div class="admin-topbar-heading min-w-0 flex-grow-1">
-                        <div class="admin-topbar-breadcrumb text-truncate">@yield('breadcrumb', 'Panel Administrator')</div>
-                        <h1 class="admin-topbar-title h5 mb-0 fw-bold text-truncate">@yield('page_title', 'Dashboard')</h1>
+                        <div class="admin-topbar-breadcrumb text-truncate">
+                            @hasSection('breadcrumb_mobile')
+                                <span class="d-sm-none">@yield('breadcrumb_mobile')</span>
+                                <span class="d-none d-sm-inline">@yield('breadcrumb', 'Panel Administrator')</span>
+                            @else
+                                @yield('breadcrumb', 'Panel Administrator')
+                            @endif
+                        </div>
+                        <h1 class="admin-topbar-title h5 mb-0 fw-bold text-truncate">
+                            @hasSection('page_title_mobile')
+                                <span class="d-sm-none">@yield('page_title_mobile')</span>
+                                <span class="d-none d-sm-inline">@yield('page_title', 'Dashboard')</span>
+                            @else
+                                @yield('page_title', 'Dashboard')
+                            @endif
+                        </h1>
                     </div>
                 </div>
 
