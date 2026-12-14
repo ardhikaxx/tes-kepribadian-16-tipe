@@ -5,12 +5,6 @@
     <title>Laporan Kepribadian {{ $result->result_type_code }}</title>
     <style>
         @font-face {
-            font-family: 'Darling Coffee';
-            src: url('file://{{ str_replace('\\', '/', public_path('fonts/darling-coffee.ttf')) }}') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-        }
-        @font-face {
             font-family: 'Plus Jakarta Sans';
             src: url('file://{{ str_replace('\\', '/', resource_path('fonts/PlusJakartaSans-Regular.ttf')) }}') format('truetype');
             font-weight: 400;
@@ -42,75 +36,47 @@
         }
 
         @page {
-            margin: 26mm 13mm 15mm 13mm;
+            margin: 22mm 13mm 14mm 13mm;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', DejaVu Sans, sans-serif;
             color: #1F1B3A;
-            font-size: 9.8pt;
-            line-height: 1.52;
+            font-size: 9.2pt;
+            line-height: 1.5;
             margin: 0;
             padding: 0;
         }
 
-        .brand-name-font {
-            font-family: 'Darling Coffee', DejaVu Sans, sans-serif;
-            font-weight: normal;
-            letter-spacing: -0.5px;
-        }
-
-        /* Full-Bleed Violet Background Layer (Repeats on every PDF page) */
-        .pdf-bg-canvas {
+        /* Warm Cream Background Repeating on Every Page */
+        .pdf-cream-canvas {
             position: fixed;
-            top: -26mm;
+            top: -22mm;
             left: -13mm;
             right: -13mm;
-            bottom: -15mm;
+            bottom: -14mm;
+            background-color: #FFF8EE;
+            z-index: -20;
+        }
+
+        /* Fixed Violet Running Header Band (Every Page) */
+        .pdf-header-band {
+            position: fixed;
+            top: -22mm;
+            left: -13mm;
+            right: -13mm;
+            height: 18mm;
             background-color: #6C4CF1;
-            z-index: -10;
+            z-index: 10;
         }
 
-        /* Subtle Story & Feed Flat Geometric Accents (Clear of text & badges) */
-        .pdf-deco-dot-1 {
+        .pdf-header-inner {
             position: fixed;
-            top: -19mm;
-            left: 58%;
-            width: 8px;
-            height: 8px;
-            border-radius: 999px;
-            background-color: #FFC93C;
-            z-index: -9;
-        }
-        .pdf-deco-dot-2 {
-            position: fixed;
-            top: -13mm;
-            left: 62%;
-            width: 12px;
-            height: 12px;
-            border-radius: 999px;
-            border: 2px solid #2EC4B6;
-            z-index: -9;
-        }
-        .pdf-deco-dot-3 {
-            position: fixed;
-            bottom: -10mm;
-            left: 52%;
-            width: 7px;
-            height: 7px;
-            border-radius: 999px;
-            background-color: #FF6FAE;
-            z-index: -9;
-        }
-
-        /* Fixed Running Header: P2JAPSI + TipeKamu at Top-Left */
-        .pdf-running-header {
-            position: fixed;
-            top: -20mm;
+            top: -17.5mm;
             left: 0;
             right: 0;
-            height: 16mm;
-            z-index: 5;
+            height: 12mm;
+            z-index: 15;
         }
 
         .pdf-header-table {
@@ -118,37 +84,31 @@
             border-collapse: collapse;
         }
 
-        .pdf-header-left {
-            text-align: left;
-            vertical-align: middle;
-        }
-
-        .pdf-header-right {
-            text-align: right;
-            vertical-align: middle;
-        }
-
         .pdf-header-badge {
             display: inline-block;
             background-color: #3B2A8C;
             color: #FFFFFF;
-            padding: 4px 12px;
+            padding: 4px 13px 6.5px 13px;
             border-radius: 999px;
-            font-size: 7.8pt;
+            font-size: 7.5pt;
             font-weight: 700;
+            line-height: 1;
             letter-spacing: 0.4px;
+            vertical-align: middle;
         }
 
-        /* Fixed Running Footer */
+        /* Fixed Running Footer (Every Page) */
         .pdf-running-footer {
             position: fixed;
             bottom: -10.5mm;
             left: 0;
             right: 0;
             height: 8mm;
-            z-index: 5;
-            font-size: 7.8pt;
-            color: #EDE8FE;
+            border-top: 1px solid #EFE7DA;
+            padding-top: 3px;
+            z-index: 15;
+            font-size: 7.4pt;
+            color: #4A4566;
         }
 
         .pdf-footer-table {
@@ -156,9 +116,29 @@
             border-collapse: collapse;
         }
 
-        /* Cover Page Layout (Mirrors Story & Feed Card) */
-        .cover-hero-header {
+        .pdf-page-num::after {
+            content: "Hal. " counter(page);
+        }
+
+        /* Cover Page */
+        .cover-page {
+            position: relative;
+            page-break-after: always;
+        }
+
+        .cover-violet-backdrop {
+            position: absolute;
+            top: -5mm;
+            left: -13mm;
+            right: -13mm;
+            height: 56mm;
+            background-color: #6C4CF1;
+            z-index: -5;
+        }
+
+        .cover-top-meta {
             text-align: center;
+            padding-top: 1px;
             margin-bottom: 10px;
         }
 
@@ -168,484 +148,735 @@
             color: #FFC93C;
             font-size: 7.8pt;
             font-weight: 800;
-            letter-spacing: 0.9px;
-            padding: 4px 13px;
+            line-height: 1;
+            letter-spacing: 0.8px;
+            padding: 4px 14px 6.5px 14px;
             border-radius: 999px;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
+            vertical-align: middle;
         }
 
-        .cover-user-name {
-            font-size: 20pt;
-            font-weight: 800;
+        .cover-recipient-line {
+            font-size: 11pt;
+            font-weight: 700;
             color: #FFFFFF;
             margin: 0;
-            line-height: 1.15;
         }
 
-        .lilac-type-card {
-            background-color: #F3EFFE;
-            border-radius: 18px;
-            padding: 16px 20px;
-            margin-bottom: 12px;
+        .cover-recipient-name {
+            border-bottom: 1.5px solid #EDE8FE;
+            padding: 0 6px 1px 6px;
         }
 
-        .type-card-table {
+        .cover-main-card {
+            background-color: #FFFFFF;
+            border: 1px solid #EFE7DA;
+            border-bottom: 3px solid #EADFCF;
+            border-radius: 16px;
+            padding: 15px 18px;
+            margin-bottom: 11px;
+        }
+
+        .cover-main-table {
             width: 100%;
             border-collapse: collapse;
         }
 
-        .type-code {
-            font-size: 34pt;
+        .cover-type-code {
+            font-size: 40pt;
             font-weight: 800;
             color: #6C4CF1;
-            line-height: 1;
+            line-height: 0.96;
             margin: 0 0 3px 0;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
-        .type-nickname {
-            font-size: 13.5pt;
+        .cover-type-nickname {
+            font-size: 14.5pt;
             font-weight: 700;
             font-style: italic;
-            color: #6C4CF1;
+            color: #3B2A8C;
             margin: 0 0 6px 0;
         }
 
-        .type-family-pill {
+        .cover-family-pill {
             display: inline-block;
             background-color: #EDE8FE;
             color: #3B2A8C;
             font-size: 8pt;
             font-weight: 700;
-            padding: 3px 10px;
+            line-height: 1;
+            padding: 3.5px 11px 6px 11px;
             border-radius: 999px;
             margin-bottom: 7px;
+            vertical-align: middle;
         }
 
-        .type-summary {
+        .cover-summary {
             font-size: 9pt;
+            color: #1F1B3A;
+            line-height: 1.44;
+            margin: 0 0 6px 0;
+        }
+
+        .cover-three-words {
+            font-size: 8.6pt;
             color: #4A4566;
-            line-height: 1.45;
             margin: 0;
         }
 
-        .dim-section-title {
-            font-size: 13pt;
-            font-weight: 800;
-            color: #FFFFFF;
-            margin: 0 0 8px 0;
+        .cover-three-words strong {
+            color: #6C4CF1;
+            font-weight: 700;
         }
 
-        /* Story & Feed Dimension Progress Bars */
-        .dim-row {
-            margin-bottom: 8px;
-            page-break-inside: avoid;
-        }
-
-        .dim-label-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 3px;
-            font-size: 8.5pt;
-        }
-
-        .dim-track {
-            width: 100%;
-            background-color: #F3EFFE;
-            border-radius: 999px;
-            padding: 3px;
-        }
-
-        .dim-track-inner {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .dim-track-inner td {
+        .cover-illu-frame {
+            background-color: transparent;
+            border: 0;
             padding: 0;
+            text-align: right;
         }
 
-        .dim-fill-pill {
-            border-radius: 999px;
-            padding: 2px 9px;
-            font-size: 7.8pt;
-            font-weight: 800;
-            color: #1F1B3A;
-            line-height: 1.1;
+        .cover-section-heading {
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: #3B2A8C;
+            margin: 0 0 6px 0;
         }
 
-        /* Bottom Highlight Cards (Matches Story & Feed #593BD9 dual cards) */
-        .cover-cards-table {
+        /* 2x2 Dimension Preference Grid (Cover + Bagian 03) */
+        .dim-grid-table {
             width: 100%;
             border-collapse: separate;
-            border-spacing: 10px 0;
-            margin: 8px -10px 10px -10px;
+            border-spacing: 7px;
+            margin: 0 -7px 6px -7px;
         }
 
-        .story-highlight-card {
-            background-color: #593BD9;
-            border-radius: 16px;
-            padding: 12px 14px;
-            vertical-align: top;
+        .dim-pref-card {
             width: 50%;
-            color: #FFFFFF;
+            background-color: #FFFFFF;
+            border: 1px solid #EFE7DA;
+            border-radius: 11px;
+            padding: 8px 10px;
+            vertical-align: top;
         }
 
-        .story-card-accent-bar {
-            width: 48px;
-            height: 4px;
-            border-radius: 3px;
-            margin-bottom: 6px;
+        .dim-pref-card-soft {
+            background-color: #FFF8EE;
         }
 
-        .story-card-kicker {
-            font-size: 7.8pt;
+        .dim-pref-kicker {
+            font-size: 7pt;
             font-weight: 800;
-            letter-spacing: 0.7px;
-            margin-bottom: 7px;
+            color: #4A4566;
+            letter-spacing: 0.4px;
+            margin-bottom: 5px;
         }
 
-        .meta-line {
-            font-size: 8.4pt;
-            color: #EDE8FE;
-            margin-bottom: 4px;
-            line-height: 1.35;
+        .dim-pills-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px 0;
+            margin: 0 -4px 5px -4px;
         }
 
-        .meta-line strong {
-            color: #FFFFFF;
-        }
-
-        .strength-item {
-            font-size: 8.4pt;
-            color: #FFFFFF;
-            font-weight: 600;
-            margin-bottom: 4px;
-            line-height: 1.32;
-        }
-
-        .match-pill {
-            display: inline-block;
-            border-radius: 8px;
-            padding: 3px 10px;
-            font-size: 8.5pt;
-            font-weight: 800;
-            color: #1F1B3A;
-            margin-right: 5px;
-        }
-
-        .cover-cta-pill {
-            background-color: #3B2A8C;
+        .dim-pill-cell {
+            width: 50%;
             border-radius: 999px;
-            padding: 7px 14px;
+            padding: 3.5px 6px 6.5px 6px;
             text-align: center;
-            color: #EDE8FE;
-            font-size: 7.8pt;
-            line-height: 1.35;
+            vertical-align: middle;
+            font-size: 7.4pt;
+            font-weight: 700;
+            line-height: 1;
+            background-color: #EDE8FE;
+            color: #4A4566;
         }
 
-        /* Chapter Pages (22 Sections) */
-        .chapter-page {
-            page-break-before: always;
+        .dim-pill-cell.is-active {
+            background-color: #6C4CF1;
+            color: #FFFFFF;
         }
 
-        .chapter-header {
-            margin-bottom: 10px;
+        .dim-pref-desc {
+            font-size: 7.9pt;
+            line-height: 1.38;
+            color: #1F1B3A;
+            margin: 0;
         }
 
-        .chapter-num-pill {
-            display: inline-block;
+        /* Cover Bottom Dark Violet Cards */
+        .cover-bottom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 9px 0;
+            margin: 2px -9px 8px -9px;
+        }
+
+        .cover-dark-card {
+            width: 50%;
             background-color: #3B2A8C;
-            color: #FFC93C;
-            font-size: 7.8pt;
-            font-weight: 800;
-            letter-spacing: 0.7px;
-            padding: 3px 11px;
+            border-radius: 13px;
+            padding: 11px 14px;
+            vertical-align: top;
+            color: #FFFFFF;
+        }
+
+        .dark-card-bar {
+            width: 28px;
+            height: 3px;
             border-radius: 999px;
             margin-bottom: 5px;
         }
 
-        h2.chapter-title {
-            font-size: 15.5pt;
+        .dark-card-kicker {
+            font-size: 7.6pt;
             font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .owner-line {
+            font-size: 8.4pt;
             color: #FFFFFF;
-            margin: 0;
-            line-height: 1.25;
+            margin-bottom: 3.5px;
+            line-height: 1.35;
         }
 
-        .chapter-card {
-            background-color: #FFFFFF;
-            border-radius: 16px;
-            padding: 16px 20px;
+        .owner-line strong {
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .owner-line span {
+            color: #EDE8FE;
+        }
+
+        .cover-strength-item {
+            font-size: 8.4pt;
+            color: #FFFFFF;
+            margin-bottom: 3px;
+            line-height: 1.35;
+        }
+
+        .cover-match-pill {
+            display: inline-block;
+            background-color: #FFC93C;
             color: #1F1B3A;
+            font-size: 8pt;
+            font-weight: 800;
+            line-height: 1;
+            padding: 3.5px 12px 6px 12px;
+            border-radius: 999px;
+            margin-right: 5px;
+            vertical-align: middle;
         }
 
-        .chapter-dim-card {
-            background-color: #593BD9;
+        .cover-disclaimer-pill {
+            background-color: #EDE8FE;
+            color: #4A4566;
+            border-radius: 999px;
+            padding: 5.5px 14px 7.5px 14px;
+            text-align: center;
+            font-size: 7.5pt;
+            line-height: 1.15;
+        }
+
+        /* Bab & Bagian Flow */
+        .bab-header-block {
+            margin: 8px 0 8px 0;
+            page-break-after: avoid;
+        }
+
+        .bab-page-break {
+            page-break-before: always;
+        }
+
+        .bab-pill {
+            display: inline-block;
+            background-color: #FFC93C;
+            color: #1F1B3A;
+            font-size: 7.6pt;
+            font-weight: 800;
+            line-height: 1;
+            padding: 3.5px 11px 6px 11px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+            vertical-align: middle;
+        }
+
+        h2.bab-title {
+            font-size: 18pt;
+            font-weight: 800;
+            color: #3B2A8C;
+            margin: 0 0 2px 0;
+            line-height: 1.15;
+        }
+
+        .bab-subtitle {
+            font-size: 8.8pt;
+            color: #4A4566;
+            margin: 0;
+        }
+
+        .section-card {
+            background-color: #FFFFFF;
+            border: 1px solid #EFE7DA;
+            border-bottom: 2px solid #EADFCF;
             border-radius: 14px;
-            padding: 12px 14px;
-            margin-bottom: 14px;
+            padding: 13px 16px;
+            margin-bottom: 10px;
+        }
+
+        .section-card-mint {
+            border: 1.5px solid #2EC4B6;
+        }
+
+        .section-head {
+            page-break-inside: avoid;
+            page-break-after: avoid;
+        }
+
+        .section-card-keep {
             page-break-inside: avoid;
         }
 
+        .section-badge {
+            display: inline-block;
+            background-color: #EDE8FE;
+            color: #6C4CF1;
+            font-size: 7pt;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.4px;
+            padding: 3px 10px 5.5px 10px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+            page-break-after: avoid;
+            vertical-align: middle;
+        }
+
+        h3.section-title {
+            font-size: 13pt;
+            font-weight: 800;
+            color: #3B2A8C;
+            margin: 0 0 7px 0;
+            line-height: 1.25;
+            page-break-after: avoid;
+        }
+
         .prose p {
-            margin: 0 0 9px 0;
+            margin: 0 0 7px 0;
             color: #1F1B3A;
         }
 
-        .prose h3, .prose h4 {
-            color: #3B2A8C;
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        .tk-box {
+            border-radius: 10px;
+            padding: 8px 11px;
+            margin: 7px 0;
+            color: #1F1B3A;
+            font-size: 8.8pt;
+            line-height: 1.45;
+            page-break-inside: avoid;
+        }
+
+        .tk-box p {
+            margin: 0;
+        }
+
+        .tk-box-mint { background-color: #D9F5F2; }
+        .tk-box-yellow { background-color: #FFF1CC; }
+        .tk-box-coral { background-color: #FFE6DE; }
+        .tk-box-lavender { background-color: #EDE8FE; }
+        .tk-box-pink { background-color: #FFE2EF; }
+
+        .tk-pill {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 2.5px 9px 5px 9px;
+            font-size: 6.9pt;
             font-weight: 800;
-            margin: 12px 0 6px 0;
-            font-size: 11pt;
+            line-height: 1;
+            letter-spacing: 0.4px;
+            margin-right: 4px;
+            vertical-align: middle;
         }
 
-        .prose ul, .prose ol {
-            margin: 0 0 11px 0;
-            padding-left: 18px;
+        .tk-pill-yellow { background-color: #FFC93C; color: #1F1B3A; }
+        .tk-pill-mint { background-color: #2EC4B6; color: #1F1B3A; }
+        .tk-pill-coral { background-color: #FF7A59; color: #1F1B3A; }
+        .tk-pill-lavender { background-color: #EDE8FE; color: #3B2A8C; }
+
+        .tk-subkicker {
+            font-size: 7.7pt;
+            font-weight: 700;
+            color: #4A4566;
+            letter-spacing: 0.4px;
+            margin: 8px 0 4px 0;
+            page-break-after: avoid;
         }
 
-        .prose li {
+        ul.tk-checklist, ul.tk-dotlist, ul.tk-arrow-list {
+            margin: 5px 0 8px 0;
+            padding-left: 16px;
+        }
+
+        ul.tk-checklist li, ul.tk-dotlist li, ul.tk-arrow-list li {
             margin-bottom: 4px;
             color: #1F1B3A;
         }
 
-        .prose blockquote {
-            background-color: #EDE8FE;
-            border-left: 4px solid #6C4CF1;
-            border-radius: 0 10px 10px 0;
-            padding: 9px 13px;
-            margin: 10px 0;
-            color: #1F1B3A;
+        ul.tk-checklist {
+            list-style-type: none;
+            padding-left: 0;
         }
 
-        .context-card-work {
-            background-color: #FFF1CC;
-            color: #1F1B3A;
-            border-radius: 14px;
-            padding: 11px 15px;
-            margin-top: 10px;
-            font-size: 9pt;
+        ul.tk-checklist li {
+            padding-left: 15px;
+            position: relative;
+        }
+
+        ul.tk-checklist li::before {
+            content: "\2713";
+            font-family: DejaVu Sans, sans-serif;
+            position: absolute;
+            left: 0;
+            color: #0B5A53;
+            font-weight: 700;
+        }
+
+        ul.tk-arrow-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        ul.tk-arrow-list li {
+            padding-left: 15px;
+            position: relative;
+        }
+
+        ul.tk-arrow-list li::before {
+            content: "\2192";
+            font-family: DejaVu Sans, sans-serif;
+            position: absolute;
+            left: 0;
+            color: #6C4CF1;
+            font-weight: 700;
+        }
+
+        .tk-blindspot-item {
+            margin-bottom: 7px;
             page-break-inside: avoid;
         }
 
-        .context-card-family {
-            background-color: #D9F5F2;
-            color: #1F1B3A;
-            border-radius: 14px;
-            padding: 11px 15px;
-            margin-top: 10px;
-            font-size: 9pt;
+        .tk-blindspot-title {
+            margin-bottom: 2px;
+        }
+
+        .tk-bullet-dot {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background-color: #6C4CF1;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .tk-pagar-row {
+            padding-left: 11px;
+            font-size: 8.8pt;
+        }
+
+        .tk-steps {
+            margin: 6px 0;
+        }
+
+        .tk-step-item {
+            position: relative;
+            padding-left: 26px;
+            min-height: 20px;
+            margin-bottom: 7px;
             page-break-inside: avoid;
         }
 
-        table.matrix {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            font-size: 8.2pt;
-        }
-
-        table.matrix tr {
-            page-break-inside: avoid;
-        }
-
-        table.matrix th, table.matrix td {
-            border: 1px solid #EAE4F5;
-            padding: 6px 8px;
-            text-align: left;
-            vertical-align: top;
-        }
-
-        table.matrix th {
-            background-color: #EDE8FE;
-            color: #3B2A8C;
+        .tk-step-num {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 18px;
+            height: 16px;
+            padding-top: 0;
+            padding-bottom: 2px;
+            line-height: 15px;
+            text-align: center;
+            border-radius: 999px;
+            background-color: #6C4CF1;
+            color: #FFFFFF;
+            font-size: 7.5pt;
             font-weight: 800;
         }
 
-        table.matrix tbody tr:nth-child(even) td {
-            background-color: #FBF9FF;
+        .tk-step-body {
+            display: block;
+        }
+
+        .tk-compat-card {
+            background-color: #FFF8EE;
+            border-radius: 10px;
+            padding: 7px 10px;
+            margin-bottom: 6px;
+            page-break-inside: avoid;
+        }
+
+        .tk-compat-head {
+            color: #3B2A8C;
+            font-size: 8.8pt;
+            margin-bottom: 2px;
+        }
+
+        .tk-compat-card p {
+            margin: 0;
+            font-size: 8.3pt;
+            line-height: 1.4;
+        }
+
+        .tk-share-card {
+            border: 1.5px dashed #6C4CF1;
+            border-radius: 12px;
+            padding: 10px 14px;
+            background-color: #FFFFFF;
+            margin-top: 6px;
+            page-break-inside: avoid;
+        }
+
+        .tk-share-card-title {
+            font-size: 9.5pt;
+            font-weight: 800;
+            color: #6C4CF1;
+            margin-bottom: 5px;
+        }
+
+        .tk-plan-grid-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 7px;
+            margin: 0 -7px;
+        }
+
+        .tk-grid-card-cell {
+            width: 50%;
+            vertical-align: top;
+            background-color: #EDE8FE;
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 8.5pt;
+            line-height: 1.4;
+        }
+
+        .tk-grid-card-cell strong {
+            color: #3B2A8C;
+        }
+
+        .tk-write-lines {
+            margin: 4px 0 8px 0;
+        }
+
+        .tk-write-line {
+            border-bottom: 1px solid #DDD3F7;
+            height: 16px;
+        }
+
+        .tk-reflection-item {
+            margin-bottom: 8px;
+            page-break-inside: avoid;
+        }
+
+        .tk-reflection-q {
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .tk-closing-banner {
+            background-color: #3B2A8C;
+            color: #FFFFFF;
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-align: center;
+            margin-top: 10px;
+            page-break-inside: avoid;
+        }
+
+        .tk-closing-banner h3 {
+            color: #FFC93C;
+            font-size: 13pt;
+            font-weight: 800;
+            margin: 0 0 4px 0;
+        }
+
+        .tk-closing-banner p {
+            color: #FFFFFF;
+            font-size: 8.6pt;
+            margin: 0;
+        }
+
+        .tk-note, .tk-muted {
+            font-size: 8.5pt;
+            color: #4A4566;
+            margin-top: 5px;
+        }
+
+        .context-note-work {
+            background-color: #FFF1CC;
+            border-radius: 9px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            font-size: 8.3pt;
+            page-break-inside: avoid;
+        }
+
+        .context-note-family {
+            background-color: #D9F5F2;
+            border-radius: 9px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            font-size: 8.3pt;
+            page-break-inside: avoid;
         }
     </style>
 </head>
 <body>
     @php
-        $preferredName = $snapshot['preferred_name'] ?? $session->preferred_name ?? $result->user?->name ?? 'Peserta';
+        $preferredName = $snapshot['preferred_name'] ?? $session?->preferred_name ?? $result->user?->name ?? 'Peserta';
         $sections = $snapshot['sections'] ?? [];
-        $matrix = $snapshot['compatibility_matrix'] ?? [];
-        $barFillColors = ['#FF7A59', '#FFC93C', '#2EC4B6', '#FF6FAE'];
-        $orderedAxes = [];
-        foreach (['EI', 'SN', 'TF', 'JP'] as $idx => $codeKey) {
-            if (isset($axes[$codeKey]) && is_array($axes[$codeKey])) {
-                $orderedAxes[] = array_merge($axes[$codeKey], ['_color' => $barFillColors[$idx] ?? '#2EC4B6']);
-            }
-        }
-        if ($orderedAxes === [] && is_array($axes)) {
-            foreach (array_values($axes) as $idx => $ax) {
-                if (is_array($ax)) {
-                    $orderedAxes[] = array_merge($ax, ['_color' => $barFillColors[$idx % 4]]);
-                }
-            }
-        }
-
-        $rawStrengths = $type?->strengths_json ?? $snapshot['type']['strengths'] ?? [];
-        $topStrengths = [];
-        foreach ((array) $rawStrengths as $st) {
-            if (is_array($st) && ! empty($st['title'])) {
-                $topStrengths[] = trim((string) $st['title']);
-            } elseif (is_string($st) && trim($st) !== '') {
-                $topStrengths[] = trim($st);
-            }
-            if (count($topStrengths) >= 3) {
-                break;
-            }
-        }
-        $matchPillBgs = ['#FFF1CC', '#D9F5F2', '#FFE6DE'];
+        $testDate = ($session?->completed_at ?? $result->created_at)?->translatedFormat('d F Y') ?? now()->translatedFormat('d F Y');
+        $matchPillBgs = ['#FFC93C', '#FFC93C'];
     @endphp
 
-    <!-- Persistent Full-Bleed Violet Background & Geometric Accents -->
-    <div class="pdf-bg-canvas"></div>
-    <div class="pdf-deco-dot-1"></div>
-    <div class="pdf-deco-dot-2"></div>
-    <div class="pdf-deco-dot-3"></div>
-
-    <!-- Fixed Top-Left P2JAPSI + TipeKamu Logos Header (Every Page) -->
-    <div class="pdf-running-header">
+    <!-- Persistent Cream Canvas & Header/Footer -->
+    <div class="pdf-cream-canvas"></div>
+    <div class="pdf-header-band"></div>
+    <div class="pdf-header-inner">
         <table class="pdf-header-table">
             <tr>
-                <td class="pdf-header-left">
+                <td style="text-align: left; vertical-align: middle;">
                     @if(!empty($headerLogoLockupDataUri))
-                        <img src="{{ $headerLogoLockupDataUri }}" alt="Logo P2JAPSI dan {{ $siteName }}" style="height: 46px; width: auto; vertical-align: middle;">
+                        <img src="{{ $headerLogoLockupDataUri }}" alt="Logo P2JAPSI dan {{ $siteName }}" style="height: 36px; width: auto; vertical-align: middle;">
                     @else
-                        <strong style="color: #FFFFFF; font-size: 15pt;">P2JAPSI &times; {{ $siteName }}</strong>
+                        <strong style="color: #FFFFFF; font-size: 13pt;">P2JAPSI &times; {{ $siteName }}</strong>
                     @endif
                 </td>
-                <td class="pdf-header-right">
-                    <span class="pdf-header-badge">LAPORAN 22 BAGIAN &middot; {{ $result->result_type_code }}</span>
+                <td style="text-align: right; vertical-align: middle;">
+                    <span class="pdf-header-badge">LAPORAN TIPEKAMU &middot; {{ $result->result_type_code }}</span>
                 </td>
             </tr>
         </table>
     </div>
 
-    <!-- Fixed Bottom Footer (Every Page) -->
     <div class="pdf-running-footer">
         <table class="pdf-footer-table">
             <tr>
-                <td style="text-align: left;">
-                    <strong style="color: #FFFFFF;">{{ $siteName }}</strong>
-                    <span> &times; P2JAPSI &middot; Arsip Pribadi {{ $preferredName }} ({{ $result->result_type_code }})</span>
+                <td style="width: 48%; text-align: left;">
+                    <strong style="color: #6C4CF1;">{{ $siteName }}</strong>
+                    <span> &times; P2JAPSI &middot; Laporan Kepribadian {{ $result->result_type_code }}</span>
                 </td>
-                <td style="text-align: right;">
-                    <span style="color: #FFC93C; font-weight: 700;">p2japsi.id</span>
+                <td style="width: 24%; text-align: center;">
+                    <span class="pdf-page-num"></span>
+                </td>
+                <td style="width: 28%; text-align: right;">
+                    <span style="color: #6C4CF1; font-weight: 700;">p2japsi.id</span>
                 </td>
             </tr>
         </table>
     </div>
 
-    <!-- Cover Page (Mirrors Story & Feed Card UI) -->
-    <div>
-        <div class="cover-hero-header">
-            <div class="cover-eyebrow">LAPORAN KEPRIBADIAN LENGKAP 22 BAGIAN</div>
-            <h1 class="cover-user-name">{{ $preferredName }}</h1>
+    <!-- PAGE 1: COVER PAGE -->
+    <div class="cover-page">
+        <div class="cover-violet-backdrop"></div>
+
+        <div class="cover-top-meta">
+            <div class="cover-eyebrow">LAPORAN KEPRIBADIAN 16 TIPE</div>
+            <p class="cover-recipient-line">
+                Disusun untuk: <span class="cover-recipient-name">{{ $preferredName }}</span>
+            </p>
         </div>
 
-        <!-- Inner Lilac Type Card -->
-        <div class="lilac-type-card">
-            <table class="type-card-table">
+        <div class="cover-main-card">
+            <table class="cover-main-table">
                 <tr>
-                    <td style="width: {{ $illustrationDataUri ? '60%' : '100%' }}; vertical-align: middle; padding-right: 12px;">
-                        <div class="type-code">{{ $result->result_type_code }}</div>
-                        <div class="type-nickname">{{ $type->nickname }}</div>
-                        <div class="type-family-pill">Keluarga {{ $type->family_name }}</div>
-                        <p class="type-summary">{{ $type->short_summary }}</p>
+                    <td style="width: {{ $illustrationDataUri ? '61%' : '100%' }}; vertical-align: middle; padding-right: 14px;">
+                        <div class="cover-type-code">{{ $result->result_type_code }}</div>
+                        <div class="cover-type-nickname">{{ $type?->nickname ?? $snapshot['type']['nickname'] ?? '' }}</div>
+                        <div class="cover-family-pill">Keluarga {{ $type?->family_name ?? $snapshot['type']['family_name'] ?? '' }}</div>
+                        <p class="cover-summary">{{ $type?->short_summary ?? $snapshot['type']['short_summary'] ?? '' }}</p>
+                        @if($threeWords !== '')
+                            <p class="cover-three-words">Dalam tiga kata: <strong>{{ $threeWords }}</strong></p>
+                        @endif
                     </td>
                     @if($illustrationDataUri)
-                        <td style="width: 40%; text-align: right; vertical-align: middle;">
-                            <img src="{{ $illustrationDataUri }}" alt="{{ $type->type_code }}" style="width: 185px; height: auto; border-radius: 14px; border: 2px solid #EDE8FE;">
+                        <td style="width: 39%; text-align: right; vertical-align: middle;">
+                            <div class="cover-illu-frame">
+                                <img src="{{ $illustrationDataUri }}" alt="{{ $result->result_type_code }}" style="width: 170px; height: auto;">
+                            </div>
                         </td>
                     @endif
                 </tr>
             </table>
         </div>
 
-        <!-- Ringkasan Empat Dimensi (Exact Story & Feed Pill Progress Bars) -->
-        <div class="dim-section-title">Ringkasan Empat Dimensi</div>
-        @foreach($orderedAxes as $axis)
-            @php
-                $leftLabel = (string) ($axis['left_label'] ?? '');
-                $rightLabel = (string) ($axis['right_label'] ?? '');
-                $leftLetter = (string) ($axis['left_letter'] ?? '');
-                $rightLetter = (string) ($axis['right_letter'] ?? '');
-                $leftPct = (int) ($axis['left_percentage'] ?? 50);
-                $rightPct = (int) ($axis['right_percentage'] ?? (100 - $leftPct));
-                $domLetter = (string) ($axis['dominant_letter'] ?? ($leftPct >= $rightPct ? $leftLetter : $rightLetter));
-                $domPct = max(20, min(100, (int) ($axis['dominant_percentage'] ?? ($domLetter === $leftLetter ? $leftPct : $rightPct))));
-                $isLeftDom = $domLetter === $leftLetter;
-                $barColor = $axis['_color'];
-            @endphp
-            <div class="dim-row">
-                <table class="dim-label-table">
-                    <tr>
-                        <td style="text-align: left; color: {{ $isLeftDom ? '#FFFFFF' : '#E0D9FE' }}; font-weight: {{ $isLeftDom ? '700' : '400' }};">
-                            {{ $leftLabel }} &bull; {{ $leftPct }}%
-                            @if(!empty($axis['is_flexible']))
-                                <span style="color: #FFC93C; font-size: 7.5pt; font-weight: 700;"> (Zona Fleksibel)</span>
-                            @endif
+        <div class="cover-section-heading">Empat preferensimu</div>
+        <table class="dim-grid-table">
+            @foreach(array_chunk($dimensionCards, 2) as $pair)
+                <tr>
+                    @foreach($pair as $card)
+                        <td class="dim-pref-card">
+                            <div class="dim-pref-kicker">{{ $card['kicker'] }}</div>
+                            <table class="dim-pills-table">
+                                <tr>
+                                    <td class="dim-pill-cell {{ !empty($card['is_left_dominant']) ? 'is-active' : '' }}">
+                                        {{ $card['left_label'] }} ({{ $card['left_letter'] }}) {{ $card['left_percentage'] }}%
+                                    </td>
+                                    <td class="dim-pill-cell {{ empty($card['is_left_dominant']) ? 'is-active' : '' }}">
+                                        {{ $card['right_label'] }} ({{ $card['right_letter'] }}) {{ $card['right_percentage'] }}%
+                                    </td>
+                                </tr>
+                            </table>
+                            <p class="dim-pref-desc"><strong>{{ $card['dominant_letter'] }}:</strong> {{ $card['description'] }}</p>
                         </td>
-                        <td style="text-align: right; color: {{ $isLeftDom ? '#E0D9FE' : '#FFFFFF' }}; font-weight: {{ $isLeftDom ? '400' : '700' }};">
-                            {{ $rightPct }}% &bull; {{ $rightLabel }}
-                        </td>
-                    </tr>
-                </table>
-                <div class="dim-track">
-                    <table class="dim-track-inner">
-                        <tr>
-                            @if($isLeftDom)
-                                <td style="width: {{ $domPct }}%; text-align: right;">
-                                    <div class="dim-fill-pill" style="background-color: {{ $barColor }};">
-                                        {{ $domLetter }} {{ $domPct }}%
-                                    </div>
-                                </td>
-                                <td style="width: {{ 100 - $domPct }}%;"></td>
-                            @else
-                                <td style="width: {{ 100 - $domPct }}%;"></td>
-                                <td style="width: {{ $domPct }}%; text-align: left;">
-                                    <div class="dim-fill-pill" style="background-color: {{ $barColor }};">
-                                        {{ $domLetter }} {{ $domPct }}%
-                                    </div>
-                                </td>
-                            @endif
-                        </tr>
-                    </table>
-                </div>
-            </div>
-        @endforeach
+                    @endforeach
+                </tr>
+            @endforeach
+        </table>
 
-        <!-- Dual Highlight Cards (Mirrors Story & Feed Bottom #593BD9 Cards) -->
-        <table class="cover-cards-table">
+        <!-- Bottom Dual Dark Violet Cards: PEMILIK LAPORAN & KEKUATAN UTAMA -->
+        <table class="cover-bottom-table">
             <tr>
-                <td class="story-highlight-card">
-                    <div class="story-card-accent-bar" style="background-color: #FFC93C;"></div>
-                    <div class="story-card-kicker" style="color: #FFC93C;">DATA PESERTA &amp; KONTEKS</div>
-                    <div class="meta-line"><strong>Disusun untuk:</strong> {{ $preferredName }}</div>
-                    <div class="meta-line"><strong>Tanggal Tes:</strong> {{ ($session->completed_at ?? $result->created_at)?->translatedFormat('d F Y') }}</div>
-                    <div class="meta-line"><strong>Kerja / Studi:</strong> {{ $snapshot['work_situation'] ?? 'Umum' }}</div>
-                    <div class="meta-line" style="margin-bottom: 0;"><strong>Konteks Keluarga:</strong> {{ $snapshot['family_context'] ?? 'Umum' }}</div>
-                </td>
-                <td class="story-highlight-card">
-                    <div class="story-card-accent-bar" style="background-color: #2EC4B6;"></div>
-                    <div class="story-card-kicker" style="color: #2EC4B6;">KEKUATAN &amp; KECOCOKAN</div>
-                    @if($topStrengths !== [])
-                        @foreach($topStrengths as $stTitle)
-                            <div class="strength-item">&bull; {{ $stTitle }}</div>
-                        @endforeach
+                <td class="cover-dark-card">
+                    <div class="dark-card-bar" style="background-color: #FFC93C;"></div>
+                    <div class="dark-card-kicker" style="color: #FFC93C;">PEMILIK LAPORAN</div>
+                    <div class="owner-line"><strong>Nama:</strong> <span>{{ $preferredName }}</span></div>
+                    <div class="owner-line"><strong>Tanggal tes:</strong> <span>{{ $testDate }}</span></div>
+                    <div class="owner-line"><strong>Tipe hasil tes:</strong> <span>{{ $result->result_type_code }} &middot; {{ $type?->nickname }}</span></div>
+                    @if($cognitiveStack !== '')
+                        <div class="owner-line" style="margin-bottom: 0;"><strong>Urutan alat pikir:</strong> <span>{{ $cognitiveStack }}</span></div>
                     @endif
+                </td>
+                <td class="cover-dark-card">
+                    <div class="dark-card-bar" style="background-color: #2EC4B6;"></div>
+                    <div class="dark-card-kicker" style="color: #FFC93C;">KEKUATAN UTAMA</div>
+                    @foreach($topStrengths as $stTitle)
+                        <div class="cover-strength-item">&bull; {{ $stTitle }}</div>
+                    @endforeach
                     @if(!empty($topMatches))
-                        <div style="border-top: 1px solid #8B70F6; margin: 7px 0 6px 0;"></div>
-                        <div style="font-size: 7.4pt; font-weight: 800; color: #FF6FAE; letter-spacing: 0.6px; margin-bottom: 5px;">PALING COCOK DENGAN</div>
+                        <div style="border-top: 1px solid #593BD9; margin: 6px 0 5px 0;"></div>
+                        <div style="font-size: 7.2pt; font-weight: 800; color: #2EC4B6; letter-spacing: 0.5px; margin-bottom: 5px;">SERING TERASA NYAMBUNG DENGAN</div>
                         <div>
-                            @foreach(array_slice($topMatches, 0, 3) as $mIdx => $matchCode)
-                                <span class="match-pill" style="background-color: {{ $matchPillBgs[$mIdx % 3] }};">{{ $matchCode }}</span>
+                            @foreach(array_slice($topMatches, 0, 2) as $mIdx => $matchCode)
+                                <span class="cover-match-pill" style="background-color: {{ $matchPillBgs[$mIdx % 2] }};">{{ $matchCode }}</span>
                             @endforeach
                         </div>
                     @endif
@@ -653,110 +884,101 @@
             </tr>
         </table>
 
-        <div class="cover-cta-pill">
+        <div class="cover-disclaimer-pill">
             {{ $disclaimer }}
         </div>
     </div>
 
-    <!-- 22 Chapters (Each in crisp card over the Story & Feed Violet background) -->
+    <!-- BODY: 5 BAB & 30 BAGIAN -->
+    @php $lastBab = null; @endphp
     @foreach($sections as $sec)
-        <div class="chapter-page">
-            <div class="chapter-header">
-                <div class="chapter-num-pill">BAGIAN {{ str_pad((string)$sec['section_number'], 2, '0', STR_PAD_LEFT) }} DARI 22 &middot; {{ $result->result_type_code }}</div>
-                <h2 class="chapter-title">{{ $sec['section_title'] }}</h2>
+        @php
+            $secNum = (int) ($sec['section_number'] ?? 0);
+            $babNum = (int) ($sec['bab_number'] ?? 0);
+            $showBabHeader = $babNum > 0 && $babNum !== $lastBab;
+            $lastBab = $babNum;
+        @endphp
+
+        @if($showBabHeader)
+            <div class="bab-header-block {{ $babNum > 1 ? 'bab-page-break' : '' }}">
+                <div class="bab-pill">BAB {{ $babNum }}</div>
+                <h2 class="bab-title">{{ $sec['bab_title'] ?? '' }}</h2>
+                @if(!empty($sec['bab_subtitle']))
+                    <p class="bab-subtitle">{{ $sec['bab_subtitle'] }}</p>
+                @endif
+            </div>
+        @endif
+
+        <div class="section-card {{ $secNum === 29 ? 'section-card-mint' : '' }} {{ $secNum !== 21 ? 'section-card-keep' : '' }}">
+            <div class="section-head">
+                <div class="section-badge">BAGIAN {{ str_pad((string) $secNum, 2, '0', STR_PAD_LEFT) }}</div>
+                <h3 class="section-title">{{ $sec['section_title'] }}</h3>
             </div>
 
-            <div class="chapter-card">
-                @if($sec['section_number'] === 3 && $orderedAxes !== [])
-                    <div class="chapter-dim-card">
-                        <div style="font-size: 9pt; font-weight: 800; color: #FFC93C; letter-spacing: 0.5px; margin-bottom: 8px;">SPEKTRUM EMPAT DIMENSI {{ $result->result_type_code }}</div>
-                        @foreach($orderedAxes as $axis)
-                            @php
-                                $leftLabel = (string) ($axis['left_label'] ?? '');
-                                $rightLabel = (string) ($axis['right_label'] ?? '');
-                                $leftLetter = (string) ($axis['left_letter'] ?? '');
-                                $rightLetter = (string) ($axis['right_letter'] ?? '');
-                                $leftPct = (int) ($axis['left_percentage'] ?? 50);
-                                $rightPct = (int) ($axis['right_percentage'] ?? (100 - $leftPct));
-                                $domLetter = (string) ($axis['dominant_letter'] ?? ($leftPct >= $rightPct ? $leftLetter : $rightLetter));
-                                $domPct = max(20, min(100, (int) ($axis['dominant_percentage'] ?? ($domLetter === $leftLetter ? $leftPct : $rightPct))));
-                                $isLeftDom = $domLetter === $leftLetter;
-                                $barColor = $axis['_color'];
-                            @endphp
-                            <div class="dim-row">
-                                <table class="dim-label-table">
-                                    <tr>
-                                        <td style="text-align: left; color: {{ $isLeftDom ? '#FFFFFF' : '#E0D9FE' }}; font-weight: {{ $isLeftDom ? '700' : '400' }};">
-                                            {{ $leftLabel }} ({{ $leftLetter }}) {{ $leftPct }}%
-                                            @if(!empty($axis['is_flexible']))
-                                                <span style="color: #FFC93C; font-size: 7.5pt; font-weight: 700;"> (Zona Fleksibel)</span>
-                                            @endif
-                                        </td>
-                                        <td style="text-align: right; color: {{ $isLeftDom ? '#E0D9FE' : '#FFFFFF' }}; font-weight: {{ $isLeftDom ? '400' : '700' }};">
-                                            {{ $rightPct }}% ({{ $rightLetter }}) {{ $rightLabel }}
-                                        </td>
-                                    </tr>
-                                </table>
-                                <div class="dim-track">
-                                    <table class="dim-track-inner">
+            @if($secNum === 3)
+                <table class="dim-grid-table">
+                    @foreach(array_chunk($dimensionCards, 2) as $pair)
+                        <tr>
+                            @foreach($pair as $card)
+                                <td class="dim-pref-card dim-pref-card-soft">
+                                    <div class="dim-pref-kicker">{{ $card['kicker'] }}</div>
+                                    <table class="dim-pills-table">
                                         <tr>
-                                            @if($isLeftDom)
-                                                <td style="width: {{ $domPct }}%; text-align: right;">
-                                                    <div class="dim-fill-pill" style="background-color: {{ $barColor }};">
-                                                        {{ $domLetter }} {{ $domPct }}%
-                                                    </div>
-                                                </td>
-                                                <td style="width: {{ 100 - $domPct }}%;"></td>
-                                            @else
-                                                <td style="width: {{ 100 - $domPct }}%;"></td>
-                                                <td style="width: {{ $domPct }}%; text-align: left;">
-                                                    <div class="dim-fill-pill" style="background-color: {{ $barColor }};">
-                                                        {{ $domLetter }} {{ $domPct }}%
-                                                    </div>
-                                                </td>
-                                            @endif
+                                            <td class="dim-pill-cell {{ !empty($card['is_left_dominant']) ? 'is-active' : '' }}">
+                                                {{ $card['left_label'] }} ({{ $card['left_letter'] }}) {{ $card['left_percentage'] }}%
+                                            </td>
+                                            <td class="dim-pill-cell {{ empty($card['is_left_dominant']) ? 'is-active' : '' }}">
+                                                {{ $card['right_label'] }} ({{ $card['right_letter'] }}) {{ $card['right_percentage'] }}%
+                                            </td>
                                         </tr>
                                     </table>
-                                </div>
-                            </div>
+                                    <p class="dim-pref-desc"><strong>{{ $card['dominant_letter'] }}:</strong> {{ $card['description'] }}</p>
+                                </td>
+                            @endforeach
+                        </tr>
+                    @endforeach
+                </table>
+                @php
+                    $noteHtml = preg_replace('/<div class="tk-dim-grid">.*?<\/div><\/div>/s', '', (string) $sec['content_html']);
+                    // Fallback strip if nested divs remained
+                    if (str_contains($noteHtml, 'tk-dim-grid')) {
+                        preg_match('/<p class="tk-note">.*?<\/p>/s', (string) $sec['content_html'], $m);
+                        $noteHtml = $m[0] ?? '';
+                    }
+                @endphp
+                <div class="prose">{!! $noteHtml !!}</div>
+            @elseif($secNum === 28)
+                @php
+                    preg_match_all('/<div class="tk-grid-card">(.*?)<\/div>/s', (string) $sec['content_html'], $planMatches);
+                    $planCards = $planMatches[1] ?? [];
+                @endphp
+                @if(count($planCards) > 0)
+                    <table class="tk-plan-grid-table">
+                        @foreach(array_chunk($planCards, 2) as $planRow)
+                            <tr>
+                                @foreach($planRow as $planHtml)
+                                    <td class="tk-grid-card-cell">{!! $planHtml !!}</td>
+                                @endforeach
+                            </tr>
                         @endforeach
-                    </div>
+                    </table>
+                @else
+                    <div class="prose">{!! $sec['content_html'] !!}</div>
                 @endif
-
+            @else
                 <div class="prose">
                     {!! $sec['content_html'] !!}
                 </div>
-
-                @if($sec['section_number'] === 11 && count($matrix) > 0)
-                    <table class="matrix">
-                        <thead>
-                            <tr>
-                                <th style="width: 18%;">Tipe</th>
-                                <th style="width: 22%;">Kecocokan</th>
-                                <th>Dinamika Hubungan</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($matrix as $row)
-                                <tr>
-                                    <td><strong>{{ $row['partner_type_code'] }}</strong><br>{{ $row['partner_nickname'] }}</td>
-                                    <td><strong>{{ $row['compatibility_level'] }}</strong></td>
-                                    <td>{{ $row['compatibility_note'] }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                @endif
-            </div>
+            @endif
 
             @if(!empty($sec['work_context_note']))
-                <div class="context-card-work">
+                <div class="context-note-work">
                     <strong>Konteks Pekerjaan / Studi:</strong> {{ $sec['work_context_note'] }}
                 </div>
             @endif
 
             @if(!empty($sec['family_context_note']))
-                <div class="context-card-family">
+                <div class="context-note-family">
                     <strong>Konteks Keluarga:</strong> {{ $sec['family_context_note'] }}
                 </div>
             @endif
