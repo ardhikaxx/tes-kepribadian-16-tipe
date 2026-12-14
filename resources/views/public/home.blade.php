@@ -178,10 +178,17 @@
                 </p>
 
                 <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 mb-3">
-                    <a href="{{ route('tes.start') }}" class="btn btn-hero-white btn-lg">
-                        <span>Mulai Tes Gratis</span>
-                        <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
-                    </a>
+                    @if(auth()->user()?->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="btn btn-hero-white btn-lg">
+                            <span>Buka Panel Admin</span>
+                            <i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i>
+                        </a>
+                    @else
+                        <a href="{{ route('tes.start') }}" class="btn btn-hero-white btn-lg">
+                            <span>Mulai Tes Gratis</span>
+                            <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+                        </a>
+                    @endif
                     <a href="{{ route('atlas') }}" class="btn btn-outline-forest">
                         <i data-lucide="grid" style="width:17px;height:17px;"></i>
                         <span>Lihat 16 Tipe</span>
@@ -232,7 +239,7 @@
         </div>
     </section>
 
-    <!-- 22-Section Report Overview (Simple 4-Pillar Bento Grid + On-Demand Chapter Preview) -->
+    <!-- 30-Section Report Overview (Simple 4-Pillar Bento Grid + On-Demand Chapter Preview) -->
     <section class="section-spacing">
         <div class="editorial-container">
             <div class="row align-items-end mb-4 g-3">
@@ -242,10 +249,17 @@
                     <p class="text-secondary mb-0">Semua 30 bagian tersusun ke dalam 4 kelompok besar agar mudah dipahami. Klik bagian mana saja jika ingin mengintip isinya.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="{{ route('tes.start') }}" class="btn btn-outline-forest btn-sm">
-                        <span>Coba &amp; Dapatkan Milikmu</span>
-                        <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
-                    </a>
+                    @if(auth()->user()?->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-forest btn-sm">
+                            <span>Buka Panel Admin</span>
+                            <i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i>
+                        </a>
+                    @else
+                        <a href="{{ route('tes.start') }}" class="btn btn-outline-forest btn-sm">
+                            <span>Coba &amp; Dapatkan Milikmu</span>
+                            <i data-lucide="arrow-right" style="width:15px;height:15px;"></i>
+                        </a>
+                    @endif
                 </div>
             </div>
 
@@ -328,7 +342,7 @@
                     '{{work_tailored_advice}}' => 'Saran penyesuaian ritme harian, cara mengatur prioritas, dan komunikasi tim disusun khusus sesuai kondisimu.',
                     '{{family_tailored_advice}}' => 'Panduan menjaga batas energi pribadi sambil tetap hadir hangat bagi orang terdekat.',
                     '{{weekly_experiment}}' => 'Latihan refleksi 7 hari yang ringan dan konkret untuk menguji kekuatan alamimu.',
-                    '{{dimension_grid}}' => 'Peta 4 preferensi (E/I, S/N, T/F, J/P) beserta persentase dan penjelasan masing-masing kutub.',
+                    '{{dimension_grid}}' => '<p>Peta 4 preferensi (E/I, S/N, T/F, J/P) beserta persentase dan penjelasan masing-masing kutub.</p>',
                 ];
             @endphp
 
@@ -358,9 +372,10 @@
                                 <div class="tk-report-chapter-list">
                                     @foreach($groupSections as $sec)
                                         @php
-                                            $previewBody = strtr((string) $sec->content_body, $previewReplacements);
-                                            $previewBody = preg_replace('/\{\{[A-Za-z0-9_]+\}\}/', 'detail hasil tesmu', $previewBody);
-                                            $cleanSnippet = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($previewBody))), 190);
+                                            $previewHtml = strtr((string) $sec->content_body, $previewReplacements);
+                                            $previewHtml = preg_replace('/\{\{[A-Za-z0-9_]+\}\}/', 'detail hasil tesmu', $previewHtml) ?? $previewHtml;
+                                            $previewHtml = preg_replace('/<div class="tk-subkicker">\s*CATATAN HARI KE-7\s*<\/div>\s*<div class="tk-write-lines">(?:<div class="tk-write-line"><\/div>)*<\/div>/i', '', $previewHtml) ?? $previewHtml;
+                                            $previewHtml = preg_replace('/<div class="tk-write-lines">(?:<div class="tk-write-line"><\/div>)*<\/div>/i', '', $previewHtml) ?? $previewHtml;
                                             $collapseId = 'reportChapter' . $sec->section_number;
                                         @endphp
                                         <div class="tk-report-chapter-item">
@@ -381,8 +396,8 @@
                                                 </span>
                                             </button>
                                             <div id="{{ $collapseId }}" class="collapse" data-bs-parent="#reportOverviewGrid">
-                                                <div class="tk-report-chapter-preview">
-                                                    <p class="small text-secondary mb-0">{{ $cleanSnippet }}</p>
+                                                <div class="tk-report-chapter-preview editorial-prose tk-preview-prose">
+                                                    {!! $previewHtml !!}
                                                 </div>
                                             </div>
                                         </div>
@@ -404,10 +419,17 @@
                         <div class="small text-secondary">Otomatis disesuaikan dengan tipe hasilmu, persentase 4 dimensi, serta profil Pemilik Laporan dalam format PDF siap simpan.</div>
                     </div>
                 </div>
-                <a href="{{ route('tes.start') }}" class="btn btn-peach flex-shrink-0">
-                    <span>Mulai Tes Gratis</span>
-                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                </a>
+                @if(auth()->user()?->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}" class="btn btn-peach flex-shrink-0">
+                        <span>Buka Panel Admin</span>
+                        <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i>
+                    </a>
+                @else
+                    <a href="{{ route('tes.start') }}" class="btn btn-peach flex-shrink-0">
+                        <span>Mulai Tes Gratis</span>
+                        <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                    </a>
+                @endif
             </div>
         </div>
     </section>
@@ -682,7 +704,7 @@
             <div class="editorial-container">
                 <div class="d-flex justify-content-between align-items-end mb-4">
                     <div>
-                        <span class="badge-editorial mb-2">Jurnal Editorial</span>
+                        <span class="badge-editorial mb-2">Artikel Editorial</span>
                         <h2 class="h2 mb-0">Bacaan Reflektif Terbaru</h2>
                     </div>
                     <a href="{{ route('blog.index') }}" class="small fw-semibold">Semua Artikel &rarr;</a>
@@ -737,12 +759,19 @@
                     <div class="paper-card p-4 p-md-5 text-center" style="background-color: var(--violet); color: #FFFFFF;">
                         <h3 class="h2 text-white mb-3">Siap Mengenal Dirimu Lebih Jernih?</h3>
                         <p class="mb-4" style="color: #EDE8FE;">
-                            Luangkan 8–10 menit untuk menjawab 48 pernyataan dan dapatkan laporan lengkap 22 bagian beserta dokumen PDF pribadimu.
+                            Luangkan {{ $siteSettings['estimated_duration'] ?? '8–12 menit' }} untuk menjawab 60 pasang pernyataan reflektif dan dapatkan laporan lengkap 30 bagian beserta dokumen PDF pribadimu.
                         </p>
-                        <a href="{{ route('tes.start') }}" class="btn btn-peach">
-                            <span>Mulai Tes Gratis Sekarang</span>
-                            <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
-                        </a>
+                        @if(auth()->user()?->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-peach">
+                                <span>Buka Panel Admin</span>
+                                <i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i>
+                            </a>
+                        @else
+                            <a href="{{ route('tes.start') }}" class="btn btn-peach">
+                                <span>Mulai Tes Gratis Sekarang</span>
+                                <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>
