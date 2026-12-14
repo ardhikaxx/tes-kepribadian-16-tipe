@@ -63,7 +63,7 @@ class PublicPageController extends Controller
         return view('public.atlas', [
             'groupedFamilies' => $groupedFamilies,
             'firstQuestion' => $firstQuestion,
-            'selectedPreviewAnswer' => session('first_question_preview.answer_value'),
+            'selectedPreviewChoice' => session('first_question_preview.answer_choice'),
         ]);
     }
 
@@ -71,12 +71,19 @@ class PublicPageController extends Controller
     {
         $validated = $request->validate([
             'question_id' => ['required', 'integer', 'exists:quiz_questions,id'],
-            'answer_value' => ['required', 'integer', 'between:1,5'],
+            'answer_choice' => ['required_without:answer_value', 'nullable', 'string', 'in:A,B,a,b'],
+            'answer_value' => ['nullable', 'integer', 'between:1,2'],
         ]);
+
+        $choice = strtoupper(trim((string) ($validated['answer_choice'] ?? '')));
+        if ($choice !== 'A' && $choice !== 'B') {
+            $choice = (int) ($validated['answer_value'] ?? 1) === 2 ? 'B' : 'A';
+        }
 
         $request->session()->put('first_question_preview', [
             'question_id' => (int) $validated['question_id'],
-            'answer_value' => (int) $validated['answer_value'],
+            'answer_choice' => $choice,
+            'answer_value' => $choice === 'A' ? 1 : 2,
             'saved_at' => now()->toIso8601String(),
         ]);
 
