@@ -3,6 +3,7 @@
 @section('title', 'Pengaturan Situs & Skoring')
 @section('breadcrumb', 'Admin / Pengaturan')
 @section('page_title', 'Pengaturan Situs & Konfigurasi Skoring')
+@section('page_title_mobile', 'Pengaturan')
 
 @section('content')
     <form method="POST" action="{{ route('admin.settings.update') }}" class="d-flex flex-column gap-4">
@@ -30,7 +31,7 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label small fw-semibold">Estimasi Waktu Tes</label>
-                    <input type="text" name="estimated_duration" value="{{ old('estimated_duration', $settings['estimated_duration'] ?? '8–10 menit') }}" class="form-control form-control-editorial" required>
+                    <input type="text" name="estimated_duration" value="{{ old('estimated_duration', $settings['estimated_duration'] ?? '8–12 menit') }}" class="form-control form-control-editorial" required>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label small fw-semibold">Statistik Peserta</label>
@@ -55,15 +56,15 @@
             <h2 class="h5 mb-3">Instruksi Checkpoint &amp; Kontak Resmi</h2>
             <div class="row g-3">
                 <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Instruksi Checkpoint 1 (Soal 12)</label>
+                    <label class="form-label small fw-semibold">Instruksi Checkpoint 1 (Soal 15)</label>
                     <textarea name="checkpoint_1_instruction" rows="3" class="form-control form-control-editorial" required>{{ old('checkpoint_1_instruction', $settings['checkpoint_1_instruction'] ?? '') }}</textarea>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Instruksi Checkpoint 2 (Soal 24)</label>
+                    <label class="form-label small fw-semibold">Instruksi Checkpoint 2 (Soal 30)</label>
                     <textarea name="checkpoint_2_instruction" rows="3" class="form-control form-control-editorial" required>{{ old('checkpoint_2_instruction', $settings['checkpoint_2_instruction'] ?? '') }}</textarea>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small fw-semibold">Instruksi Checkpoint 3 (Soal 36)</label>
+                    <label class="form-label small fw-semibold">Instruksi Checkpoint 3 (Soal 45)</label>
                     <textarea name="checkpoint_3_instruction" rows="3" class="form-control form-control-editorial" required>{{ old('checkpoint_3_instruction', $settings['checkpoint_3_instruction'] ?? '') }}</textarea>
                 </div>
                 <div class="col-md-4">
