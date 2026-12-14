@@ -28,7 +28,7 @@
                     <i data-lucide="book-open" style="width:17px;height:17px;"></i>
                     <span>Baca Laporan Lengkap 30 Bagian</span>
                 </a>
-                <a href="{{ route('hasil.story', ['testSession' => $session, 'v' => filemtime(app_path('Services/StoryCardService.php'))]) }}" class="btn btn-forest">
+                <a href="{{ route('hasil.story', ['testSession' => $session, 'v' => \App\Support\PublicAsset::mtime(app_path('Services/StoryCardService.php'))]) }}" class="btn btn-forest">
                     <i data-lucide="share-2" style="width:17px;height:17px;"></i>
                     <span>Unduh Kartu Story WA / IG</span>
                 </a>
@@ -99,7 +99,7 @@
 
             <!-- Shareable Story (9:16) & Feed (4:5) Card Preview & Download -->
             @php
-                $storyVer = filemtime(app_path('Services/StoryCardService.php'));
+                $storyVer = \App\Support\PublicAsset::mtime(app_path('Services/StoryCardService.php'));
                 $story9x16Download = route('hasil.story', ['testSession' => $session, 'format' => '9x16', 'v' => $storyVer]);
                 $story9x16Preview = route('hasil.story', ['testSession' => $session, 'format' => '9x16', 'preview' => 1, 'v' => $storyVer]);
                 $feed4x5Download = route('hasil.story', ['testSession' => $session, 'format' => '4x5', 'v' => $storyVer]);
