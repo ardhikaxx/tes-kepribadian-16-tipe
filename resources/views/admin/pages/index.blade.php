@@ -2,7 +2,9 @@
 
 @section('title', 'Halaman Statis & Pesan Kontak')
 @section('breadcrumb', 'Admin / Halaman & Pesan')
+@section('breadcrumb_mobile', 'Admin / Halaman')
 @section('page_title', 'Kelola Halaman Redaksi, Legal, Bantuan & Pesan Masuk')
+@section('page_title_mobile', 'Halaman & Pesan')
 
 @section('content')
     <div class="row g-4">
