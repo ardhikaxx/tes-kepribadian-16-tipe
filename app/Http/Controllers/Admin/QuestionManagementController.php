@@ -53,11 +53,18 @@ class QuestionManagementController extends Controller
     public function store(QuizQuestionRequest $request): RedirectResponse
     {
         $validated = $request->validated();
+        $letters = $this->resolveOptionLetters($validated['dimension_code']);
+        $statementA = trim((string) $validated['statement_a']);
+        $statementB = trim((string) $validated['statement_b']);
 
         $question = QuizQuestion::query()->create([
             'question_code' => strtoupper($validated['question_code']),
             'dimension_code' => $validated['dimension_code'],
-            'statement_text' => $validated['statement_text'],
+            'statement_text' => "{$statementA} / {$statementB}",
+            'statement_a' => $statementA,
+            'statement_b' => $statementB,
+            'option_a_letter' => $letters[0],
+            'option_b_letter' => $letters[1],
             'is_reversed' => $request->boolean('is_reversed'),
             'sort_order' => (int) $validated['sort_order'],
             'is_active' => $request->boolean('is_active', true),
@@ -72,11 +79,18 @@ class QuestionManagementController extends Controller
     public function update(QuizQuestionRequest $request, QuizQuestion $question): RedirectResponse
     {
         $validated = $request->validated();
+        $letters = $this->resolveOptionLetters($validated['dimension_code']);
+        $statementA = trim((string) $validated['statement_a']);
+        $statementB = trim((string) $validated['statement_b']);
 
         $question->update([
             'question_code' => strtoupper($validated['question_code']),
             'dimension_code' => $validated['dimension_code'],
-            'statement_text' => $validated['statement_text'],
+            'statement_text' => "{$statementA} / {$statementB}",
+            'statement_a' => $statementA,
+            'statement_b' => $statementB,
+            'option_a_letter' => $letters[0],
+            'option_b_letter' => $letters[1],
             'is_reversed' => $request->boolean('is_reversed'),
             'sort_order' => (int) $validated['sort_order'],
             'is_active' => $request->boolean('is_active'),
@@ -110,5 +124,19 @@ class QuestionManagementController extends Controller
         AuditLog::record('question.deleted', 'QuizQuestion', null, "Menghapus soal {$code}");
 
         return back()->with('swal_success', "Pertanyaan {$code} berhasil dihapus.");
+    }
+
+    /**
+     * @return array{0: string, 1: string}
+     */
+    private function resolveOptionLetters(string $dimensionCode): array
+    {
+        return match ($dimensionCode) {
+            'EI' => ['E', 'I'],
+            'SN' => ['S', 'N'],
+            'TF' => ['T', 'F'],
+            'JP' => ['J', 'P'],
+            default => ['A', 'B'],
+        };
     }
 }
