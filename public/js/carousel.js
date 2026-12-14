@@ -1,4 +1,4 @@
-/* Homepage 22-Section Report Preview Carousel */
+/* Homepage 30-Section Report Preview Carousel */
 document.addEventListener('DOMContentLoaded', function () {
     const root = document.getElementById('reportPreviewCarousel');
     if (!root) {
