@@ -46,9 +46,9 @@
         </div>
     @endif
 
-    <div class="paper-card p-4">
+    <div class="paper-card p-3 p-md-4">
         <h3 class="h5 mb-3">Rincian Jawaban ({{ $totalAnswers ?? $answers->total() }})</h3>
-        <div class="table-responsive">
+        <div class="table-responsive tk-responsive-table">
             <table class="table table-sm align-middle mb-0">
                 <thead class="small text-secondary">
                     <tr>
@@ -63,12 +63,12 @@
                 <tbody>
                     @foreach($answers as $ans)
                         <tr>
-                            <td class="small">{{ $ans->question?->sort_order }}</td>
-                            <td class="small font-monospace">{{ $ans->question?->question_code }}</td>
-                            <td><span class="badge-editorial">{{ $ans->question?->dimension_code }}</span></td>
-                            <td class="small">{{ $ans->question?->statement_text }}</td>
-                            <td class="fw-bold">{{ $ans->resolvedChoice() }}</td>
-                            <td class="small text-secondary">{{ round($ans->time_spent_ms / 1000, 1) }} dtk</td>
+                            <td data-label="Urutan" class="tk-cell-span-2 tk-order-1 small fw-semibold">#{{ $ans->question?->sort_order }}</td>
+                            <td data-label="Kode" class="tk-cell-span-2 tk-order-2 small font-monospace">{{ $ans->question?->question_code }}</td>
+                            <td data-label="Dimensi" class="tk-cell-span-2 tk-cell-end tk-order-3"><span class="badge-editorial">{{ $ans->question?->dimension_code }}</span></td>
+                            <td data-label="Pasangan Pernyataan" class="tk-cell-boxed tk-order-4 small">{{ $ans->question?->statement_text }}</td>
+                            <td data-label="Pilihan (A/B)" class="tk-cell-span-3 tk-order-5 fw-bold">{{ $ans->resolvedChoice() }}</td>
+                            <td data-label="Waktu" class="tk-cell-span-3 tk-cell-end tk-order-6 small text-secondary">{{ round($ans->time_spent_ms / 1000, 1) }} dtk</td>
                         </tr>
                     @endforeach
                 </tbody>
