@@ -69,6 +69,11 @@ class PublicPageController extends Controller
 
     public function saveFirstQuestionPreview(Request $request): RedirectResponse
     {
+        if (Auth::user()?->isAdmin()) {
+            return redirect()->route('admin.dashboard')
+                ->with('swal_warning', 'Akun administrator tidak dapat mengakses tes kepribadian.');
+        }
+
         $validated = $request->validate([
             'question_id' => ['required', 'integer', 'exists:quiz_questions,id'],
             'answer_choice' => ['required_without:answer_value', 'nullable', 'string', 'in:A,B,a,b'],
