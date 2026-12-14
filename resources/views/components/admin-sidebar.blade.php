@@ -18,9 +18,9 @@
         [
             'label' => 'Asesmen & Konten',
             'items' => [
-                ['route' => 'admin.questions.index', 'active' => 'admin.questions.*', 'icon' => 'list-checks', 'label' => 'Soal Tes (48)'],
+                ['route' => 'admin.questions.index', 'active' => 'admin.questions.*', 'icon' => 'list-checks', 'label' => 'Soal Tes (60)'],
                 ['route' => 'admin.compatibility.index', 'active' => 'admin.compatibility.*', 'icon' => 'git-compare', 'label' => 'Compatibility Matrix'],
-                ['route' => 'admin.articles.index', 'active' => 'admin.articles.*', 'icon' => 'newspaper', 'label' => 'Artikel Jurnal'],
+                ['route' => 'admin.articles.index', 'active' => 'admin.articles.*', 'icon' => 'newspaper', 'label' => 'Artikel'],
             ],
         ],
         [
