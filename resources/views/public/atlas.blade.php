@@ -80,14 +80,21 @@
                         <div class="paper-card p-4">
                             <div class="d-flex align-items-center justify-content-between mb-2">
                                 <span class="badge-editorial">Coba Pertanyaan Pertama</span>
-                                <span class="small fw-bold" style="color: var(--violet);">1 / 48</span>
+                                <span class="small fw-bold" style="color: var(--violet);">1 / 60</span>
                             </div>
-                            <p class="fw-semibold mb-3" style="color: var(--ink);">{{ $firstQuestion->statement_text }}</p>
+                            <p class="small text-secondary mb-3">Pilih salah satu pernyataan yang paling sesuai dengan dirimu:</p>
 
                             <form method="POST" action="{{ route('atlas.preview') }}" id="atlasFirstQuestionForm">
                                 @csrf
                                 <input type="hidden" name="question_id" value="{{ $firstQuestion->id }}">
-                                <x-likert-scale mode="form" name="answer_value" :selected="$selectedPreviewAnswer" />
+                                <x-ab-choice
+                                    mode="form"
+                                    name="answer_choice"
+                                    :selected="$selectedPreviewChoice"
+                                    :statementA="$firstQuestion->statement_a ?: $firstQuestion->statement_text"
+                                    :statementB="$firstQuestion->statement_b ?: ''"
+                                    :compact="true"
+                                />
                                 <button type="submit" class="btn btn-forest w-100 mt-3">
                                     <span>Simpan &amp; Lanjutkan Tes Gratis</span>
                                     <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
