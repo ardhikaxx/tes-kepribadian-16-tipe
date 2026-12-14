@@ -31,10 +31,23 @@ class QuizController extends Controller
         $questions = QuizQuestion::query()
             ->active()
             ->ordered()
-            ->get(['id', 'question_code', 'dimension_code', 'statement_text', 'sort_order']);
+            ->get([
+                'id',
+                'question_code',
+                'dimension_code',
+                'statement_text',
+                'statement_a',
+                'statement_b',
+                'option_a_letter',
+                'option_b_letter',
+                'sort_order',
+            ]);
 
         $answers = $testSession->answers()
-            ->pluck('answer_value', 'question_id')
+            ->get(['question_id', 'answer_value', 'answer_choice'])
+            ->mapWithKeys(fn (TestAnswer $answer): array => [
+                $answer->question_id => $answer->resolvedChoice(),
+            ])
             ->toArray();
 
         $totalQuestions = $questions->count();
@@ -68,6 +81,7 @@ class QuizController extends Controller
         PersonalityScoringService $scoringService,
     ): JsonResponse {
         $validated = $request->validated();
+        $choice = $request->resolvedChoice();
 
         TestAnswer::query()->updateOrCreate(
             [
@@ -75,7 +89,8 @@ class QuizController extends Controller
                 'question_id' => (int) $validated['question_id'],
             ],
             [
-                'answer_value' => (int) $validated['answer_value'],
+                'answer_value' => $choice === 'A' ? 1 : 2,
+                'answer_choice' => $choice,
                 'time_spent_ms' => (int) ($validated['time_spent_ms'] ?? 0),
             ]
         );
@@ -92,7 +107,7 @@ class QuizController extends Controller
         ]);
 
         $checkpointStep = null;
-        if (in_array($nextIndex, [12, 24, 36], true) && $answeredCount >= $nextIndex && $nextIndex < $totalQuestions) {
+        if (in_array($nextIndex, [15, 30, 45], true) && $answeredCount >= $nextIndex && $nextIndex < $totalQuestions) {
             $checkpointStep = $nextIndex;
         }
 
@@ -131,7 +146,7 @@ class QuizController extends Controller
             return redirect()->route('hasil.show', $testSession);
         }
 
-        if (! in_array($step, [12, 24, 36], true)) {
+        if (! in_array($step, [15, 30, 45], true)) {
             return redirect()->route('tes.quiz', $testSession);
         }
 
@@ -145,8 +160,8 @@ class QuizController extends Controller
         $settings = SiteSetting::allCached();
 
         $instructionKey = match ($step) {
-            12 => 'checkpoint_1_instruction',
-            24 => 'checkpoint_2_instruction',
+            15 => 'checkpoint_1_instruction',
+            30 => 'checkpoint_2_instruction',
             default => 'checkpoint_3_instruction',
         };
 
@@ -188,7 +203,7 @@ class QuizController extends Controller
 
         if ($answeredCount < $totalQuestions) {
             return redirect()->route('tes.quiz', $testSession)
-                ->with('swal_warning', 'Lengkapi seluruh 48 pernyataan sebelum melanjutkan.');
+                ->with('swal_warning', "Lengkapi seluruh {$totalQuestions} pasang pernyataan sebelum melanjutkan.");
         }
 
         $validated = $request->validated();
@@ -255,46 +270,59 @@ class QuizController extends Controller
                 ->with('swal_warning', 'Seluruh pernyataan wajib dijawab.');
         }
 
-        $result = DB::transaction(function () use ($testSession, $scoringService, $reportService): TestResult {
-            /** @var TestSession $lockedSession */
-            $lockedSession = TestSession::query()
-                ->where('id', $testSession->id)
-                ->lockForUpdate()
-                ->firstOrFail();
+        try {
+            $result = DB::transaction(function () use ($testSession, $scoringService, $reportService): TestResult {
+                /** @var TestSession $lockedSession */
+                $lockedSession = TestSession::query()
+                    ->where('id', $testSession->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-            $existing = TestResult::query()
-                ->where('test_session_id', $lockedSession->id)
-                ->first();
+                $existing = TestResult::query()
+                    ->where('test_session_id', $lockedSession->id)
+                    ->first();
 
-            if ($existing) {
-                return $existing;
+                if ($existing) {
+                    return $existing;
+                }
+
+                $scoringData = $scoringService->scoreSession($lockedSession);
+                $type = PersonalityType::query()
+                    ->where('type_code', $scoringData['type_code'])
+                    ->firstOrFail();
+
+                $snapshot = $reportService->buildReportSnapshot($lockedSession, $type, $scoringData);
+
+                $created = TestResult::query()->create([
+                    'test_session_id' => $lockedSession->id,
+                    'user_id' => $lockedSession->user_id,
+                    'result_type_code' => $type->type_code,
+                    'raw_scores_json' => $scoringData['raw_scores'],
+                    'axis_values_json' => $scoringData['axis_values'],
+                    'axis_percentages_json' => $scoringData['axis_percentages'],
+                    'flexible_axes_json' => $scoringData['flexible_axes'],
+                    'generated_report_snapshot_json' => $snapshot,
+                ]);
+
+                $lockedSession->update([
+                    'status' => TestSession::STATUS_COMPLETED,
+                    'completed_at' => now(),
+                ]);
+
+                return $created;
+            });
+        } catch (\Throwable $exception) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => $exception->getMessage(),
+                    'redirect_url' => route('tes.quiz', $testSession),
+                ], 422);
             }
 
-            $scoringData = $scoringService->scoreSession($lockedSession);
-            $type = PersonalityType::query()
-                ->where('type_code', $scoringData['type_code'])
-                ->firstOrFail();
-
-            $snapshot = $reportService->buildReportSnapshot($lockedSession, $type, $scoringData);
-
-            $created = TestResult::query()->create([
-                'test_session_id' => $lockedSession->id,
-                'user_id' => $lockedSession->user_id,
-                'result_type_code' => $type->type_code,
-                'raw_scores_json' => $scoringData['raw_scores'],
-                'axis_values_json' => $scoringData['axis_values'],
-                'axis_percentages_json' => $scoringData['axis_percentages'],
-                'flexible_axes_json' => $scoringData['flexible_axes'],
-                'generated_report_snapshot_json' => $snapshot,
-            ]);
-
-            $lockedSession->update([
-                'status' => TestSession::STATUS_COMPLETED,
-                'completed_at' => now(),
-            ]);
-
-            return $created;
-        });
+            return redirect()->route('tes.quiz', $testSession)
+                ->with('swal_warning', $exception->getMessage());
+        }
 
         $redirectUrl = route('hasil.show', $testSession);
 
