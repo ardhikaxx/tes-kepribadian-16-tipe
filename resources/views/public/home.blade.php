@@ -70,7 +70,7 @@
     <!-- Hero Section (Full-bleed, flat solid colors + 12 Organic Periphery Character Cards) -->
     <section class="tk-hero-section">
         @php
-            $typeImg = fn (string $code): string => asset("images/types/{$code}.webp") . '?v=' . filemtime(public_path("images/types/{$code}.webp"));
+            $typeImg = fn (string $code): string => \App\Support\PublicAsset::url("images/types/{$code}.webp");
         @endphp
 
         <!-- Full-Bleed Periphery Character Cards (Desktop: 12 organically scattered cards along outer edges) -->
@@ -207,7 +207,7 @@
                 <!-- Giant Sunset-Horizon Logo -->
                 <div class="tk-hero-logo-center">
                     <img
-                        src="{{ asset('images/logo-tipekamu.svg') }}?v={{ filemtime(public_path('images/logo-tipekamu.svg')) }}"
+                        src="{{ \App\Support\PublicAsset::url('images/logo-tipekamu.svg') }}"
                         alt="Logo {{ $siteSettings['site_name'] ?? 'TipeKamu' }}"
                         class="tk-hero-logo-img"
                         width="580"
