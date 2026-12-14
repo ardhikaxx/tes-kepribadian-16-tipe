@@ -8,22 +8,22 @@
         <div class="focused-container position-relative" style="z-index: 2;">
             <div class="paper-card p-4 p-md-5">
                 @php
-                    $checkpointNumber = match($step) { 12 => 1, 24 => 2, default => 3 };
+                    $checkpointNumber = match($step) { 15 => 1, 30 => 2, default => 3 };
                     $dims = $partial['dimensions'] ?? [];
                     $partialCode = $partial['partial_code'] ?? '????';
                 @endphp
 
                 <div class="text-center mb-4">
                     <h1 class="h2 mb-2">
-                        @if($step === 12)
+                        @if($step === 15)
                             Pembacaan Awal Energi Sosialmu (E / I)
-                        @elseif($step === 24)
+                        @elseif($step === 30)
                             Dua Dimensi Awal Mulai Terbaca
                         @else
                             Tiga per Empat Pola Sudah Terbentuk
                         @endif
                     </h1>
-                    <div class="small fw-semibold text-secondary mb-1">Checkpoint {{ $checkpointNumber }} &middot; {{ $step }}/48 Pernyataan</div>
+                    <div class="small fw-semibold text-secondary mb-1">Checkpoint {{ $checkpointNumber }} &middot; {{ $step }}/60 Pasang Pernyataan</div>
                     <p class="small text-secondary mb-0">{{ $instruction }}</p>
                 </div>
 
@@ -36,7 +36,7 @@
                     <div class="small text-muted mt-1">Bukan hasil diagnosis final — masih dapat berubah di sisa pernyataan.</div>
                 </div>
 
-                @if($step === 12 && isset($dims['EI']))
+                @if($step === 15 && isset($dims['EI']))
                     @php $ei = $dims['EI']; @endphp
                     <div class="mb-4">
                         <x-spectrum-bars :axes="['EI' => $ei]" />
@@ -56,7 +56,7 @@
                             <span>Ini aku banget!</span>
                         </div>
                     </div>
-                @elseif($step === 24)
+                @elseif($step === 30)
                     <div class="mb-4">
                         <x-spectrum-bars :axes="collect($dims)->only(['EI', 'SN'])->toArray()" />
                     </div>
@@ -85,7 +85,7 @@
                         <x-spectrum-bars :axes="collect($dims)->only(['EI', 'SN', 'TF'])->toArray()" />
                         <div class="soft-surface p-3 mt-3 small text-secondary d-flex align-items-center gap-2">
                             <i data-lucide="help-circle" style="width:18px;height:18px;color:var(--forest);flex-shrink:0;"></i>
-                            <span>Satu huruf terakhir (<strong>J / P</strong>) masih bertanda tanya dan akan ditentukan oleh 12 pernyataan penutup berikutnya!</span>
+                            <span>Satu huruf terakhir (<strong>J / P</strong>) masih bertanda tanya dan akan ditentukan oleh 15 pasang pernyataan penutup berikutnya!</span>
                         </div>
                     </div>
                 @endif
