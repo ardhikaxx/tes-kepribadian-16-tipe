@@ -17,7 +17,7 @@
 
                 <h1 class="h2 mb-2">Menyusun Peta Kepribadianmu</h1>
                 <p class="small text-secondary mb-4">
-                    Server kami sedang menghitung skor 48 pernyataan, menentukan spektrum empat dimensi, serta merangkai arsip 22 bagian laporan pribadimu.
+                    Server kami sedang menghitung skor 60 pasang pernyataan, menentukan proporsi empat dimensi, serta merangkai arsip 30 bagian laporan pribadimu.
                 </p>
 
                 <div class="row g-3 text-start mb-4">
