@@ -146,6 +146,8 @@ test('full 60-pair quiz flow computes TipekamuMBTI score, builds immutable 30-se
         ->assertSee('tk-report-protected-zone', false)
         ->assertSee('id="reportPrivacyShield"', false)
         ->assertSee('id="reportPrintBlockedNotice"', false)
+        ->assertDontSee('reportShieldTitle', false)
+        ->assertDontSee('reportShieldTimerBox', false)
         ->assertSee('report-protection.js', false);
 
     // Snapshot remains immutable even if admin modifies a template later
