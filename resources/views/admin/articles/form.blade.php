@@ -1,8 +1,9 @@
 @extends('layouts.admin')
 
 @section('title', $article ? 'Edit Artikel' : 'Tulis Artikel Baru')
-@section('breadcrumb', 'Admin / Artikel Jurnal / ' . ($article ? 'Edit' : 'Baru'))
+@section('breadcrumb', 'Admin / Artikel / ' . ($article ? 'Edit' : 'Baru'))
 @section('page_title', $article ? 'Edit Artikel: ' . $article->title : 'Tulis Artikel Baru')
+@section('page_title_mobile', $article ? 'Edit Artikel' : 'Artikel Baru')
 
 @section('content')
     <div class="paper-card p-4">
