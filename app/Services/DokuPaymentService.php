@@ -88,7 +88,7 @@ class DokuPaymentService
                 'line_items' => [
                     [
                         'id' => 'PDF-'.$typeCode,
-                        'name' => "Laporan Kepribadian PDF 22 Bagian ({$typeCode})",
+                        'name' => "Laporan Kepribadian PDF 30 Bagian ({$typeCode})",
                         'quantity' => 1,
                         'price' => $amount,
                     ],
