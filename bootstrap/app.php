@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsureParticipant;
 use App\Http\Middleware\EnsureUserIsAuthenticated;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -17,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'auth.user' => EnsureUserIsAuthenticated::class,
             'admin' => EnsureAdmin::class,
+            'participant' => EnsureParticipant::class,
         ]);
 
         $middleware->validateCsrfTokens(except: [
