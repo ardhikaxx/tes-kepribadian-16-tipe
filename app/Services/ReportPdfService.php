@@ -10,18 +10,28 @@ use Illuminate\Support\Str;
 
 class ReportPdfService
 {
+    public function __construct(
+        private readonly PersonalityReportService $reportService,
+    ) {}
+
     public function download(TestResult $result): Response
     {
         $result->loadMissing(['personalityType', 'testSession', 'user']);
 
-        $snapshot = $result->generated_report_snapshot_json;
+        $snapshot = $result->generated_report_snapshot_json ?? [];
         $type = $result->personalityType;
         $typeCode = $result->result_type_code;
         $preferredName = (string) ($snapshot['preferred_name'] ?? $result->testSession?->preferred_name ?? $result->user?->name ?? 'Pengguna');
 
         $illustrationDataUri = $this->resolveIllustrationDataUri($type?->illustration_path, $typeCode);
         $headerLogoLockupDataUri = $this->resolveHeaderLogoLockupDataUri();
-        $topMatches = $this->extractTopMatches($snapshot, $typeCode);
+
+        $axes = $result->axis_percentages_json ?? [];
+        $dimensionCards = $snapshot['dimension_cards'] ?? $this->reportService->buildDimensionCards($typeCode, $axes);
+        $topMatches = $this->extractTopMatches($snapshot, $type?->top_matches_json ?? null, $typeCode);
+        $topStrengths = $this->extractTopStrengths($snapshot, $type?->strengths_json ?? []);
+        $threeWords = (string) ($snapshot['type']['three_words'] ?? $type?->three_words ?? '');
+        $cognitiveStack = (string) ($snapshot['type']['cognitive_stack'] ?? $type?->cognitive_stack ?? '');
 
         $fontCacheDir = storage_path('fonts');
         if (! is_dir($fontCacheDir)) {
@@ -35,19 +45,70 @@ class ReportPdfService
             'session' => $result->testSession,
             'type' => $type,
             'snapshot' => $snapshot,
-            'axes' => $result->axis_percentages_json ?? [],
+            'axes' => $axes,
+            'dimensionCards' => $dimensionCards,
             'flexibleAxes' => $result->flexible_axes_json ?? [],
             'illustrationDataUri' => $illustrationDataUri,
             'headerLogoLockupDataUri' => $headerLogoLockupDataUri,
             'topMatches' => $topMatches,
+            'topStrengths' => $topStrengths,
+            'threeWords' => $threeWords,
+            'cognitiveStack' => $cognitiveStack,
             'siteName' => $settings['site_name'] ?? 'TipeKamu',
-            'disclaimer' => $settings['disclaimer_text'] ?? 'Asesmen reflektif non-klinis.',
+            'disclaimer' => $settings['disclaimer_text'] ?? 'Asesmen TipeKamu bersifat edukatif dan reflektif untuk pengembangan diri, bukan alat diagnosis psikologis klinis atau medis.',
         ])->setPaper('a4', 'portrait');
 
         $slugName = Str::slug($preferredName) ?: 'pengguna';
         $filename = "laporan-kepribadian-{$typeCode}-{$slugName}.pdf";
 
         return $pdf->download($filename);
+    }
+
+    /**
+     * @param  array<string, mixed>  $snapshot
+     * @param  array<int, mixed>  $fallbackStrengths
+     * @return array<int, string>
+     */
+    private function extractTopStrengths(array $snapshot, array $fallbackStrengths): array
+    {
+        $coverData = $this->loadReportJsonCover($snapshot['type']['type_code'] ?? '');
+        if (! empty($coverData['top_3_strengths']) && is_array($coverData['top_3_strengths'])) {
+            return array_slice(array_values($coverData['top_3_strengths']), 0, 3);
+        }
+
+        $raw = $snapshot['type']['strengths'] ?? $fallbackStrengths;
+        $titles = [];
+        foreach ((array) $raw as $st) {
+            if (is_array($st) && ! empty($st['title'])) {
+                $titles[] = trim((string) $st['title']);
+            } elseif (is_string($st) && trim($st) !== '') {
+                $titles[] = trim($st);
+            }
+            if (count($titles) >= 3) {
+                break;
+            }
+        }
+
+        return $titles;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function loadReportJsonCover(string $typeCode): array
+    {
+        if ($typeCode === '') {
+            return [];
+        }
+
+        $path = database_path('seeders/data/personality_reports_16.json');
+        if (! is_file($path)) {
+            return [];
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+
+        return is_array($decoded[$typeCode]['cover'] ?? null) ? $decoded[$typeCode]['cover'] : [];
     }
 
     private function resolveIllustrationDataUri(?string $path, string $typeCode): ?string
@@ -65,7 +126,6 @@ class ReportPdfService
             if (is_file($filePath) && is_readable($filePath)) {
                 $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
 
-                // Convert WebP to PNG data URI in-memory for universal DomPDF compatibility
                 if ($ext === 'webp' && function_exists('imagecreatefromwebp')) {
                     $gd = @imagecreatefromwebp($filePath);
                     if ($gd !== false) {
@@ -100,10 +160,6 @@ class ReportPdfService
         return null;
     }
 
-    /**
-     * Extract the exact proportional P2JAPSI + TipeKamu header lockup from the Story template
-     * as a transparent pure-white PNG data URI so alignment and proportions match Story & Feed.
-     */
     private function resolveHeaderLogoLockupDataUri(): ?string
     {
         $templatePath = public_path('images/story-template.webp');
@@ -168,13 +224,17 @@ class ReportPdfService
     }
 
     /**
-     * Extract top 3 compatible type codes from the report snapshot for the PDF highlight card.
-     *
      * @param  array<string, mixed>  $snapshot
+     * @param  array<int, string>|null  $typeMatches
      * @return array<int, string>
      */
-    private function extractTopMatches(array $snapshot, string $typeCode): array
+    private function extractTopMatches(array $snapshot, ?array $typeMatches, string $typeCode): array
     {
+        $preferred = $snapshot['type']['top_matches'] ?? $typeMatches;
+        if (is_array($preferred) && $preferred !== []) {
+            return array_slice(array_values($preferred), 0, 2);
+        }
+
         $matrix = $snapshot['compatibility_matrix'] ?? [];
         if (! is_array($matrix) || $matrix === []) {
             return [];
@@ -184,8 +244,8 @@ class ReportPdfService
             $lower = Str::lower($level);
 
             return match (true) {
-                str_contains($lower, 'sangat') || str_contains($lower, 'tinggi') || str_contains($lower, 'alami') => 3,
-                str_contains($lower, 'harmonis') || str_contains($lower, 'baik') || str_contains($lower, 'saling') => 2,
+                str_contains($lower, 'sangat') || str_contains($lower, 'tinggi') || str_contains($lower, 'nyambung') => 3,
+                str_contains($lower, 'mudah') || str_contains($lower, 'saling') => 2,
                 default => 1,
             };
         };
@@ -201,7 +261,7 @@ class ReportPdfService
             if ($code !== '' && $code !== strtoupper($typeCode) && ! in_array($code, $codes, true)) {
                 $codes[] = $code;
             }
-            if (count($codes) >= 3) {
+            if (count($codes) >= 2) {
                 break;
             }
         }
