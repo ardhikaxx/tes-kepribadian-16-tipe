@@ -3,6 +3,7 @@
 @section('title', 'Kelola Soal Tes')
 @section('breadcrumb', 'Admin / Soal Tes')
 @section('page_title', 'Manajemen Pertanyaan Kuis')
+@section('page_title_mobile', 'Soal Tes')
 
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
