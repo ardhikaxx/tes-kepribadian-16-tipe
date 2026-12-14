@@ -28,7 +28,7 @@
     </div>
 
     <div class="paper-card p-3 p-md-4">
-        <div class="table-responsive">
+        <div class="table-responsive tk-responsive-table">
             <table class="table align-middle mb-0">
                 <thead class="small text-secondary">
                     <tr>
@@ -43,27 +43,31 @@
                 <tbody>
                     @forelse($sessions as $s)
                         <tr>
-                            <td>
+                            <td data-label="Peserta" class="tk-cell-span-4 tk-order-1">
                                 <div class="fw-semibold">{{ $s->user?->name ?? '-' }}</div>
                                 <div class="small text-secondary">{{ $s->user?->email ?? '' }}</div>
                             </td>
-                            <td class="small font-monospace">{{ \Illuminate\Support\Str::limit($s->session_uuid, 16) }}</td>
-                            <td class="small">
-                                <span class="badge rounded-pill {{ $s->isCompleted() ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark' }}">
-                                    {{ $s->status }}
-                                </span>
-                                <span class="text-secondary ms-1">{{ $s->answers_count }}/48</span>
+                            <td data-label="UUID Sesi" class="tk-cell-span-3 tk-order-4 small font-monospace">{{ \Illuminate\Support\Str::limit($s->session_uuid, 16) }}</td>
+                            <td data-label="Status & Progres" class="tk-cell-span-3 tk-order-3 small">
+                                <div>
+                                    <span class="badge rounded-pill {{ $s->isCompleted() ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark' }}">
+                                        {{ $s->status }}
+                                    </span>
+                                    <span class="text-secondary ms-1">{{ $s->answers_count }}/48</span>
+                                </div>
                             </td>
-                            <td>
+                            <td data-label="Hasil" class="tk-cell-span-2 tk-cell-end tk-order-2">
                                 @if($s->result)
                                     <span class="badge-editorial">{{ $s->result->result_type_code }}</span>
                                 @else
                                     <span class="small text-muted">-</span>
                                 @endif
                             </td>
-                            <td class="small text-secondary">{{ $s->created_at?->translatedFormat('d M Y, H:i') }}</td>
-                            <td class="text-end">
-                                <a href="{{ route('admin.test-sessions.show', $s) }}" class="btn btn-outline-forest btn-sm">Detail</a>
+                            <td data-label="Waktu" class="tk-cell-inline tk-order-5 small text-secondary">{{ $s->created_at?->translatedFormat('d M Y, H:i') }}</td>
+                            <td data-label="Aksi" class="text-end tk-cell-actions tk-order-6">
+                                <div class="d-inline-flex flex-wrap align-items-center justify-content-end gap-2">
+                                    <a href="{{ route('admin.test-sessions.show', $s) }}" class="btn btn-outline-forest btn-sm">Detail</a>
+                                </div>
                             </td>
                         </tr>
                     @empty
