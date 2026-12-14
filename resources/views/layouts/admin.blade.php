@@ -36,18 +36,18 @@
         </div>
 
         <div class="admin-main">
-            <header class="admin-topbar">
-                <div class="admin-topbar-leading">
-                    <button class="btn btn-outline-forest admin-topbar-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" aria-controls="adminMobileSidebar" aria-label="Buka menu navigasi">
+            <header class="admin-topbar d-flex align-items-center justify-content-between gap-2 gap-md-3">
+                <div class="admin-topbar-leading d-flex align-items-center gap-2 gap-md-3 min-w-0 flex-grow-1">
+                    <button class="btn btn-outline-forest admin-topbar-toggle d-lg-none flex-shrink-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileSidebar" aria-controls="adminMobileSidebar" aria-label="Buka menu navigasi">
                         <i data-lucide="menu" style="width:19px;height:19px;"></i>
                     </button>
-                    <div class="admin-topbar-heading">
+                    <div class="admin-topbar-heading min-w-0 flex-grow-1">
                         <div class="admin-topbar-breadcrumb text-truncate">@yield('breadcrumb', 'Panel Administrator')</div>
-                        <h1 class="admin-topbar-title text-truncate">@yield('page_title', 'Dashboard')</h1>
+                        <h1 class="admin-topbar-title h5 mb-0 fw-bold text-truncate">@yield('page_title', 'Dashboard')</h1>
                     </div>
                 </div>
 
-                <div class="admin-topbar-actions">
+                <div class="admin-topbar-actions d-flex align-items-center gap-2 flex-shrink-0">
                     <a href="{{ route('home') }}" class="btn btn-outline-forest btn-sm admin-topbar-site-btn d-none d-md-inline-flex" target="_blank" rel="noopener noreferrer">
                         <i data-lucide="external-link" style="width:15px;height:15px;"></i>
                         <span>Lihat Situs</span>
@@ -55,7 +55,7 @@
                     <span class="admin-topbar-user d-none d-sm-inline-flex" title="{{ auth()->user()->name }}">
                         <span class="text-truncate">{{ auth()->user()->name }}</span>
                     </span>
-                    <form method="POST" action="{{ route('logout') }}" class="m-0" data-confirm="Apakah Anda yakin ingin keluar dari panel admin?" data-confirm-title="Keluar dari Akun" data-confirm-button="Ya, Keluar">
+                    <form method="POST" action="{{ route('logout') }}" class="d-inline-flex m-0" data-confirm="Apakah Anda yakin ingin keluar dari panel admin?" data-confirm-title="Keluar dari Akun" data-confirm-button="Ya, Keluar">
                         @csrf
                         <button type="submit" class="btn btn-outline-forest btn-sm admin-topbar-logout-btn" aria-label="Keluar" title="Keluar">
                             <i data-lucide="log-out" style="width:16px;height:16px;"></i>
