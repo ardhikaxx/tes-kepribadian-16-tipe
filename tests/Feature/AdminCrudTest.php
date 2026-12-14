@@ -28,6 +28,9 @@ test('admin can view dashboard and manage admins with self-protection', function
         ->assertSee('admin-topbar-logout-btn', false)
         ->assertSee('Lihat Situs Publik')
         ->assertSee('Asesmen &amp; Konten', false)
+        ->assertSee('Soal Tes (60)')
+        ->assertDontSee('Soal Tes (48)')
+        ->assertDontSee('Artikel Jurnal')
         ->assertDontSee('gsap-animations.js', false)
         ->assertDontSee('gsap.min.js', false);
     $this->get(route('admin.admins.index'))->assertOk();
@@ -123,7 +126,7 @@ test('all admin tables paginate at 15 items per page with number-only themed pag
     $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
     $this->actingAs($admin);
 
-    // 48 seeded questions -> 15 on page 1, page 2+ links with tk-pagination-numbers and no Prev/Next text
+    // 60 seeded questions -> 15 on page 1, page 2+ links with tk-pagination-numbers and no Prev/Next text
     $questionsPage1 = $this->get(route('admin.questions.index'))
         ->assertOk()
         ->assertSee('tk-pagination-numbers', false)
@@ -165,7 +168,7 @@ test('admin can inspect completed user report inside dedicated admin layout', fu
         'gender' => 'Laki-laki',
         'work_situation' => 'Bekerja penuh waktu',
         'family_context' => 'Tinggal dengan keluarga',
-        'current_question_index' => 48,
+        'current_question_index' => 60,
         'status' => TestSession::STATUS_COMPLETED,
         'started_at' => now()->subMinutes(10),
         'completed_at' => now(),
@@ -216,4 +219,51 @@ test('admin can inspect completed user report inside dedicated admin layout', fu
         ->assertSee('admin-sidebar-floating', false)
         ->assertSee('Inspeksi Laporan 30 Bagian')
         ->assertSee('Rencana 30 hari');
+});
+
+test('admin cannot access start test or quiz endpoints and public CTAs hide Mulai Tes for admin', function () {
+    $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+    $firstQ = QuizQuestion::query()->active()->ordered()->firstOrFail();
+    $article = Article::query()->published()->firstOrFail();
+
+    $member = User::factory()->create(['name' => 'Peserta Normal']);
+    $memberSession = TestSession::query()->create([
+        'user_id' => $member->id,
+        'preferred_name' => 'Peserta Normal',
+        'status' => TestSession::STATUS_IN_PROGRESS,
+        'started_at' => now(),
+    ]);
+
+    $this->actingAs($admin);
+
+    // Public pages hide Mulai Tes links for admin and point to Panel Admin
+    foreach ([
+        route('home'),
+        route('atlas'),
+        route('type.show', 'INTJ'),
+        route('page.tentang'),
+        route('blog.show', $article->slug),
+    ] as $publicUrl) {
+        $this->get($publicUrl)
+            ->assertOk()
+            ->assertDontSee('href="'.route('tes.start').'"', false)
+            ->assertSee('Panel Admin');
+    }
+
+    // Admin is blocked from dashboard, test start/restart, preview submit, and quiz endpoints
+    $this->get(route('dashboard'))->assertRedirect(route('admin.dashboard'));
+    $this->get(route('tes.start'))->assertRedirect(route('admin.dashboard'));
+    $this->post(route('tes.restart'))->assertRedirect(route('admin.dashboard'));
+    $this->post(route('atlas.preview'), [
+        'question_id' => $firstQ->id,
+        'answer_choice' => 'A',
+    ])->assertRedirect(route('admin.dashboard'));
+
+    $this->get(route('tes.quiz', $memberSession))->assertRedirect(route('admin.dashboard'));
+    $this->postJson(route('tes.answer', $memberSession), [
+        'question_id' => $firstQ->id,
+        'answer_choice' => 'A',
+    ])->assertForbidden();
+
+    expect(TestSession::query()->where('user_id', $admin->id)->count())->toBe(0);
 });
