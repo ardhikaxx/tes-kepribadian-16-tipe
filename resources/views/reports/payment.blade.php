@@ -137,7 +137,7 @@
                 <div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                         <span class="badge rounded-pill px-3 py-2" style="background-color: var(--sunshine); color: var(--ink); font-weight: 700;">
-                            Dokumen PDF 22 Bagian
+                            Dokumen PDF 30 Bagian
                         </span>
                         <span class="badge rounded-pill px-3 py-2" style="background-color: var(--surface-paper); color: var(--violet-dark); font-weight: 700; border: 1px solid var(--border-strong);">
                             {{ $type->type_code }} &middot; {{ $type->nickname }}
@@ -155,7 +155,7 @@
                         @if($hasPaidAccess)
                             Pembayaran untuk arsip pribadi <strong>{{ $preferredName }}</strong> sudah lunas. Kamu dapat mengunduh file PDF ini kapan saja.
                         @else
-                            Dapatkan arsip PDF lengkap 22 bab untuk <strong>{{ $preferredName }}</strong>. Sekali bayar, berlaku permanen untuk sesi tes ini.
+                            Dapatkan arsip PDF lengkap 30 bagian untuk <strong>{{ $preferredName }}</strong>. Sekali bayar, berlaku permanen untuk sesi tes ini.
                         @endif
                     </p>
                 </div>
@@ -214,7 +214,7 @@
                                 <div class="d-inline-block small fw-bold px-2 py-1 rounded-2 mb-1" style="background-color: var(--violet-soft); color: var(--violet-dark);">
                                     PAKET DOKUMEN PRIBADI
                                 </div>
-                                <h2 class="h4 mb-1">Laporan Kepribadian PDF Lengkap 22 Bagian</h2>
+                                <h2 class="h4 mb-1">Laporan Kepribadian PDF Lengkap 30 Bagian</h2>
                                 <p class="small text-secondary mb-0">
                                     Diformat rapi ukuran A4 siap cetak maupun dibaca di HP &amp; laptop.
                                 </p>
@@ -243,8 +243,8 @@
                                         'icon' => 'book-open',
                                         'bg' => 'var(--sunshine-soft)',
                                         'color' => 'var(--sunshine-dark)',
-                                        'title' => '22 Bab Analisis Mendalam',
-                                        'desc' => 'Mengulas kekuatan inti, titik buta, karier, hubungan, hingga pola stres.',
+                                        'title' => '30 Bagian Analisis Mendalam',
+                                        'desc' => 'Mengulas urutan alat pikir, kekuatan inti, pagar pengaman, karier, relasi, hingga rencana 30 hari.',
                                     ],
                                     [
                                         'icon' => 'git-compare',
@@ -346,7 +346,7 @@
                         <div class="soft-surface p-3 mb-3">
                             <div class="tk-order-row">
                                 <span class="text-secondary">Produk</span>
-                                <span class="fw-semibold text-end">Laporan PDF 22 Bagian</span>
+                                <span class="fw-semibold text-end">Laporan PDF 30 Bagian</span>
                             </div>
                             <div class="tk-order-row">
                                 <span class="text-secondary">Tipe Hasil</span>
