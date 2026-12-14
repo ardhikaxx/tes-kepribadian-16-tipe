@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
 @section('title', 'Inspeksi Laporan ' . $result->result_type_code . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
-@section('breadcrumb', 'Admin / Sesi Tes / Detail / Laporan 22 Bagian')
-@section('page_title', 'Inspeksi Laporan 22 Bagian')
+@section('breadcrumb', 'Admin / Sesi Tes / Detail / Laporan 30 Bagian')
+@section('page_title', 'Inspeksi Laporan 30 Bagian')
 
 @section('content')
     <div class="paper-card p-4 mb-4">
@@ -45,7 +45,7 @@
 
     <!-- Mobile Dropdown -->
     <div class="d-lg-none mb-3">
-        <label for="reportMobileSelect" class="form-label small fw-semibold text-secondary mb-1">Pilih Bab Laporan (22 Bagian)</label>
+        <label for="reportMobileSelect" class="form-label small fw-semibold text-secondary mb-1">Pilih Bab Laporan (30 Bagian)</label>
         <select id="reportMobileSelect" class="form-select form-select-editorial mb-2">
             @foreach($sections as $sec)
                 <option value="{{ $sec['section_number'] }}">
@@ -59,7 +59,7 @@
         <!-- Desktop TOC -->
         <aside class="col-lg-4 d-none d-lg-block">
             <div class="paper-card p-3 report-sidebar" style="top: 100px; max-height: calc(100vh - 130px);">
-                <div class="small fw-bold text-secondary px-2 mb-2">DAFTAR ISI (22 BAGIAN)</div>
+                <div class="small fw-bold text-secondary px-2 mb-2">DAFTAR ISI (30 BAGIAN)</div>
                 <div class="d-flex flex-column gap-1">
                     @foreach($sections as $sec)
                         <button type="button" class="report-nav-item" data-jump-section="{{ $sec['section_number'] }}">
@@ -81,22 +81,17 @@
 
                 @foreach($sections as $sec)
                     <article data-report-section="{{ $sec['section_number'] }}" class="{{ $sec['section_number'] === 1 ? '' : 'd-none' }}">
-                        <div class="small fw-bold text-secondary mb-1">BAGIAN {{ str_pad((string)$sec['section_number'], 2, '0', STR_PAD_LEFT) }}</div>
+                        <div class="small fw-bold text-secondary mb-1">
+                            @if(!empty($sec['bab_number']))
+                                BAB {{ $sec['bab_number'] }}: {{ strtoupper((string) ($sec['bab_title'] ?? '')) }} &middot;
+                            @endif
+                            BAGIAN {{ str_pad((string)$sec['section_number'], 2, '0', STR_PAD_LEFT) }}
+                        </div>
                         <h3 class="h2 mb-4">{{ $sec['section_title'] }}</h3>
-
-                        @if($sec['section_number'] === 3)
-                            <div class="soft-surface p-3 p-md-4 mb-4">
-                                <x-spectrum-bars :axes="$axes" />
-                            </div>
-                        @endif
 
                         <div class="editorial-prose">
                             {!! $sec['content_html'] !!}
                         </div>
-
-                        @if($sec['section_number'] === 11)
-                            <x-report-compatibility-table :matrix="$compatibilityMatrix" />
-                        @endif
 
                         @if(!empty($sec['work_context_note']) || !empty($sec['family_context_note']))
                             <div class="row g-3 mt-4 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
@@ -130,7 +125,7 @@
 
                     <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm">
                         <i data-lucide="download" style="width:15px;height:15px;"></i>
-                        <span>Unduh PDF 22 Halaman</span>
+                        <span>Unduh PDF 30 Bagian</span>
                     </a>
 
                     <button type="button" id="reportNextBtn" class="btn btn-forest btn-sm">
