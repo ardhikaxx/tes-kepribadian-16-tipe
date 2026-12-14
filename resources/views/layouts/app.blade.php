@@ -13,8 +13,8 @@
         $seoRobots = trim((string) $__env->yieldContent('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
         $seoOgType = trim((string) $__env->yieldContent('og_type', 'website'));
         $seoOgImage = trim((string) $__env->yieldContent('og_image', asset('images/types/enfp.webp')));
-        $seoOgImageWidth = trim((string) $__env->yieldContent('og_image_width', '1120'));
-        $seoOgImageHeight = trim((string) $__env->yieldContent('og_image_height', '680'));
+        $seoOgImageWidth = trim((string) $__env->yieldContent('og_image_width', '688'));
+        $seoOgImageHeight = trim((string) $__env->yieldContent('og_image_height', '757'));
         $seoOrgId = url('/') . '#organization';
         $seoWebSiteId = url('/') . '#website';
 
