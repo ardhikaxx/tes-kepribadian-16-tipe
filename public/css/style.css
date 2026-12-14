@@ -2284,7 +2284,7 @@ html.tk-is-entering .tk-curtain-crest {
 .tk-hero-char-card {
     position: absolute;
     display: block;
-    width: 210px;
+    width: 152px;
     border-radius: 20px;
     overflow: hidden;
     background-color: #FFFFFF;
@@ -2309,20 +2309,20 @@ html.tk-is-entering .tk-curtain-crest {
 }
 
 /* Left Wing — 6 organically scattered positions framing Hero (balanced, not hugging screen edge) */
-.tk-char-l1 { top: 108px;   left: 5.5%;  width: 210px; transform: rotate(-9deg); }
-.tk-char-l2 { top: 236px;   left: 15.5%; width: 174px; transform: rotate(7deg); }
-.tk-char-l3 { top: 356px;   left: 4.5%;  width: 202px; transform: rotate(-6deg); }
-.tk-char-l4 { top: 486px;   left: 16.5%; width: 176px; transform: rotate(9deg); }
-.tk-char-l5 { bottom: 138px; left: 5.5%; width: 196px; transform: rotate(-8deg); }
-.tk-char-l6 { bottom: 28px;  left: 17.5%; width: 186px; transform: rotate(5deg); }
+.tk-char-l1 { top: 108px;   left: 5.5%;  width: 154px; transform: rotate(-9deg); }
+.tk-char-l2 { top: 236px;   left: 16%;   width: 132px; transform: rotate(7deg); }
+.tk-char-l3 { top: 356px;   left: 4.5%;  width: 148px; transform: rotate(-6deg); }
+.tk-char-l4 { top: 486px;   left: 16.5%; width: 134px; transform: rotate(9deg); }
+.tk-char-l5 { bottom: 138px; left: 5.5%; width: 144px; transform: rotate(-8deg); }
+.tk-char-l6 { bottom: 28px;  left: 17.5%; width: 138px; transform: rotate(5deg); }
 
 /* Right Wing — 6 organically scattered positions framing Hero (balanced, not hugging screen edge) */
-.tk-char-r1 { top: 104px;   right: 5.5%;  width: 210px; transform: rotate(8deg); }
-.tk-char-r2 { top: 232px;   right: 15.5%; width: 174px; transform: rotate(-8deg); }
-.tk-char-r3 { top: 360px;   right: 4.5%;  width: 202px; transform: rotate(6deg); }
-.tk-char-r4 { top: 484px;   right: 16.5%; width: 176px; transform: rotate(-9deg); }
-.tk-char-r5 { bottom: 138px; right: 5.5%; width: 196px; transform: rotate(7deg); }
-.tk-char-r6 { bottom: 28px;  right: 17.5%; width: 186px; transform: rotate(-6deg); }
+.tk-char-r1 { top: 104px;   right: 5.5%;  width: 154px; transform: rotate(8deg); }
+.tk-char-r2 { top: 232px;   right: 16%;   width: 132px; transform: rotate(-8deg); }
+.tk-char-r3 { top: 360px;   right: 4.5%;  width: 148px; transform: rotate(6deg); }
+.tk-char-r4 { top: 484px;   right: 16.5%; width: 134px; transform: rotate(-9deg); }
+.tk-char-r5 { bottom: 138px; right: 5.5%; width: 144px; transform: rotate(7deg); }
+.tk-char-r6 { bottom: 28px;  right: 17.5%; width: 138px; transform: rotate(-6deg); }
 
 /* Subtle Flat Solid Confetti Dots in Outer Periphery */
 .tk-hero-dot {
@@ -2337,18 +2337,18 @@ html.tk-is-entering .tk-curtain-crest {
 .tk-dot-4 { width: 15px; height: 15px; background-color: var(--bubblegum); bottom: 255px; right: 11.5%; }
 
 @media (max-width: 1399.98px) {
-    .tk-char-l1 { width: 190px; left: 3.5%; }
-    .tk-char-r1 { width: 190px; right: 3.5%; }
-    .tk-char-l2 { width: 158px; left: 11%; }
-    .tk-char-r2 { width: 158px; right: 11%; }
-    .tk-char-l3 { width: 184px; left: 3%; }
-    .tk-char-r3 { width: 184px; right: 3%; }
-    .tk-char-l4 { width: 160px; left: 12%; }
-    .tk-char-r4 { width: 160px; right: 12%; }
-    .tk-char-l5 { width: 180px; left: 3.5%; }
-    .tk-char-r5 { width: 180px; right: 3.5%; }
-    .tk-char-l6 { width: 172px; left: 12.5%; }
-    .tk-char-r6 { width: 172px; right: 12.5%; }
+    .tk-char-l1 { width: 138px; left: 3.5%; }
+    .tk-char-r1 { width: 138px; right: 3.5%; }
+    .tk-char-l2 { width: 118px; left: 11.5%; }
+    .tk-char-r2 { width: 118px; right: 11.5%; }
+    .tk-char-l3 { width: 134px; left: 3%; }
+    .tk-char-r3 { width: 134px; right: 3%; }
+    .tk-char-l4 { width: 120px; left: 12%; }
+    .tk-char-r4 { width: 120px; right: 12%; }
+    .tk-char-l5 { width: 132px; left: 3.5%; }
+    .tk-char-r5 { width: 132px; right: 3.5%; }
+    .tk-char-l6 { width: 126px; left: 12.5%; }
+    .tk-char-r6 { width: 126px; right: 12.5%; }
 }
 
 .tk-hero-mobile-periphery {
@@ -2364,7 +2364,7 @@ html.tk-is-entering .tk-curtain-crest {
     }
 
     .tk-hero-char-card {
-        width: 146px;
+        width: 108px;
         border-radius: 16px;
         border-width: 2.5px;
     }
@@ -2374,17 +2374,17 @@ html.tk-is-entering .tk-curtain-crest {
     }
 
     /* Tablet 10-card organic scatter framing full Hero (5 left, 5 right) */
-    .tk-mchar-l1 { top: 96px;    left: 3.5%;  width: 146px; transform: rotate(-9deg); }
-    .tk-mchar-l2 { top: 242px;   left: 1.5%;  width: 132px; transform: rotate(8deg); }
-    .tk-mchar-l3 { top: 410px;   left: 5.5%;  width: 148px; transform: rotate(-7deg); }
-    .tk-mchar-l4 { bottom: 134px; left: 2%;   width: 142px; transform: rotate(7deg); }
-    .tk-mchar-l5 { bottom: 22px;  left: 9.5%; width: 138px; transform: rotate(-6deg); }
+    .tk-mchar-l1 { top: 96px;    left: 3.5%;  width: 108px; transform: rotate(-9deg); }
+    .tk-mchar-l2 { top: 242px;   left: 1.5%;  width: 98px;  transform: rotate(8deg); }
+    .tk-mchar-l3 { top: 410px;   left: 5.5%;  width: 110px; transform: rotate(-7deg); }
+    .tk-mchar-l4 { bottom: 134px; left: 2%;   width: 106px; transform: rotate(7deg); }
+    .tk-mchar-l5 { bottom: 22px;  left: 9.5%; width: 102px; transform: rotate(-6deg); }
 
-    .tk-mchar-r1 { top: 94px;    right: 3.5%;  width: 146px; transform: rotate(9deg); }
-    .tk-mchar-r2 { top: 240px;   right: 1.5%;  width: 132px; transform: rotate(-8deg); }
-    .tk-mchar-r3 { top: 406px;   right: 5.5%;  width: 148px; transform: rotate(7deg); }
-    .tk-mchar-r4 { bottom: 134px; right: 2%;   width: 142px; transform: rotate(-7deg); }
-    .tk-mchar-r5 { bottom: 22px;  right: 9.5%; width: 138px; transform: rotate(6deg); }
+    .tk-mchar-r1 { top: 94px;    right: 3.5%;  width: 108px; transform: rotate(9deg); }
+    .tk-mchar-r2 { top: 240px;   right: 1.5%;  width: 98px;  transform: rotate(-8deg); }
+    .tk-mchar-r3 { top: 406px;   right: 5.5%;  width: 110px; transform: rotate(7deg); }
+    .tk-mchar-r4 { bottom: 134px; right: 2%;   width: 106px; transform: rotate(-7deg); }
+    .tk-mchar-r5 { bottom: 22px;  right: 9.5%; width: 102px; transform: rotate(6deg); }
 
     .tk-mdot-1 { width: 12px; height: 12px; background-color: var(--sunshine);  top: 196px; left: 10%; }
     .tk-mdot-2 { width: 10px; height: 10px; background-color: var(--coral);     top: 192px; right: 10%; }
@@ -2398,7 +2398,7 @@ html.tk-is-entering .tk-curtain-crest {
     }
 
     .tk-hero-char-card {
-        width: 104px;
+        width: 78px;
         border-radius: 13px;
         border-width: 2px;
         box-shadow: 0 8px 20px rgba(31, 27, 58, 0.14);
@@ -2409,17 +2409,17 @@ html.tk-is-entering .tk-curtain-crest {
     }
 
     /* Mobile phone 10-card organic scatter — rich in-frame from top to bottom without blocking text/CTA */
-    .tk-mchar-l1 { top: 88px;    left: 2%;     width: 104px; transform: rotate(-9deg); }
-    .tk-mchar-l2 { top: 292px;   left: -18px;  width: 94px;  transform: rotate(8deg); }
-    .tk-mchar-l3 { top: 422px;   left: 2.5%;   width: 108px; transform: rotate(-7deg); }
-    .tk-mchar-l4 { bottom: 116px; left: -10px; width: 104px; transform: rotate(7deg); }
-    .tk-mchar-l5 { bottom: 18px;  left: 5%;    width: 100px; transform: rotate(-6deg); }
+    .tk-mchar-l1 { top: 88px;    left: 2%;     width: 78px; transform: rotate(-9deg); }
+    .tk-mchar-l2 { top: 292px;   left: -14px;  width: 72px; transform: rotate(8deg); }
+    .tk-mchar-l3 { top: 422px;   left: 2.5%;   width: 80px; transform: rotate(-7deg); }
+    .tk-mchar-l4 { bottom: 116px; left: -10px; width: 78px; transform: rotate(7deg); }
+    .tk-mchar-l5 { bottom: 18px;  left: 5%;    width: 76px; transform: rotate(-6deg); }
 
-    .tk-mchar-r1 { top: 86px;    right: 2%;     width: 104px; transform: rotate(9deg); }
-    .tk-mchar-r2 { top: 290px;   right: -18px;  width: 94px;  transform: rotate(-8deg); }
-    .tk-mchar-r3 { top: 420px;   right: 2.5%;   width: 108px; transform: rotate(7deg); }
-    .tk-mchar-r4 { bottom: 116px; right: -10px; width: 104px; transform: rotate(-7deg); }
-    .tk-mchar-r5 { bottom: 18px;  right: 5%;    width: 100px; transform: rotate(6deg); }
+    .tk-mchar-r1 { top: 86px;    right: 2%;     width: 78px; transform: rotate(9deg); }
+    .tk-mchar-r2 { top: 290px;   right: -14px;  width: 72px; transform: rotate(-8deg); }
+    .tk-mchar-r3 { top: 420px;   right: 2.5%;   width: 80px; transform: rotate(7deg); }
+    .tk-mchar-r4 { bottom: 116px; right: -10px; width: 78px; transform: rotate(-7deg); }
+    .tk-mchar-r5 { bottom: 18px;  right: 5%;    width: 76px; transform: rotate(6deg); }
 
     .tk-mdot-1 { width: 10px; height: 10px; top: 175px; left: 6%; }
     .tk-mdot-2 { width: 9px;  height: 9px;  top: 172px; right: 6%; }
@@ -3128,4 +3128,430 @@ body.tk-report-obscured .tk-report-privacy-shield {
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         color: #1F1B3A;
     }
+}
+
+/* Forced-Choice A/B Quiz Cards */
+.ab-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ab-choice-grid.is-compact {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+}
+
+@media (max-width: 767.98px) {
+    .ab-choice-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ab-choice-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    width: 100%;
+    text-align: left;
+    background-color: var(--bg-cream);
+    border: 2px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.2rem;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    color: var(--ink);
+}
+
+.ab-choice-grid.is-compact .ab-choice-card {
+    padding: 0.85rem 1rem;
+}
+
+.ab-choice-card:hover:not(:disabled) {
+    border-color: var(--violet);
+    background-color: var(--violet-soft);
+}
+
+.ab-choice-card.is-selected,
+.ab-choice-card:has(input:checked) {
+    border-color: var(--violet);
+    background-color: var(--violet-soft);
+    box-shadow: 0 4px 12px rgba(108, 76, 241, 0.14);
+}
+
+.ab-choice-card:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ab-choice-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background-color: var(--surface-paper);
+    border: 1.5px solid var(--border-strong);
+    color: var(--violet-dark);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ab-choice-card.is-selected .ab-choice-badge,
+.ab-choice-card:has(input:checked) .ab-choice-badge {
+    background-color: var(--violet);
+    border-color: var(--violet);
+    color: #FFFFFF;
+}
+
+.ab-choice-text {
+    font-size: 1.04rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.ab-choice-grid.is-compact .ab-choice-text {
+    font-size: 0.93rem;
+}
+
+/* 30-Section Report Structured Blocks (Web Reader & Admin Inspection) */
+.editorial-prose .tk-box {
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1.15rem;
+    margin: 0.95rem 0;
+    color: var(--ink);
+    font-size: 0.96rem;
+    line-height: 1.6;
+}
+
+.editorial-prose .tk-box p:last-child {
+    margin-bottom: 0;
+}
+
+.editorial-prose .tk-box-mint {
+    background-color: var(--mint-soft);
+}
+
+.editorial-prose .tk-box-yellow {
+    background-color: var(--sunshine-soft);
+}
+
+.editorial-prose .tk-box-coral {
+    background-color: var(--coral-soft);
+}
+
+.editorial-prose .tk-box-lavender {
+    background-color: var(--violet-soft);
+}
+
+.editorial-prose .tk-box-pink {
+    background-color: var(--bubblegum-soft);
+}
+
+.editorial-prose .tk-pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.16rem 0.65rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    margin-right: 0.35rem;
+}
+
+.editorial-prose .tk-pill-yellow {
+    background-color: var(--sunshine);
+    color: var(--ink);
+}
+
+.editorial-prose .tk-pill-mint {
+    background-color: var(--mint);
+    color: var(--ink);
+}
+
+.editorial-prose .tk-pill-coral {
+    background-color: var(--coral);
+    color: var(--ink);
+}
+
+.editorial-prose .tk-pill-lavender {
+    background-color: var(--violet-soft);
+    color: var(--violet-dark);
+}
+
+.editorial-prose .tk-subkicker {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin: 1.1rem 0 0.45rem;
+    text-transform: uppercase;
+}
+
+.editorial-prose .tk-checklist,
+.editorial-prose .tk-dotlist,
+.editorial-prose .tk-arrow-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.75rem 0 1rem;
+}
+
+.editorial-prose .tk-checklist li,
+.editorial-prose .tk-dotlist li,
+.editorial-prose .tk-arrow-list li {
+    position: relative;
+    padding-left: 1.4rem;
+    margin-bottom: 0.55rem;
+}
+
+.editorial-prose .tk-checklist li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--mint-dark);
+    font-weight: 800;
+}
+
+.editorial-prose .tk-dotlist li::before {
+    content: "•";
+    position: absolute;
+    left: 0.2rem;
+    color: var(--violet);
+    font-weight: 800;
+}
+
+.editorial-prose .tk-dotlist-yellow li::before {
+    color: var(--sunshine-dark);
+}
+
+.editorial-prose .tk-dotlist-coral li::before {
+    color: var(--coral-dark);
+}
+
+.editorial-prose .tk-arrow-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--violet);
+    font-weight: 800;
+}
+
+.editorial-prose .tk-blindspot-item {
+    margin-bottom: 0.9rem;
+}
+
+.editorial-prose .tk-blindspot-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.editorial-prose .tk-bullet-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--violet);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+}
+
+.editorial-prose .tk-pagar-row {
+    padding-left: 0.95rem;
+    font-size: 0.94rem;
+}
+
+.editorial-prose .tk-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.editorial-prose .tk-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.editorial-prose .tk-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: var(--violet);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+}
+
+.editorial-prose .tk-dim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0.75rem 0 1rem;
+}
+
+@media (max-width: 767.98px) {
+    .editorial-prose .tk-dim-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.editorial-prose .tk-dim-card {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.9rem;
+}
+
+.editorial-prose .tk-dim-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+}
+
+.editorial-prose .tk-dim-pills {
+    display: flex;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+}
+
+.editorial-prose .tk-dim-pill {
+    flex: 1 1 0;
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--violet-soft);
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.editorial-prose .tk-dim-pill.is-active {
+    background-color: var(--violet);
+    color: #FFFFFF;
+}
+
+.editorial-prose .tk-dim-desc {
+    font-size: 0.84rem;
+    line-height: 1.45;
+    margin: 0;
+    color: var(--ink);
+}
+
+.editorial-prose .tk-compat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+}
+
+.editorial-prose .tk-compat-card {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+}
+
+.editorial-prose .tk-compat-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+    color: var(--violet-dark);
+}
+
+.editorial-prose .tk-compat-card p {
+    margin: 0;
+    font-size: 0.91rem;
+}
+
+.editorial-prose .tk-share-card {
+    border: 2px dashed var(--violet);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    background-color: #FFFFFF;
+    margin-top: 0.75rem;
+}
+
+.editorial-prose .tk-share-card-title {
+    font-weight: 800;
+    color: var(--violet);
+    margin-bottom: 0.55rem;
+}
+
+.editorial-prose .tk-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+}
+
+@media (max-width: 767.98px) {
+    .editorial-prose .tk-plan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.editorial-prose .tk-grid-card {
+    background-color: var(--violet-soft);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+    font-size: 0.92rem;
+}
+
+.editorial-prose .tk-grid-card strong {
+    color: var(--violet-dark);
+}
+
+.editorial-prose .tk-write-lines {
+    margin: 0.45rem 0 0.9rem;
+}
+
+.editorial-prose .tk-write-line {
+    border-bottom: 1.5px solid #DDD3F7;
+    height: 1.75rem;
+}
+
+.editorial-prose .tk-reflection-q {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.editorial-prose .tk-closing-banner {
+    background-color: var(--violet-dark);
+    color: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.editorial-prose .tk-closing-banner h3 {
+    color: var(--sunshine);
+    margin: 0 0 0.35rem;
+}
+
+.editorial-prose .tk-closing-banner p {
+    color: #EDE8FE;
+    margin: 0;
+}
+
+.editorial-prose .tk-note,
+.editorial-prose .tk-muted {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
 }
