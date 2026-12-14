@@ -3026,8 +3026,8 @@ html.tk-is-entering .tk-curtain-crest {
 }
 
 body.tk-report-obscured .tk-report-protected-zone {
-    filter: blur(24px) !important;
-    opacity: 0.03 !important;
+    filter: blur(4px) !important;
+    opacity: 0.85 !important;
     pointer-events: none !important;
     transition: none !important;
 }
@@ -3037,67 +3037,13 @@ body.tk-report-obscured .tk-report-protected-zone {
     inset: 0;
     z-index: 1045;
     display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    background-color: rgba(31, 27, 58, 0.94);
-    backdrop-filter: blur(10px);
+    background-color: rgba(255, 248, 238, 0.12);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
 
 body.tk-report-obscured .tk-report-privacy-shield {
-    display: flex;
-}
-
-.tk-report-privacy-card {
-    max-width: 460px;
-    width: 100%;
-    background-color: var(--surface-paper);
-    border: 1.5px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    padding: 2rem;
-    text-align: center;
-    box-shadow: 0 24px 50px rgba(31, 27, 58, 0.25);
-}
-
-.tk-report-privacy-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    background-color: var(--violet-soft);
-    color: var(--violet-dark);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-}
-
-.tk-swal-delay-box {
-    margin-top: 0.9rem;
-    padding: 0.78rem 0.95rem;
-    border-radius: 12px;
-    background-color: var(--violet-soft);
-    border: 1px solid rgba(108, 76, 241, 0.25);
-    color: var(--violet-dark);
-    font-size: 0.88rem;
-    line-height: 1.45;
-}
-
-.tk-swal-timer-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 0.4rem;
-    padding: 0.28rem 0.85rem;
-    border-radius: 999px;
-    background-color: var(--violet);
-    color: #FFFFFF;
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-.tk-swal-report-progress {
-    background-color: var(--violet) !important;
+    display: block;
 }
 
 .tk-report-print-notice {
@@ -3119,14 +3065,8 @@ body.tk-report-obscured .tk-report-privacy-shield {
     }
 
     body.tk-report-protected #reportPrintBlockedNotice {
-        display: flex !important;
+        display: block !important;
         min-height: 90vh;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 2rem;
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-        color: #1F1B3A;
     }
 }
 
