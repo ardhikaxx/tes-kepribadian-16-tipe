@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PublicAsset;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -54,10 +55,9 @@ class PersonalityType extends Model
             }
 
             $relative = ltrim($this->illustration_path, '/');
-            $fullPath = public_path($relative);
 
-            if (file_exists($fullPath)) {
-                return asset($relative).'?v='.filemtime($fullPath);
+            if (PublicAsset::path($relative) !== null) {
+                return PublicAsset::url($relative);
             }
 
             if (str_starts_with($this->illustration_path, '/')) {
@@ -68,11 +68,8 @@ class PersonalityType extends Model
         }
 
         $fallback = 'images/types/'.strtolower($this->type_code).'.webp';
-        $fallbackFull = public_path($fallback);
 
-        return file_exists($fallbackFull)
-            ? asset($fallback).'?v='.filemtime($fallbackFull)
-            : asset($fallback);
+        return PublicAsset::url($fallback);
     }
 
     public function getFamilySlugAttribute(): string
