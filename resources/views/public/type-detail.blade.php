@@ -127,10 +127,17 @@
                     <p class="lead text-secondary mb-4">{{ $type->short_summary }}</p>
 
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="{{ route('tes.start') }}" class="btn btn-hero-white">
-                            <span>Ikuti Tes 60 Pasang Pernyataan Gratis</span>
-                            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                        </a>
+                        @if(auth()->user()?->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" class="btn btn-hero-white">
+                                <span>Buka Panel Admin</span>
+                                <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i>
+                            </a>
+                        @else
+                            <a href="{{ route('tes.start') }}" class="btn btn-hero-white">
+                                <span>Ikuti Tes 60 Pasang Pernyataan Gratis</span>
+                                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                            </a>
+                        @endif
                         <a href="{{ route('atlas') }}" class="btn btn-outline-forest">Lihat Tipe Lain</a>
                     </div>
                 </div>
@@ -276,7 +283,11 @@
 
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top" style="border-color: var(--border-subtle) !important;">
                         <span class="small text-secondary">Ingin melihat Compatibility Matrix 16 tipe lengkap khusus sesuai skor dimensimu?</span>
-                        <a href="{{ route('tes.start') }}" class="small fw-bold" style="color: var(--violet);">Ikuti Tes Gratis &rarr;</a>
+                        @if(auth()->user()?->isAdmin())
+                            <a href="{{ route('admin.compatibility.index') }}" class="small fw-bold" style="color: var(--violet);">Kelola Compatibility Matrix &rarr;</a>
+                        @else
+                            <a href="{{ route('tes.start') }}" class="small fw-bold" style="color: var(--violet);">Ikuti Tes Gratis &rarr;</a>
+                        @endif
                     </div>
                 </div>
             @endif
