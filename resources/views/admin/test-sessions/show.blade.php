@@ -55,8 +55,8 @@
                         <th>#</th>
                         <th>Kode</th>
                         <th>Dimensi</th>
-                        <th>Pernyataan</th>
-                        <th>Jawaban (1–5)</th>
+                        <th>Pasangan Pernyataan</th>
+                        <th>Pilihan (A/B)</th>
                         <th>Waktu</th>
                     </tr>
                 </thead>
@@ -67,7 +67,7 @@
                             <td class="small font-monospace">{{ $ans->question?->question_code }}</td>
                             <td><span class="badge-editorial">{{ $ans->question?->dimension_code }}</span></td>
                             <td class="small">{{ $ans->question?->statement_text }}</td>
-                            <td class="fw-bold">{{ $ans->answer_value }}</td>
+                            <td class="fw-bold">{{ $ans->resolvedChoice() }}</td>
                             <td class="small text-secondary">{{ round($ans->time_spent_ms / 1000, 1) }} dtk</td>
                         </tr>
                     @endforeach
