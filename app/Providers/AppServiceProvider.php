@@ -15,7 +15,15 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        if (! is_file(public_path('css/style.css'))) {
+            $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+            if (is_string($docRoot) && $docRoot !== '') {
+                $trimmed = rtrim($docRoot, '/\\');
+                if (is_file($trimmed.DIRECTORY_SEPARATOR.'css'.DIRECTORY_SEPARATOR.'style.css')) {
+                    $this->app->usePublicPath($trimmed);
+                }
+            }
+        }
     }
 
     public function boot(): void
