@@ -42,10 +42,10 @@
                 'mainEntity' => [
                     [
                         '@type' => 'Question',
-                        'name' => 'Bagaimana cara mengakses laporan lengkap 22 bagian dan dokumen PDF?',
+                        'name' => 'Bagaimana cara mengakses laporan lengkap 30 bagian dan dokumen PDF?',
                         'acceptedAnswer' => [
                             '@type' => 'Answer',
-                            'text' => 'Setelah mendaftar dan menyelesaikan seluruh 48 pernyataan serta mengisi konteks laporan, Anda dapat melihat ringkasan hasil serta mengakses laporan 22 bagian dan dokumen PDF dari halaman Hasil atau Dashboard.',
+                            'text' => 'Setelah mendaftar dan menyelesaikan seluruh 60 pasang pernyataan reflektif serta mengisi konteks laporan, Anda dapat melihat ringkasan hasil serta mengakses laporan 30 bagian dan dokumen PDF dari halaman Hasil atau Dashboard.',
                         ],
                     ],
                     [
@@ -132,10 +132,17 @@
                             </p>
 
                             <div class="d-flex flex-wrap gap-2">
-                                <a href="{{ route('tes.start') }}" class="btn btn-forest">
-                                    <span>Mulai Tes Kepribadian Gratis</span>
-                                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                                </a>
+                                @if(auth()->user()?->isAdmin())
+                                    <a href="{{ route('admin.dashboard') }}" class="btn btn-forest">
+                                        <span>Buka Panel Admin</span>
+                                        <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i>
+                                    </a>
+                                @else
+                                    <a href="{{ route('tes.start') }}" class="btn btn-forest">
+                                        <span>Mulai Tes Kepribadian Gratis</span>
+                                        <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                                    </a>
+                                @endif
                                 <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-forest">
                                     <span>Kunjungi p2japsi.id</span>
                                     <i data-lucide="external-link" style="width:15px;height:15px;"></i>
@@ -159,14 +166,14 @@
                                 <div class="row g-2">
                                     <div class="col-6">
                                         <div class="p-3 rounded-4 h-100" style="background-color: var(--violet-soft); color: var(--ink);">
-                                            <div class="h3 fw-bold mb-0">48</div>
+                                            <div class="h3 fw-bold mb-0">60</div>
                                             <div class="small fw-semibold">Pernyataan Reflektif</div>
                                         </div>
                                     </div>
                                     <div class="col-6">
                                         <div class="p-3 rounded-4 h-100" style="background-color: var(--mint-soft); color: var(--ink);">
-                                            <div class="h3 fw-bold mb-0">22</div>
-                                            <div class="small fw-semibold">Bab Laporan Lengkap</div>
+                                            <div class="h3 fw-bold mb-0">30</div>
+                                            <div class="small fw-semibold">Bagian Laporan Lengkap</div>
                                         </div>
                                     </div>
                                     <div class="col-12">
@@ -301,10 +308,17 @@
                                             <span>Lihat P2JAPSI.id</span>
                                             <i data-lucide="external-link" style="width:14px;height:14px;"></i>
                                         </a>
-                                        <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">
-                                            <span>Mulai Tes</span>
-                                            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
-                                        </a>
+                                        @if(auth()->user()?->isAdmin())
+                                            <a href="{{ route('admin.dashboard') }}" class="btn btn-forest btn-sm">
+                                                <span>Panel Admin</span>
+                                                <i data-lucide="layout-dashboard" style="width:14px;height:14px;"></i>
+                                            </a>
+                                        @else
+                                            <a href="{{ route('tes.start') }}" class="btn btn-forest btn-sm">
+                                                <span>Mulai Tes</span>
+                                                <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+                                            </a>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
@@ -326,14 +340,21 @@
                         <div class="col-lg-7">
                             <h2 class="h4 fw-bold text-white mb-2">Mulai Kenali Dirimu, atau Konsultasikan Bersama P2JAPSI</h2>
                             <p class="mb-0" style="color: #EDE8FE;">
-                                Ambil tes kepribadian 48 pernyataan secara gratis di TipeKamu, atau jadwalkan pendampingan profesional bersama tim psikolog P2JAPSI di p2japsi.id.
+                                Ambil tes kepribadian 60 pasang pernyataan reflektif secara gratis di TipeKamu, atau jadwalkan pendampingan profesional bersama tim psikolog P2JAPSI di p2japsi.id.
                             </p>
                         </div>
                         <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2">
-                            <a href="{{ route('tes.start') }}" class="btn btn-peach">
-                                <span>Mulai Tes Gratis</span>
-                                <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
-                            </a>
+                            @if(auth()->user()?->isAdmin())
+                                <a href="{{ route('admin.dashboard') }}" class="btn btn-peach">
+                                    <span>Buka Panel Admin</span>
+                                    <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i>
+                                </a>
+                            @else
+                                <a href="{{ route('tes.start') }}" class="btn btn-peach">
+                                    <span>Mulai Tes Gratis</span>
+                                    <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                                </a>
+                            @endif
                             <a href="https://p2japsi.id/" target="_blank" rel="noopener noreferrer" class="btn btn-hero-white">
                                 <span>Ke P2JAPSI.id</span>
                                 <i data-lucide="external-link" style="width:15px;height:15px;"></i>
