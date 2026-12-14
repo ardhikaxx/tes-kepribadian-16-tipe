@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kuis 48 Pernyataan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('title', 'Kuis ' . $totalQuestions . ' Pasang Pernyataan — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('robots', 'noindex, nofollow')
 
 @section('content')
@@ -17,9 +17,14 @@
 
                 <!-- Top Progress -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                    <span id="quizQuestionNumber" class="small fw-bold" style="color: var(--forest);">
-                        Pernyataan {{ $startIndex + 1 }} dari {{ $totalQuestions }}
-                    </span>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span id="quizQuestionNumber" class="small fw-bold" style="color: var(--forest);">
+                            Soal {{ $startIndex + 1 }} dari {{ $totalQuestions }}
+                        </span>
+                        <span id="quizGroupBadge" class="badge rounded-pill px-2 py-1" style="background-color: var(--violet-soft); color: var(--violet-dark); font-size: 0.72rem; font-weight: 700;">
+                            Kelompok 1 · E / I
+                        </span>
+                    </div>
                     <div class="d-flex align-items-center gap-2">
                         <span id="quizSavingStatus" class="small text-secondary d-none">Menyimpan...</span>
                         <span id="quizProgressPercent" class="small text-secondary">0% selesai</span>
@@ -30,17 +35,25 @@
                     <div id="quizProgressBar" class="quiz-progress-fill" style="width: 0%;"></div>
                 </div>
 
-                <!-- Statement Stage -->
-                <div id="quizStage" class="quiz-question-stage py-3 py-md-4">
-                    <p id="quizStatementText" class="font-editorial text-center mb-5" style="font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.45; min-height: 92px;">
-                        {{ $questions[$startIndex]->statement_text ?? '' }}
+                <!-- Statement Pair Stage -->
+                <div id="quizStage" class="quiz-question-stage py-2 py-md-3">
+                    <p class="text-center small text-secondary mb-3">
+                        Pilih salah satu pernyataan (<strong>A</strong> atau <strong>B</strong>) yang paling sesuai menggambarkan dirimu saat ini:
                     </p>
 
-                    <x-likert-scale mode="js" />
+                    @php
+                        $currentQ = $questions[$startIndex] ?? null;
+                    @endphp
+
+                    <x-ab-choice
+                        mode="js"
+                        :statementA="$currentQ?->statement_a ?? ''"
+                        :statementB="$currentQ?->statement_b ?? ''"
+                    />
                 </div>
 
                 <!-- Navigation Footer -->
-                <div class="d-flex justify-content-between align-items-center pt-4 mt-3 border-top" style="border-color: var(--border-subtle) !important;">
+                <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top" style="border-color: var(--border-subtle) !important;">
                     <button type="button" id="quizPrevBtn" class="btn btn-outline-forest btn-sm">
                         <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
                         <span>Sebelumnya</span>
@@ -59,5 +72,6 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/quiz.js') }}"></script>
+    <script src="{{ asset('js/tipekamu-mbti.js') }}"></script>
+    <script src="{{ asset('js/quiz.js') }}?v={{ filemtime(public_path('js/quiz.js')) }}"></script>
 @endpush
