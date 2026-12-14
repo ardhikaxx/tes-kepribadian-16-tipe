@@ -48,7 +48,7 @@
     </div>
 
     <div class="paper-card p-3 p-md-4">
-        <div class="table-responsive">
+        <div class="table-responsive tk-responsive-table">
             <table class="table align-middle mb-0">
                 <thead class="small text-secondary">
                     <tr>
@@ -65,21 +65,21 @@
                 <tbody>
                     @forelse($payments as $pay)
                         <tr>
-                            <td class="small font-monospace fw-semibold">{{ $pay->invoice_number }}</td>
-                            <td>
+                            <td data-label="Invoice" class="tk-cell-span-4 tk-order-5 small font-monospace fw-semibold">{{ $pay->invoice_number }}</td>
+                            <td data-label="Pengguna" class="tk-cell-span-4 tk-order-1">
                                 <div class="fw-semibold">{{ $pay->user?->name ?? '-' }}</div>
                                 <div class="small text-secondary">{{ $pay->user?->email ?? '' }}</div>
                             </td>
-                            <td>
+                            <td data-label="Tipe" class="tk-cell-span-2 tk-cell-end tk-order-6">
                                 @if($pay->testSession?->result)
                                     <span class="badge-editorial">{{ $pay->testSession->result->result_type_code }}</span>
                                 @else
                                     <span class="small text-muted">-</span>
                                 @endif
                             </td>
-                            <td class="fw-semibold">{{ $pay->formattedAmount() }}</td>
-                            <td class="small text-secondary">{{ $pay->formattedPaymentChannel() }}</td>
-                            <td class="small">
+                            <td data-label="Nominal" class="tk-cell-span-3 tk-order-3 fw-semibold">{{ $pay->formattedAmount() }}</td>
+                            <td data-label="Channel" class="tk-cell-span-3 tk-order-4 small text-secondary">{{ $pay->formattedPaymentChannel() }}</td>
+                            <td data-label="Status" class="tk-cell-span-2 tk-cell-end tk-order-2 small">
                                 @if($pay->status === 'paid')
                                     <span class="badge rounded-pill" style="background-color: var(--mint-soft); color: var(--ink);">Lunas</span>
                                 @elseif($pay->status === 'pending')
@@ -88,10 +88,12 @@
                                     <span class="badge rounded-pill" style="background-color: var(--coral-soft); color: var(--ink);">{{ $pay->status }}</span>
                                 @endif
                             </td>
-                            <td class="small text-secondary">{{ ($pay->paid_at ?? $pay->created_at)?->translatedFormat('d M Y, H:i') }}</td>
-                            <td class="text-end">
+                            <td data-label="Waktu" class="tk-cell-inline tk-order-7 small text-secondary">{{ ($pay->paid_at ?? $pay->created_at)?->translatedFormat('d M Y, H:i') }}</td>
+                            <td data-label="Aksi" class="text-end tk-cell-actions tk-order-8">
                                 @if($pay->testSession)
-                                    <a href="{{ route('admin.test-sessions.show', $pay->testSession) }}" class="btn btn-outline-forest btn-sm">Detail</a>
+                                    <div class="d-inline-flex flex-wrap align-items-center justify-content-end gap-2">
+                                        <a href="{{ route('admin.test-sessions.show', $pay->testSession) }}" class="btn btn-outline-forest btn-sm">Detail</a>
+                                    </div>
                                 @endif
                             </td>
                         </tr>
