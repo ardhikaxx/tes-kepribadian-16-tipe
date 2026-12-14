@@ -73,7 +73,7 @@ HTML,
 </ul>
 
 <h2>Sifat Informasi &amp; Penafian</h2>
-<p>Seluruh artikel jurnal, profil 16 tipe, dan laporan 30 bagian disajikan untuk tujuan informasi dan refleksi diri. Keputusan besar terkait karier, medis, hukum, atau relasi tetap merupakan tanggung jawab penuh Anda sebagai pengguna.</p>
+<p>Seluruh artikel, profil 16 tipe, dan laporan 30 bagian disajikan untuk tujuan informasi dan refleksi diri. Keputusan besar terkait karier, medis, hukum, atau relasi tetap merupakan tanggung jawab penuh Anda sebagai pengguna.</p>
 HTML,
             ],
             [
