@@ -556,12 +556,29 @@ HTML,
             ],
         ];
 
+        $reportJsonPath = database_path('seeders/data/personality_reports_16.json');
+        $reportDataset = is_file($reportJsonPath)
+            ? (json_decode((string) file_get_contents($reportJsonPath), true) ?: [])
+            : [];
+
         foreach ($types as $type) {
+            $code = $type['type_code'];
+            $cover = $reportDataset[$code]['cover'] ?? null;
+
+            $payload = array_merge($type, [
+                'illustration_path' => 'images/types/'.strtolower($code).'.webp',
+            ]);
+
+            if (is_array($cover)) {
+                $payload['short_summary'] = $cover['short_summary'] ?: $type['short_summary'];
+                $payload['three_words'] = $cover['three_words'] ?? null;
+                $payload['cognitive_stack'] = $cover['cognitive_stack'] ?? null;
+                $payload['top_matches_json'] = $cover['top_2_matches'] ?? null;
+            }
+
             PersonalityType::query()->updateOrCreate(
-                ['type_code' => $type['type_code']],
-                array_merge($type, [
-                    'illustration_path' => 'images/types/'.strtolower($type['type_code']).'.webp',
-                ])
+                ['type_code' => $code],
+                $payload
             );
         }
     }
