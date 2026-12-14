@@ -5,7 +5,7 @@
 @section('page_title', 'Manajemen Akun Administrator')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <p class="small text-secondary mb-0">Kelola hak akses administrator. Akun yang sedang dipakai login tidak dapat dinonaktifkan atau dihapus.</p>
         <button type="button" class="btn btn-forest btn-sm" data-bs-toggle="modal" data-bs-target="#createAdminModal">
             <i data-lucide="plus" style="width:16px;height:16px;"></i>
@@ -14,7 +14,7 @@
     </div>
 
     <div class="paper-card p-3 p-md-4">
-        <div class="table-responsive">
+        <div class="table-responsive tk-responsive-table">
             <table class="table align-middle mb-0">
                 <thead class="small text-secondary">
                     <tr>
@@ -29,21 +29,21 @@
                     @foreach($admins as $adm)
                         @php $isSelf = $adm->id === $currentAdminId; @endphp
                         <tr>
-                            <td>
+                            <td data-label="Nama" class="tk-cell-span-4 tk-order-1">
                                 <div class="fw-semibold">{{ $adm->name }}</div>
                                 @if($isSelf)<span class="badge-editorial border-0 small">Akun Anda</span>@endif
                             </td>
-                            <td class="small">{{ $adm->email }}</td>
-                            <td class="small">{{ $adm->phone }}</td>
-                            <td>
+                            <td data-label="Email" class="tk-cell-span-3 tk-order-3 small">{{ $adm->email }}</td>
+                            <td data-label="Telepon" class="tk-cell-span-3 tk-order-4 small">{{ $adm->phone }}</td>
+                            <td data-label="Status" class="tk-cell-span-2 tk-cell-end tk-order-2">
                                 @if($adm->is_active)
                                     <span class="badge rounded-pill" style="background-color:#D9F5F2;color:#0B5A53;">Aktif</span>
                                 @else
                                     <span class="badge rounded-pill bg-secondary-subtle text-secondary">Nonaktif</span>
                                 @endif
                             </td>
-                            <td class="text-end">
-                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                            <td data-label="Aksi" class="text-end tk-cell-actions tk-order-5">
+                                <div class="d-inline-flex flex-wrap align-items-center justify-content-end gap-2">
                                     <button type="button" class="btn btn-outline-forest btn-sm" data-bs-toggle="modal" data-bs-target="#editAdminModal{{ $adm->id }}">
                                         Edit
                                     </button>
