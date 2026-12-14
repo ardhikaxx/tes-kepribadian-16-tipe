@@ -10,7 +10,7 @@
                 <div class="text-center mb-4">
                     <h1 class="h2 mb-2">Sesuaikan Konteks Laporanmu</h1>
                     <p class="small text-secondary mb-0">
-                        Seluruh 48 pernyataan telah selesai. Informasi di bawah ini <strong>tidak mengubah kode tipe kepribadianmu</strong>, melainkan membuat contoh rekomendasi karier, studi, dan keluarga di laporan 22 bagian terasa lebih relevan. Anda boleh melewati pertanyaan yang tidak ingin dijawab.
+                        Seluruh 60 pasang pernyataan telah selesai. Informasi di bawah ini <strong>tidak mengubah kode tipe kepribadianmu</strong>, melainkan membuat laporan 30 bagian dan sampul PDF terasa lebih personal. Anda boleh melewati pertanyaan yang tidak ingin dijawab.
                     </p>
                 </div>
 
@@ -120,7 +120,7 @@
                         <div class="d-flex flex-wrap justify-content-between gap-2">
                             <button type="button" class="btn btn-outline-forest" data-prev-step="2">Kembali</button>
                             <button type="submit" class="btn btn-forest">
-                                <span>Susun Hasil &amp; Laporan 22 Bagian</span>
+                                <span>Susun Hasil &amp; Laporan 30 Bagian</span>
                                 <i data-lucide="sparkles" style="width:17px;height:17px;"></i>
                             </button>
                         </div>
