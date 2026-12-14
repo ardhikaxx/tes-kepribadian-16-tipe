@@ -9,9 +9,9 @@
     $pageSuffix = $currentPage > 1 ? ' (Halaman ' . $currentPage . ')' : '';
 @endphp
 
-@section('title', ($activeCategory !== '' ? $activeCategory . ' — ' : '') . 'Jurnal Kepribadian' . $pageSuffix . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
+@section('title', ($activeCategory !== '' ? $activeCategory . ' — ' : '') . 'Artikel Kepribadian' . $pageSuffix . ' — ' . ($siteSettings['site_name'] ?? 'TipeKamu'))
 @section('meta_description', 'Esai, panduan praktis, dan artikel mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.')
-@section('meta_keywords', 'jurnal kepribadian, artikel psikologi kepribadian, karier 16 tipe, relasi kepribadian, pengembangan diri')
+@section('meta_keywords', 'artikel kepribadian, artikel psikologi kepribadian, karier 16 tipe, relasi kepribadian, pengembangan diri')
 @section('canonical', route('blog.index', $canonicalParams))
 @if($search !== '')
     @section('robots', 'noindex, follow')
@@ -35,7 +35,7 @@
             '@graph' => [
                 [
                     '@type' => 'Blog',
-                    'name' => 'Jurnal Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'),
+                    'name' => 'Artikel Kepribadian — ' . ($siteSettings['site_name'] ?? 'TipeKamu'),
                     'url' => route('blog.index', $canonicalParams),
                     'description' => 'Tulisan mendalam tentang dinamika 16 tipe kepribadian dalam karier, relasi, keluarga, dan kebiasaan sehari-hari.',
                     'inLanguage' => 'id-ID',
@@ -46,7 +46,7 @@
                     '@type' => 'BreadcrumbList',
                     'itemListElement' => [
                         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
-                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Jurnal Kepribadian', 'item' => route('blog.index')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Artikel Kepribadian', 'item' => route('blog.index')],
                     ],
                 ],
             ],
@@ -61,7 +61,7 @@
         <div class="editorial-container position-relative" style="z-index: 2;">
             <x-breadcrumb :items="[
                 ['label' => 'Beranda', 'url' => route('home')],
-                ['label' => 'Jurnal Kepribadian'],
+                ['label' => 'Artikel Kepribadian'],
             ]" />
             <div class="row align-items-end g-4">
                 <div class="col-lg-7">
