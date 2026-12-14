@@ -10,24 +10,12 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        $config = config('petadiri.initial_admin');
-        $email = $config['email'] ?? null;
-        $password = $config['password'] ?? null;
-
-        if (empty($email) || empty($password)) {
-            $this->command?->warn('ADMIN_EMAIL atau ADMIN_PASSWORD belum diatur di .env. Akun admin awal dilewati.');
-
-            return;
-        }
-
-        $phone = User::normalizePhone((string) ($config['phone'] ?? '081234567890'));
-
         User::query()->updateOrCreate(
-            ['email' => strtolower(trim((string) $email))],
+            ['email' => 'admin.tipekamu@gmail.com'],
             [
-                'name' => trim((string) ($config['name'] ?? 'Administrator TipeKamu')),
-                'phone' => $phone,
-                'password' => Hash::make((string) $password),
+                'name' => 'Admin TipeKamu',
+                'phone' => User::normalizePhone('081234567890'),
+                'password' => Hash::make('password'),
                 'role' => User::ROLE_ADMIN,
                 'is_active' => true,
                 'email_verified_at' => now(),
