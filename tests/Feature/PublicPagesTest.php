@@ -7,7 +7,10 @@ use App\Models\PersonalityType;
 use App\Models\QuizQuestion;
 use App\Models\ReportSectionTemplate;
 use App\Models\SiteSetting;
+use App\Models\TestResult;
+use App\Models\TestSession;
 use App\Models\User;
+use App\Services\PersonalityReportService;
 use App\Support\PublicAsset;
 use Database\Seeders\DatabaseSeeder;
 
@@ -38,24 +41,54 @@ test('all public editorial pages render cleanly', function () {
         ->assertSee('Bertumbuh &amp; Rencana 30 Hari', false)
         ->assertSee('Ringkasan tipemu')
         ->assertSee('Rencana 30 hari')
+        ->assertSee('Bagimu, "kenapa tidak dibuat lebih baik?" adalah pertanyaan sehari-hari.')
+        ->assertSee('Visioner, mandiri, tajam.')
+        ->assertSee('Catatan: J tidak berarti "suka menghakimi", dan F tidak berarti "baper". Keduanya hanya nama untuk gaya.')
+        ->assertSee('Selamat bertumbuh!')
+        ->assertDontSee('CATATAN HARI KE-7')
+        ->assertDontSee('&amp;quot;', false)
+        ->assertDontSee('&amp;amp;', false)
+        ->assertDontSee('kutub.Catatan:')
+        ->assertDontSee('48 Pernyataan Reflektif')
+        ->assertDontSee('48 pernyataan')
+        ->assertDontSee('22 bagian')
+        ->assertDontSee('Jurnal')
+        ->assertSee('Artikel')
         ->assertDontSee('PDF Gratis')
         ->assertDontSee('100% Gratis')
         ->assertDontSee('100% gratis selamanya')
         ->assertDontSee('Disusun dengan pendekatan editorial berbahasa Indonesia.');
-    $this->get('/16-tipe-kepribadian')->assertOk()->assertSee('Coba Pertanyaan Pertama');
-    $this->get('/tipe/INTJ')->assertOk()->assertSee('Perancang Strategis');
+    $this->get('/16-tipe-kepribadian')->assertOk()->assertSee('Coba Pertanyaan Pertama')->assertDontSee('&amp;amp;', false);
+    $this->get('/tipe/INTJ')->assertOk()->assertSee('Perancang Strategis')->assertDontSee('&amp;quot;', false)->assertDontSee('&amp;amp;', false);
     $this->get('/tipe/enfp')->assertOk()->assertSee('Pemantik Inspirasi');
-    $this->get('/blog')->assertOk();
+    $this->get('/blog')->assertOk()->assertSee('Artikel Kepribadian')->assertDontSee('Jurnal');
 
     $article = Article::query()->published()->first();
     $this->get('/blog/'.$article->slug)
         ->assertOk()
         ->assertSee($article->title)
+        ->assertSee('60 pasang pernyataan reflektif')
+        ->assertSee('30 bagianmu')
+        ->assertDontSee('Jurnal')
         ->assertDontSee('unduh laporan 22 bagian gratis');
 
     foreach (['/tentang', '/redaksi', '/privasi', '/ketentuan', '/bantuan'] as $url) {
-        $this->get($url)->assertOk();
+        $this->get($url)->assertOk()->assertDontSee('&amp;amp;', false);
     }
+
+    $this->get('/masuk')
+        ->assertOk()
+        ->assertSee('60 Pernyataan Reflektif')
+        ->assertSee('30 Bagian Lengkap')
+        ->assertDontSee('48 Pernyataan Reflektif')
+        ->assertDontSee('22 Bab Lengkap');
+
+    $this->get('/daftar')
+        ->assertOk()
+        ->assertSee('60 pernyataan reflektif')
+        ->assertSee('laporan lengkap 30 bagian')
+        ->assertDontSee('48 pernyataan reflektif')
+        ->assertDontSee('22 bagian');
 
     $this->get('/tentang')
         ->assertOk()
@@ -64,6 +97,8 @@ test('all public editorial pages render cleanly', function () {
         ->assertSee('Sitti Rahmah Marsidi, S.Psi., M.Psi., Psikolog')
         ->assertSee('images/p2japsi/p2japsi-logo.webp')
         ->assertSee('images/p2japsi/sitti-rahmah-marsidi.webp')
+        ->assertSee('60 pasang pernyataan reflektif')
+        ->assertDontSee('48 pernyataan')
         ->assertDontSee('Bab Laporan Gratis');
 });
 
@@ -201,5 +236,155 @@ test('public asset helper resolves document root fallback and never crashes when
     } finally {
         app()->usePublicPath($originalPublic);
         @rmdir($tempEmptyPublic);
+    }
+});
+
+test('all public, auth, user flow, admin, and error pages render cleanly without double-escaped entities or stale copy', function () {
+    $publicUrls = [
+        '/',
+        '/16-tipe-kepribadian',
+        '/blog',
+        '/tentang',
+        '/redaksi',
+        '/privasi',
+        '/ketentuan',
+        '/bantuan',
+        '/masuk',
+        '/daftar',
+        '/lupa-password',
+    ];
+
+    foreach (PersonalityType::query()->pluck('type_code') as $code) {
+        $publicUrls[] = "/tipe/{$code}";
+    }
+    foreach (Article::query()->published()->pluck('slug') as $slug) {
+        $publicUrls[] = "/blog/{$slug}";
+    }
+
+    $stalePatterns = [
+        '&amp;quot;',
+        '&amp;amp;',
+        '&amp;qu',
+        '48 pernyataan',
+        '48 Pernyataan',
+        '22 bagian',
+        '22 Bagian',
+        '22 Bab',
+        'Jurnal',
+    ];
+
+    foreach ($publicUrls as $url) {
+        $response = $this->get($url)->assertOk();
+        $html = $response->getContent();
+
+        foreach ($stalePatterns as $needle) {
+            expect($html)->not->toContain($needle, "Found '{$needle}' on {$url}");
+        }
+        expect(preg_match('/\{\{[A-Za-z0-9_]+\}\}/', $html))->toBe(0, "Unresolved placeholder on {$url}");
+    }
+
+    // Branded 404 error page
+    $this->get('/halaman-yang-tidak-ada-404')
+        ->assertNotFound()
+        ->assertSee('Halaman yang Kamu Cari')
+        ->assertSee('Kembali ke Beranda');
+
+    // Authenticated user flow pages (in-progress + completed)
+    $member = User::factory()->create(['name' => 'Audit User']);
+    $this->actingAs($member);
+
+    $inProgressSession = TestSession::query()->create([
+        'user_id' => $member->id,
+        'preferred_name' => 'Audit User',
+        'status' => TestSession::STATUS_IN_PROGRESS,
+        'started_at' => now()->subMinutes(5),
+    ]);
+
+    $completedSession = TestSession::query()->create([
+        'user_id' => $member->id,
+        'preferred_name' => 'Audit User',
+        'gender' => 'Perempuan',
+        'work_situation' => 'Bekerja penuh waktu',
+        'family_context' => 'Tinggal sendiri',
+        'current_question_index' => 60,
+        'status' => TestSession::STATUS_COMPLETED,
+        'started_at' => now()->subMinutes(12),
+        'completed_at' => now(),
+    ]);
+
+    $type = PersonalityType::query()->where('type_code', 'INTJ')->firstOrFail();
+    $scoringData = [
+        'axis_percentages' => [
+            'EI' => ['dominant_letter' => 'I', 'dominant_percentage' => 67, 'is_flexible' => false, 'dominant_label' => 'Introvert', 'left_letter' => 'E', 'right_letter' => 'I', 'left_label' => 'Ekstrovert', 'right_label' => 'Introvert', 'left_percentage' => 33, 'right_percentage' => 67],
+            'SN' => ['dominant_letter' => 'N', 'dominant_percentage' => 60, 'is_flexible' => false, 'dominant_label' => 'Intuition', 'left_letter' => 'S', 'right_letter' => 'N', 'left_label' => 'Sensing', 'right_label' => 'Intuition', 'left_percentage' => 40, 'right_percentage' => 60],
+            'TF' => ['dominant_letter' => 'T', 'dominant_percentage' => 67, 'is_flexible' => false, 'dominant_label' => 'Thinking', 'left_letter' => 'T', 'right_letter' => 'F', 'left_label' => 'Thinking', 'right_label' => 'Feeling', 'left_percentage' => 67, 'right_percentage' => 33],
+            'JP' => ['dominant_letter' => 'J', 'dominant_percentage' => 73, 'is_flexible' => false, 'dominant_label' => 'Judging', 'left_letter' => 'J', 'right_letter' => 'P', 'left_label' => 'Judging', 'right_label' => 'Perceiving', 'left_percentage' => 73, 'right_percentage' => 27],
+        ],
+        'flexible_axes' => [],
+    ];
+    $snapshot = app(PersonalityReportService::class)->buildReportSnapshot($completedSession, $type, $scoringData);
+
+    TestResult::query()->create([
+        'test_session_id' => $completedSession->id,
+        'user_id' => $member->id,
+        'result_type_code' => 'INTJ',
+        'raw_scores_json' => ['E' => 5, 'I' => 10, 'S' => 6, 'N' => 9, 'T' => 10, 'F' => 5, 'J' => 11, 'P' => 4],
+        'axis_values_json' => ['EI' => -33, 'SN' => -20, 'TF' => 33, 'JP' => 47],
+        'axis_percentages_json' => $scoringData['axis_percentages'],
+        'flexible_axes_json' => [],
+        'generated_report_snapshot_json' => $snapshot,
+    ]);
+
+    foreach ([
+        route('dashboard'),
+        route('tes.start'),
+        route('tes.quiz', $inProgressSession),
+        route('hasil.show', $completedSession),
+        route('laporan.show', $completedSession),
+        route('laporan.pembayaran.show', $completedSession),
+    ] as $userUrl) {
+        $html = $this->get($userUrl)->assertOk()->getContent();
+        foreach ($stalePatterns as $needle) {
+            expect($html)->not->toContain($needle, "Found '{$needle}' on {$userUrl}");
+        }
+        expect(preg_match('/\{\{[A-Za-z0-9_]+\}\}/', $html))->toBe(0, "Unresolved placeholder on {$userUrl}");
+    }
+
+    // Admin pages
+    $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+    $article = Article::query()->firstOrFail();
+    $this->actingAs($admin);
+
+    $adminStalePatterns = array_merge($stalePatterns, [
+        'Soal Tes (48)',
+        'Soal 12',
+        'Soal 24',
+        'Soal 36',
+        '/48',
+    ]);
+
+    foreach ([
+        route('admin.dashboard') => 'Dashboard',
+        route('admin.admins.index') => 'Akun Admin',
+        route('admin.users.index') => 'Pengguna',
+        route('admin.users.show', $member) => 'Audit User',
+        route('admin.questions.index') => 'Soal Tes',
+        route('admin.compatibility.index') => 'Kecocokan 16×16',
+        route('admin.articles.index') => 'Artikel',
+        route('admin.articles.create') => 'Artikel Baru',
+        route('admin.articles.edit', $article->id) => 'Edit Artikel',
+        route('admin.test-sessions.index') => 'Sesi Tes',
+        route('admin.test-sessions.show', $completedSession) => 'Detail Sesi',
+        route('admin.test-sessions.report', $completedSession) => 'Laporan Hasil',
+        route('admin.payments.index') => 'Pembayaran PDF',
+        route('admin.pages.index') => 'Halaman &amp; Pesan',
+        route('admin.settings.index') => 'Pengaturan',
+    ] as $adminUrl => $expectedMobileTitle) {
+        $html = $this->get($adminUrl)->assertOk()->getContent();
+        expect($html)->toContain('<span class="d-sm-none">'.$expectedMobileTitle.'</span>');
+        foreach ($adminStalePatterns as $needle) {
+            expect($html)->not->toContain($needle, "Found '{$needle}' on {$adminUrl}");
+        }
+        expect(preg_match('/\{\{[A-Za-z0-9_]+\}\}/', $html))->toBe(0, "Unresolved placeholder on {$adminUrl}");
     }
 });
