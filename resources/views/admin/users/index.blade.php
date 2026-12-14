@@ -25,7 +25,7 @@
     </div>
 
     <div class="paper-card p-3 p-md-4">
-        <div class="table-responsive">
+        <div class="table-responsive tk-responsive-table">
             <table class="table align-middle mb-0">
                 <thead class="small text-secondary">
                     <tr>
@@ -39,27 +39,27 @@
                 <tbody>
                     @forelse($users as $u)
                         <tr>
-                            <td>
+                            <td data-label="Nama & Terdaftar" class="tk-cell-span-4 tk-order-1">
                                 <div class="fw-semibold">{{ $u->name }}</div>
                                 <div class="small text-muted">{{ $u->created_at?->translatedFormat('d M Y') }}</div>
                             </td>
-                            <td class="small">
+                            <td data-label="Kontak" class="tk-cell-span-3 tk-order-3 small">
                                 <div>{{ $u->email }}</div>
                                 <div class="text-secondary">{{ $u->phone }}</div>
                             </td>
-                            <td class="small">
+                            <td data-label="Aktivitas Tes" class="tk-cell-span-3 tk-order-4 small">
                                 <div>{{ $u->test_results_count }} tes selesai</div>
                                 <div class="text-secondary">{{ $u->test_sessions_count }} total sesi</div>
                             </td>
-                            <td>
+                            <td data-label="Status" class="tk-cell-span-2 tk-cell-end tk-order-2">
                                 @if($u->is_active)
                                     <span class="badge rounded-pill" style="background-color:#D9F5F2;color:#0B5A53;">Aktif</span>
                                 @else
                                     <span class="badge rounded-pill bg-secondary-subtle text-secondary">Nonaktif</span>
                                 @endif
                             </td>
-                            <td class="text-end">
-                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                            <td data-label="Aksi" class="text-end tk-cell-actions tk-order-5">
+                                <div class="d-inline-flex flex-wrap align-items-center justify-content-end gap-2">
                                     <a href="{{ route('admin.users.show', $u) }}" class="btn btn-outline-forest btn-sm">Detail Riwayat</a>
                                     <form method="POST" action="{{ route('admin.users.toggle', $u) }}" class="d-inline-flex m-0" data-confirm="Ubah status aktif akun {{ $u->name }}?" data-confirm-title="Status Akun Pengguna">
                                         @csrf
