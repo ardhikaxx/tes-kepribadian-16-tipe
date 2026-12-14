@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PublicAsset;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -62,8 +63,8 @@ class Article extends Model
             return asset(ltrim($this->cover_image_path, '/'));
         }
 
-        if (file_exists(public_path($this->cover_image_path))) {
-            return asset($this->cover_image_path);
+        if (PublicAsset::path($this->cover_image_path) !== null) {
+            return PublicAsset::url($this->cover_image_path);
         }
 
         return asset('storage/'.$this->cover_image_path);
