@@ -42,7 +42,7 @@
     </div>
 
     <div class="paper-card p-3 p-md-4">
-        <div class="table-responsive">
+        <div class="table-responsive tk-responsive-table">
             <table class="table align-middle mb-0">
                 <thead class="small text-secondary">
                     <tr>
@@ -55,28 +55,28 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($questions as $q)
+                    @forelse($questions as $q)
                         <tr>
-                            <td class="fw-bold">{{ $q->sort_order }}</td>
-                            <td class="small font-monospace">{{ $q->question_code }}</td>
-                            <td><span class="badge-editorial">{{ $q->dimension_code }}</span></td>
-                            <td class="small">
+                            <td data-label="Urut" class="tk-cell-span-2 tk-order-1 fw-bold">{{ $q->sort_order }}</td>
+                            <td data-label="Kode" class="tk-cell-span-2 tk-order-2 small font-monospace">{{ $q->question_code }}</td>
+                            <td data-label="Dimensi" class="tk-cell-inline tk-order-4"><span class="badge-editorial">{{ $q->dimension_code }}</span></td>
+                            <td data-label="Pasangan Pernyataan (A / B)" class="tk-cell-boxed tk-order-5 small">
                                 @if($q->statement_a && $q->statement_b)
-                                    <div><strong>A ({{ $q->option_a_letter ?? 'A' }}):</strong> {{ $q->statement_a }}</div>
+                                    <div class="mb-1"><strong>A ({{ $q->option_a_letter ?? 'A' }}):</strong> {{ $q->statement_a }}</div>
                                     <div class="text-secondary"><strong>B ({{ $q->option_b_letter ?? 'B' }}):</strong> {{ $q->statement_b }}</div>
                                 @else
                                     {{ $q->statement_text }}
                                 @endif
                             </td>
-                            <td>
+                            <td data-label="Status" class="tk-cell-span-2 tk-cell-end tk-order-3">
                                 @if($q->is_active)
                                     <span class="badge rounded-pill" style="background-color:#D9F5F2;color:#0B5A53;">Aktif</span>
                                 @else
                                     <span class="badge rounded-pill bg-secondary-subtle text-secondary">Nonaktif</span>
                                 @endif
                             </td>
-                            <td class="text-end">
-                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
+                            <td data-label="Aksi" class="text-end tk-cell-actions tk-order-6">
+                                <div class="d-inline-flex flex-wrap align-items-center justify-content-end gap-2">
                                     <button type="button" class="btn btn-outline-forest btn-sm" data-bs-toggle="modal" data-bs-target="#editQuestionModal{{ $q->id }}">Edit</button>
                                     <form method="POST" action="{{ route('admin.questions.toggle', $q) }}" class="d-inline-flex m-0" data-confirm="Ubah status aktif soal {{ $q->question_code }}?" data-confirm-title="Status Soal">
                                         @csrf
@@ -91,7 +91,11 @@
                                 </div>
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="6" class="text-center text-secondary py-4">Tidak ada soal ditemukan.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
