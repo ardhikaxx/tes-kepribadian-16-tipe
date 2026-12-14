@@ -2,7 +2,9 @@
 
 @section('title', 'Compatibility Matrix 16x16')
 @section('breadcrumb', 'Admin / Compatibility Matrix')
+@section('breadcrumb_mobile', 'Admin / Matrix')
 @section('page_title', 'Manajemen Compatibility Matrix (256 Kombinasi)')
+@section('page_title_mobile', 'Kecocokan 16×16')
 
 @section('content')
     <div class="paper-card p-3 p-md-4 mb-3">
