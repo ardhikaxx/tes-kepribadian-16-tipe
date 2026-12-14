@@ -18,7 +18,7 @@
 
     <div class="paper-card p-3 p-md-4">
         <h2 class="h5 mb-3">Dinamika Kecocokan untuk {{ $selectedType }}</h2>
-        <div class="table-responsive">
+        <div class="table-responsive tk-responsive-table">
             <table class="table align-middle mb-0">
                 <thead class="small text-secondary">
                     <tr>
@@ -31,18 +31,20 @@
                 <tbody>
                     @foreach($compatibilities as $item)
                         <tr>
-                            <td>
+                            <td data-label="Pasangan" class="tk-cell-span-3 tk-order-1">
                                 <div class="fw-bold">{{ $item->partner_type_code }}</div>
                                 <div class="small text-secondary">{{ $item->partnerType?->nickname }}</div>
                             </td>
-                            <td>
+                            <td data-label="Tingkat Kecocokan" class="tk-cell-span-3 tk-cell-end tk-order-2">
                                 <span class="badge-editorial border-0">{{ $item->compatibility_level }}</span>
                             </td>
-                            <td class="small text-secondary">{{ $item->compatibility_note }}</td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-outline-forest btn-sm" data-bs-toggle="modal" data-bs-target="#compatModal{{ $item->id }}">
-                                    Edit
-                                </button>
+                            <td data-label="Catatan Hubungan" class="tk-cell-boxed tk-order-3 small text-secondary">{{ $item->compatibility_note }}</td>
+                            <td data-label="Aksi" class="text-end tk-cell-actions tk-order-4">
+                                <div class="d-inline-flex flex-wrap align-items-center justify-content-end gap-2">
+                                    <button type="button" class="btn btn-outline-forest btn-sm" data-bs-toggle="modal" data-bs-target="#compatModal{{ $item->id }}">
+                                        Edit
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
