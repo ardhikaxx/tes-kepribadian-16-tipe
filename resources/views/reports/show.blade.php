@@ -169,32 +169,11 @@
         </section>
     </div>
 
-    <!-- Privacy Shield Overlay (shown immediately when blurred, screenshotted, or screen-shared) -->
-    <div id="reportPrivacyShield" class="tk-report-privacy-shield" aria-live="assertive">
-        <div class="tk-report-privacy-card">
-            <div class="tk-report-privacy-icon">
-                <i data-lucide="shield-alert" style="width:28px;height:28px;"></i>
-            </div>
-            <h2 id="reportShieldTitle" class="h4 mb-2">Tampilan Laporan Disembunyikan</h2>
-            <p id="reportShieldMessage" class="small text-secondary mb-0">
-                Halaman laporan 30 bagian dilindungi dari tangkapan layar, berbagi layar, pemblokan, dan penyalinan teks.
-            </p>
-            <div id="reportShieldTimerBox" class="tk-swal-delay-box d-none">
-                <div>Mohon tunggu sebelum melanjutkan membaca:</div>
-                <div class="tk-swal-timer-pill"><span id="reportShieldCountdown">5</span>&nbsp;detik</div>
-            </div>
-        </div>
-    </div>
+    <!-- Silent Privacy Shield Overlay (obscures screen cleanly on screenshot, share-screen, or blur without alerts) -->
+    <div id="reportPrivacyShield" class="tk-report-privacy-shield" aria-hidden="true"></div>
 
-    <!-- Print Blocked Notice (only visible in @media print) -->
-    <div id="reportPrintBlockedNotice" class="tk-report-print-notice">
-        <div>
-            <h2 class="h4 mb-2">Dokumen Laporan Dilindungi — {{ $siteSettings['site_name'] ?? 'TipeKamu' }}</h2>
-            <p class="small text-secondary mb-0">
-                Pencetakan langsung dari browser dinonaktifkan. Silakan gunakan fitur Unduh Laporan PDF resmi pada halaman laporan Anda.
-            </p>
-        </div>
-    </div>
+    <!-- Silent Print Protection Layer (hides report in @media print without showing a warning box) -->
+    <div id="reportPrintBlockedNotice" class="tk-report-print-notice" aria-hidden="true"></div>
 @endsection
 
 @push('scripts')
