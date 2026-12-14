@@ -3,6 +3,7 @@
 @section('title', 'Dashboard Admin')
 @section('breadcrumb', 'Admin / Ringkasan')
 @section('page_title', 'Dashboard Analitik & Statistik')
+@section('page_title_mobile', 'Dashboard')
 
 @section('content')
     <!-- Stats Cards -->
