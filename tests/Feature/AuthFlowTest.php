@@ -205,3 +205,14 @@ test('admin user can verify email, reset password, and login with new password',
     ])->assertRedirect(route('admin.dashboard'));
     $this->assertAuthenticatedAs($admin);
 });
+
+test('seeded admin can login with default tipekamu credentials', function () {
+    $admin = User::query()->where('email', 'admin.tipekamu@gmail.com')->firstOrFail();
+
+    $this->post(route('login.store'), [
+        'identifier' => 'admin.tipekamu@gmail.com',
+        'password' => 'password',
+    ])->assertRedirect(route('admin.dashboard'));
+
+    $this->assertAuthenticatedAs($admin);
+});
