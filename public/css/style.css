@@ -1690,7 +1690,11 @@ a:hover {
     }
 
     .admin-topbar-title {
-        font-size: 1.22rem;
+        font-size: 1.18rem;
+    }
+
+    .admin-topbar-actions {
+        flex-wrap: nowrap;
     }
 
     .admin-topbar-user {
