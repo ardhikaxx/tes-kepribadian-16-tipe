@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\PersonalityCompatibility;
 use App\Models\TestResult;
+use App\Support\PublicAsset;
 use GdImage;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -61,7 +62,7 @@ class StoryCardService
             ? self::TEMPLATE_4X5_PATH
             : self::TEMPLATE_9X16_PATH;
 
-        $templatePath = public_path($templateRelative);
+        $templatePath = PublicAsset::path($templateRelative) ?? public_path($templateRelative);
         if (! is_file($templatePath)) {
             throw new RuntimeException('Template kartu WebP tidak ditemukan: '.$templatePath);
         }
