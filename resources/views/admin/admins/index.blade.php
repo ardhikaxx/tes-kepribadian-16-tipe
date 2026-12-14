@@ -2,7 +2,9 @@
 
 @section('title', 'Manajemen Administrator')
 @section('breadcrumb', 'Admin / Akun Administrator')
+@section('breadcrumb_mobile', 'Admin / Akun')
 @section('page_title', 'Manajemen Akun Administrator')
+@section('page_title_mobile', 'Akun Admin')
 
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
