@@ -28,13 +28,19 @@ class ReportController extends Controller
         }
 
         $snapshot = $result->generated_report_snapshot_json;
+        $allSections = $snapshot['sections'] ?? [];
+        $visibleSections = array_values(array_filter(
+            $allSections,
+            static fn (array $section): bool => (int) ($section['section_number'] ?? 0) <= 5
+        ));
 
         return view('reports.show', [
             'session' => $testSession,
             'result' => $result,
             'type' => $result->personalityType,
             'snapshot' => $snapshot,
-            'sections' => $snapshot['sections'] ?? [],
+            'sections' => $visibleSections,
+            'totalSectionsCount' => count($allSections),
             'compatibilityMatrix' => $snapshot['compatibility_matrix'] ?? [],
             'axes' => $result->axis_percentages_json ?? [],
             'flexibleAxes' => $result->flexible_axes_json ?? [],
