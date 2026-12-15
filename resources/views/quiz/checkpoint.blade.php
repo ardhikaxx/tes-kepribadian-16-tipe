@@ -90,7 +90,7 @@
                     </div>
                 @endif
 
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-stretch align-items-sm-center gap-2">
                     <a href="{{ route('tes.quiz', ['testSession' => $session, 'q' => $step]) }}" class="btn btn-outline-forest btn-sm">
                         <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
                         <span>Ubah Jawaban</span>
