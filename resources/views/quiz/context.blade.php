@@ -18,10 +18,10 @@
                     @csrf
 
                     <!-- Step Indicators -->
-                    <div class="d-flex justify-content-center gap-2 mb-4">
-                        <span class="badge-editorial context-pill active" data-step-pill="1">1. Nama &amp; Visual</span>
-                        <span class="badge-editorial context-pill" data-step-pill="2" style="opacity:0.55;">2. Pekerjaan/Studi</span>
-                        <span class="badge-editorial context-pill" data-step-pill="3" style="opacity:0.55;">3. Konteks Keluarga</span>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center align-items-stretch align-items-sm-center gap-2 mb-4">
+                        <span class="badge-editorial context-pill justify-content-center active" data-step-pill="1">1. Nama &amp; Visual</span>
+                        <span class="badge-editorial context-pill justify-content-center" data-step-pill="2" style="opacity:0.55;">2. Pekerjaan/Studi</span>
+                        <span class="badge-editorial context-pill justify-content-center" data-step-pill="3" style="opacity:0.55;">3. Konteks Keluarga</span>
                     </div>
 
                     <!-- Step 1 -->
@@ -36,9 +36,9 @@
                             <p class="small text-secondary mb-2">Data ini hanya digunakan untuk menyesuaikan tampilan sampul laporan dan PDF Anda.</p>
                             <div class="row g-2">
                                 @foreach(['Perempuan', 'Laki-laki', 'Lewati'] as $genderOpt)
-                                    <div class="col-4">
-                                        <label class="soft-surface p-3 d-block text-center cursor-pointer" style="cursor:pointer;">
-                                            <input type="radio" name="gender" value="{{ $genderOpt }}" class="form-check-input me-1" {{ old('gender', $session->gender ?: 'Lewati') === $genderOpt ? 'checked' : '' }}>
+                                    <div class="col-12 col-sm-4">
+                                        <label class="soft-surface p-3 d-flex align-items-center justify-content-start justify-content-sm-center gap-2 cursor-pointer" style="cursor:pointer;">
+                                            <input type="radio" name="gender" value="{{ $genderOpt }}" class="form-check-input mt-0" {{ old('gender', $session->gender ?: 'Lewati') === $genderOpt ? 'checked' : '' }}>
                                             <span class="small fw-semibold">{{ $genderOpt }}</span>
                                         </label>
                                     </div>
@@ -46,7 +46,7 @@
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-end">
+                        <div class="d-grid d-sm-flex justify-content-sm-end">
                             <button type="button" class="btn btn-forest" data-next-step="2">
                                 <span>Lanjut ke Langkah 2</span>
                                 <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
@@ -82,7 +82,7 @@
                             </div>
                         </div>
 
-                        <div class="d-flex justify-content-between">
+                        <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-stretch align-items-sm-center gap-2">
                             <button type="button" class="btn btn-outline-forest" data-prev-step="1">Kembali</button>
                             <button type="button" class="btn btn-forest" data-next-step="3">
                                 <span>Lanjut ke Langkah 3</span>
@@ -117,7 +117,7 @@
                             </div>
                         </div>
 
-                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                        <div class="d-flex flex-column flex-sm-row justify-content-sm-between align-items-stretch align-items-sm-center gap-2">
                             <button type="button" class="btn btn-outline-forest" data-prev-step="2">Kembali</button>
                             <button type="submit" class="btn btn-forest">
                                 <span>Susun Hasil &amp; Laporan 30 Bagian</span>
