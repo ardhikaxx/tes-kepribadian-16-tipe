@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', ($siteSettings['site_name'] ?? 'TipeKamu') . ' — Tes Kepribadian Online Gratis 16 Tipe | ' . ($siteSettings['site_tagline'] ?? 'Kenali dirimu dengan 16 tipe kepribadian'))
 @section('meta_description', $siteSettings['hero_subtitle'] ?? 'Tes kepribadian online gratis 16 tipe (MBTI Indonesia) berbasis psikologi preferensi empat dimensi. Jawab 60 pasang pernyataan dalam 8–12 menit dan unduh laporan PDF 30 bagian.')
@@ -309,20 +309,20 @@
 
                 $previewReplacements = [
                     '{{preferred_name}}' => 'Kamu',
-                    '{{type_code}}' => 'ENFP',
-                    '{{nickname}}' => 'Pemantik Inspirasi',
-                    '{{family_name}}' => 'Diplomat',
+                    '{{type_code}}' => 'XXXX',
+                    '{{nickname}}' => 'XXXX',
+                    '{{family_name}}' => 'XXXX',
                     '{{work_situation}}' => 'pekerjaan atau studimu',
                     '{{family_context}}' => 'keluargamu',
                     '{{short_summary}}' => 'Sosok hangat dan penuh gagasan yang peka membaca potensi orang lain.',
-                    '{{EI_letter}}' => 'E',
-                    '{{SN_letter}}' => 'N',
-                    '{{TF_letter}}' => 'F',
-                    '{{JP_letter}}' => 'P',
-                    '{{EI_percentage}}' => '68',
-                    '{{SN_percentage}}' => '74',
-                    '{{TF_percentage}}' => '56',
-                    '{{JP_percentage}}' => '69',
+                    '{{EI_letter}}' => 'X',
+                    '{{SN_letter}}' => 'X',
+                    '{{TF_letter}}' => 'X',
+                    '{{JP_letter}}' => 'X',
+                    '{{EI_percentage}}' => 'XX',
+                    '{{SN_percentage}}' => 'XX',
+                    '{{TF_percentage}}' => 'XX',
+                    '{{JP_percentage}}' => 'XX',
                     '{{EI_note}}' => 'mengisi energi lewat interaksi aktif.',
                     '{{SN_note}}' => 'menangkap pola dan kemungkinan masa depan.',
                     '{{TF_note}}' => 'menimbang keputusan dengan empati dan nilai.',
@@ -374,6 +374,12 @@
                                         @php
                                             $previewHtml = strtr((string) $sec->content_body, $previewReplacements);
                                             $previewHtml = preg_replace('/\{\{[A-Za-z0-9_]+\}\}/', 'detail hasil tesmu', $previewHtml) ?? $previewHtml;
+                                            $previewText = trim(preg_replace('/\s+/', ' ', strip_tags(preg_replace('/<\/(p|li|h[1-6]|div)>/i', '$0 ', $previewHtml))));
+                                            $previewText = str_replace(['"', '“', '”'], '', html_entity_decode($previewText, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                                            $previewText = preg_replace('/\b(?:[EI][NS][TF][JP])\b/', 'XXXX', $previewText);
+                                            $previewWords = explode(' ', $previewText);
+                                            $previewText = implode(' ', array_slice($previewWords, 0, max(12, (int) floor(count($previewWords) / 2)))) . ' …';
+                                            $previewHtml = '<p>' . e($previewText) . '</p><p class="small fw-semibold mb-0" style="color: var(--violet);">Contoh singkat saja. Isi lengkap tersedia di laporan pribadimu.</p>';
                                             $previewHtml = preg_replace('/<div class="tk-subkicker">\s*CATATAN HARI KE-7\s*<\/div>\s*<div class="tk-write-lines">(?:<div class="tk-write-line"><\/div>)*<\/div>/i', '', $previewHtml) ?? $previewHtml;
                                             $previewHtml = preg_replace('/<div class="tk-write-lines">(?:<div class="tk-write-line"><\/div>)*<\/div>/i', '', $previewHtml) ?? $previewHtml;
                                             $collapseId = 'reportChapter' . $sec->section_number;
@@ -778,3 +784,6 @@
         </div>
     </section>
 @endsection
+
+
+
