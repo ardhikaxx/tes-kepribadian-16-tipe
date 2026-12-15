@@ -56,7 +56,7 @@
 
                 <!-- Mobile Dropdown / Scrollable Pills -->
                 <div class="d-lg-none mb-3">
-                    <label for="reportMobileSelect" class="form-label small fw-semibold text-secondary mb-1">Pilih Bab Laporan (30 Bagian)</label>
+                    <label for="reportMobileSelect" class="form-label small fw-semibold text-secondary mb-1">Pilih Bab Pratinjau (Bagian 1–{{ count($sections) }})</label>
                     <select id="reportMobileSelect" class="form-select form-select-editorial mb-2">
                         @foreach($sections as $sec)
                             <option value="{{ $sec['section_number'] }}">
@@ -70,7 +70,7 @@
                     <!-- Desktop Sidebar TOC -->
                     <aside class="col-lg-4 d-none d-lg-block">
                         <div class="paper-card p-3 report-sidebar">
-                            <div class="small fw-bold text-secondary px-2 mb-2">DAFTAR ISI (30 BAGIAN)</div>
+                            <div class="small fw-bold text-secondary px-2 mb-2">PRATINJAU (BAGIAN 1–{{ count($sections) }})</div>
                             <div class="d-flex flex-column gap-1">
                                 @foreach($sections as $sec)
                                     <button type="button" class="report-nav-item" data-jump-section="{{ $sec['section_number'] }}">
@@ -79,6 +79,26 @@
                                     </button>
                                 @endforeach
                             </div>
+                            @if(($totalSectionsCount ?? count($sections)) > count($sections))
+                                <div class="mt-3 pt-3 border-top px-2" style="border-color: var(--border-subtle) !important;">
+                                    <div class="small fw-bold mb-1" style="color: var(--ink);">
+                                        <i data-lucide="lock" style="width:13px;height:13px;"></i>
+                                        <span>Bagian 6–{{ $totalSectionsCount }} Terkunci</span>
+                                    </div>
+                                    <p class="small text-secondary mb-2">Unduh laporan PDF lengkap ({{ $totalSectionsCount }} bagian) untuk membaca seluruh analisis.</p>
+                                    @if($hasPaidPdfAccess)
+                                        <a href="{{ route('laporan.pdf', $session) }}" class="btn btn-peach btn-sm w-100">
+                                            <i data-lucide="download" style="width:14px;height:14px;"></i>
+                                            <span>Unduh PDF Lengkap</span>
+                                        </a>
+                                    @else
+                                        <a href="{{ route('laporan.pembayaran.show', $session) }}" class="btn btn-peach btn-sm w-100">
+                                            <i data-lucide="lock" style="width:14px;height:14px;"></i>
+                                            <span>Buka Semua &middot; Rp {{ number_format($pdfPrice, 0, ',', '.') }}</span>
+                                        </a>
+                                    @endif
+                                </div>
+                            @endif
                         </div>
                     </aside>
 
