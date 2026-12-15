@@ -133,13 +133,14 @@ test('full 60-pair quiz flow computes TipekamuMBTI score, builds immutable 30-se
         ->assertOk()
         ->assertSee('INTJ')
         ->assertSee('Pemilik Laporan:')
-        ->assertSee('Baca Laporan Lengkap 30 Bagian')
+        ->assertSee('Baca Pratinjau Laporan (Bagian 1–5)')
         ->assertSee('Unduh Laporan PDF')
         ->assertDontSee('PDF Gratis');
 
     $this->get(route('laporan.show', $session))
         ->assertOk()
-        ->assertSee('Rencana 30 hari')
+        ->assertDontSee('Rencana 30 hari')
+        ->assertSee('Bagian 6–30 Terkunci')
         ->assertSee('Cara kerja pikiranmu')
         ->assertSee('67%')
         ->assertSee('data-report-protection="active"', false)
