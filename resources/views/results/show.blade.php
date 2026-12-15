@@ -26,7 +26,7 @@
             <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center gap-3">
                 <a href="{{ route('laporan.show', $session) }}" class="btn btn-hero-white">
                     <i data-lucide="book-open" style="width:17px;height:17px;"></i>
-                    <span>Baca Laporan Lengkap 30 Bagian</span>
+                    <span>Baca Pratinjau Laporan (Bagian 1–5)</span>
                 </a>
                 <a href="{{ route('hasil.story', ['testSession' => $session, 'v' => \App\Support\PublicAsset::mtime(app_path('Services/StoryCardService.php'))]) }}" class="btn btn-forest">
                     <i data-lucide="share-2" style="width:17px;height:17px;"></i>
